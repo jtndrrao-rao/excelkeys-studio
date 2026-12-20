@@ -52,6 +52,8 @@ jobs:
         if: steps.pick.outputs.files != ''
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
+          SARVAM_MODEL: ${{ vars.SARVAM_MODEL }}
           GH_TOKEN: ${{ github.token }}
           SCALE: "2"
           WORKERS: "4"

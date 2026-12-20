@@ -43,8 +43,8 @@ def tts_sarvam(text, out):
     if not key:
         return False
     body = json.dumps({"text": text, "target_language_code": "hi-IN",
-                       "speaker": os.environ.get("SARVAM_SPEAKER", "abhilash"),
-                       "model": os.environ.get("SARVAM_MODEL", "bulbul:v2")}).encode()
+                       "speaker": os.environ.get("SARVAM_SPEAKER") or "abhilash",
+                       "model": os.environ.get("SARVAM_MODEL") or "bulbul:v2"}).encode()
     req = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=body,
                                  headers={"api-subscription-key": key, "Content-Type": "application/json"})
     try:
