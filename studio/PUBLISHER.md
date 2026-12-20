@@ -14,7 +14,7 @@
 2. If the publish time has passed, ask for a new time before publishing.
 3. `vidiq_social_post_publish` with postId and the current revision. Report each destination's result.
 4. Set status "scheduled" in the drafts file, commit and push.
-If he asks for changes instead, update the draft with `vidiq_social_post_draft_update` (never a second draft) and show it again.
+If he asks for changes instead, update the draft with `vidiq_social_post_draft_update` (never a second draft) and show it again. Note: changing the media clears the planned time, so send `publishAt` again after a media change (and re-send `thumbnailImageId` with new media).
 
 ## Saved answers
 - YouTube "altered or synthetic content" (`containsSyntheticMedia`): **false** (Jitendra answered "No", 20 Dec 2026).
