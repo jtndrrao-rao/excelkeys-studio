@@ -14,7 +14,7 @@ Usage: python3 studio/render/render.py studio/queue/<date>.json [--dry] [--previ
   --preview  1080p and only every 15th frame, for a quick look
 Env: SCALE (2 = 4K, 1 = 1080p), WORKERS (parallel browsers, default 4).
 """
-import asyncio, base64, json, math, os, pathlib, subprocess, sys, urllib.request, wave
+import asyncio, base64, json, math, os, pathlib, subprocess, sys, urllib.error, urllib.request, wave
 from multiprocessing import Pool
 
 import numpy as np
@@ -38,24 +38,36 @@ def duration(p):
 
 
 # ---------------- voice ----------------
+SARVAM_NOTE = ""
+
+
 def tts_sarvam(text, out):
+    """Returns the voice used ("sarvam:model:speaker") or "" if Sarvam is off or failed."""
+    global SARVAM_NOTE
     key = os.environ.get("SARVAM_API_KEY", "").strip()
     if not key:
-        return False
-    body = json.dumps({"text": text, "target_language_code": "hi-IN",
-                       "speaker": os.environ.get("SARVAM_SPEAKER") or "abhilash",
-                       "model": os.environ.get("SARVAM_MODEL") or "bulbul:v2"}).encode()
-    req = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=body,
-                                 headers={"api-subscription-key": key, "Content-Type": "application/json"})
-    try:
-        data = json.load(urllib.request.urlopen(req, timeout=90))
-        raw = out.with_suffix(".sarvam.wav")
-        raw.write_bytes(base64.b64decode(data["audios"][0]))
-        sh("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", SR, "-ac", "1", out)
-        return True
-    except Exception as e:
-        print("Sarvam voice failed, using the free voice:", e)
-        return False
+        return ""
+    spk = (os.environ.get("SARVAM_SPEAKER") or "shubh").strip().lower()
+    models = []
+    for m in [(os.environ.get("SARVAM_MODEL") or "").strip(), "bulbul:v3", "bulbul:v2"]:
+        if m and m not in models:
+            models.append(m)
+    for m in models:
+        body = json.dumps({"text": text, "target_language_code": "hi-IN", "speaker": spk, "model": m}).encode()
+        req = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=body,
+                                     headers={"api-subscription-key": key, "Content-Type": "application/json"})
+        try:
+            data = json.load(urllib.request.urlopen(req, timeout=90))
+            raw = out.with_suffix(".sarvam.wav")
+            raw.write_bytes(base64.b64decode(data["audios"][0]))
+            sh("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", SR, "-ac", "1", out)
+            return f"sarvam:{m}:{spk}"
+        except urllib.error.HTTPError as e:
+            SARVAM_NOTE = f"{m}/{spk}: HTTP {e.code} {e.read()[:300].decode('utf-8', 'replace')}"
+        except Exception as e:
+            SARVAM_NOTE = f"{m}/{spk}: {e}"
+        print("Sarvam failed:", SARVAM_NOTE)
+    return ""
 
 
 async def _edge(text, mp3):
@@ -80,9 +92,10 @@ def make_voice(text, out, dry):
         secs = max(1.6, len(text) * 0.072)
         sh("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{secs:.2f}", out)
         return "silent (dry run)", 0.05, secs - 0.05
-    if tts_sarvam(text, out):
+    used = tts_sarvam(text, out)
+    if used:
         d = duration(out)
-        return "sarvam", 0.08, d - 0.1
+        return used, 0.08, d - 0.1
     mp3 = out.with_suffix(".mp3")
     marks = asyncio.run(_edge(text, mp3))
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", SR, "-ac", "1", out)
@@ -333,7 +346,7 @@ def build(queue_file, dry=False, preview=False):
     cover_frame = fdir / f"f{min(nframes - 1, int(0.6 * FPS)):05d}.jpg"
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", cover_frame, "-vf", "scale=1080:1920", outdir / "cover.png")
 
-    upload = (f"# {job['title']}\n\n**Voice:** {tl['engine']}  \n**Length:** {tl['total']:.1f} s\n\n"
+    upload = (f"# {job['title']}\n\n**Voice:** {tl['engine']}" + (f" (Sarvam problem: {SARVAM_NOTE})" if SARVAM_NOTE and not tl['engine'].startswith('sarvam') else "") + "  \n" + f"**Length:** {tl['total']:.1f} s\n\n"
               f"## Title\n{job['title']}\n\n## Description\n{job['description']}\n\n"
               f"## Tags\n{', '.join(job.get('tags', []))}\n\n"
               f"## Instagram / Facebook caption\n{job.get('caption', job['description'])}\n")
