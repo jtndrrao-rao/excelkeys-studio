@@ -198,6 +198,11 @@ def tone(freq, dur, vol, decay=8.0, kind="sine"):
     return vol * w * np.exp(-decay * t)
 
 
+def mix(a, b):
+    n = max(len(a), len(b))
+    return np.pad(a, (0, n - len(a))) + np.pad(b, (0, n - len(b)))
+
+
 def noise(dur, vol, lo=2000, hi=8000, shape="click"):
     rng = np.random.default_rng(7)
     x = rng.standard_normal(int(SR * dur))
@@ -216,8 +221,8 @@ def sfx_track(tl):
     out = np.zeros(int(SR * (total + 1)))
     lib = {
         "tick": noise(0.03, 0.22, 1800, 7000),
-        "pop": tone(880, 0.12, 0.28, 30) + tone(1320, 0.1, 0.12, 40),
-        "ding": tone(1568, 0.7, 0.26, 5) + tone(2093, 0.6, 0.12, 6),
+        "pop": mix(tone(880, 0.12, 0.28, 30), tone(1320, 0.1, 0.12, 40)),
+        "ding": mix(tone(1568, 0.7, 0.26, 5), tone(2093, 0.6, 0.12, 6)),
         "buzz": tone(150, 0.28, 0.12, 6, "square"),
         "whoosh": noise(0.45, 0.22, 500, 3500, "swell"),
     }
