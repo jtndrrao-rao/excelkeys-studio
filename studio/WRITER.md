@@ -27,22 +27,47 @@ Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM
 - `tags`: 6 to 10 real search phrases (Hindi + English), include "excel keys".
 - Never mention AI, never mention Jitendra's employer, no invented facts or statistics.
 
-## JSON schema
+## Video style (must match the approved Excel Keys tutorial Shorts)
+Top: navy band with the logo, the hook (2 short lines, `*stars*` make words yellow) and a red pill. Middle: a real-looking Excel sheet where things happen: letter-by-letter typing, the green active cell, the mouse, keycaps popping up, red/green tags, a numbered popup card, camera zooms. Bottom: word-by-word captions synced to the voice, then an end card with the keys, "+ FOLLOW → FOLLOWED ✓" and a Save line. The engine does all the drawing; you only describe it in JSON.
+
+## JSON schema (v2)
 ```json
 {
   "date": "YYYY-MM-DD",
   "slug": "kebab-case-topic",
-  "hook": "on-screen hook text",
-  "grid": {"file": "Name.xlsx", "columns": ["Region","Jan","Feb","Mar","Total"],
-           "rows": [["Mumbai",120,135,150,null]], "total_row": true},
+  "hook": "*POV:* Boss ने बोला\n*5 मिनट में Total भेजो* 😰",
+  "pill": "और Tricks चैनल पर",
+  "sheet": {
+    "cols": [{"w": 250}, {"w": 165}],
+    "rows": [["Region", "Jan"], ["Mumbai", 120]],
+    "active": "B2",
+    "zoom": 1.6
+  },
   "scenes": [
-    {"say": "Devanagari voice line", "screen": "optional big text", "badge": "CTRL + A (optional)",
-     "grid": "plain | select | done", "formula": "optional formula bar text"}
+    {"say": "Devanagari voice line", "events": [ ... ]},
+    {"say": "CTA line", "end": true}
   ],
+  "end": {"title": "सबका Total\n*2 सेकंड* में", "keys": ["Alt", "="], "example": "3 short lines\nof the result", "badge": "हर Excel में", "sub": "line under the card", "free": "FREE FILE ⬇ (only if a file really exists)"},
+  "save": "Save करो, कल काम आएगा",
   "title": "...", "description": "...", "caption": "...", "tags": ["..."]
 }
 ```
-Grid notes: `null` in a row = that row's Total cell (filled only when `grid` is `done`). `total_row: true` adds a Total row. Leave out `grid` (top level) if the trick needs no table; the last scene never shows the grid.
+Sheet: `rows[0]` is the header row; cell refs are Excel style (A1, E6). Use `""` for empty cells. 4 to 6 columns, widths 150 to 300 px (text columns wider). `zoom` 1.5 to 1.8 (bigger = closer).
+
+Events (inside a scene; `at` = seconds from the scene start, negative = from the scene end; default 0.15):
+| do | fields | what it shows |
+|---|---|---|
+| `type` | `cell`, `text` (use `\n` for a new line inside the cell), optional `cps`, `keep` | letter-by-letter typing in that cell with key clicks |
+| `move` | `cell` | the active cell and mouse jump there; the camera follows |
+| `key` | `keys` e.g. `["Alt","Enter"]`, optional `dur` | big keycaps pop up near the active cell |
+| `tag` | `text`, `kind` error/success/info, optional `cell`, `dur` | red, green or blue label under the cell |
+| `select` / `deselect` | `range` e.g. `A1:E6` | green selection over a range |
+| `fill` | `cells` {"E2":"405",...}, optional `formulas` {"E2":"=SUM(B2:D2)"} | values appear one by one, highlighted, with a ding |
+| `clear` | `cell` | empties the cell |
+| `zoom` | `scale`, optional `cell` | smooth camera zoom (1.1 = whole table, 1.75 = close-up) |
+| `card` | `title`, `kicker`, `items` [..], optional `example`, `dur` | numbered popup card over the sheet (e.g. "4 तरीके") |
+
+Rules: one clear action per scene, in sync with what the voice says in that scene. Mark the first CTA scene with `"end": true` (the end card shows from there). Every value you `fill` must be worked out and correct. Copy `studio/queue/2026-12-21.json` as the model.
 
 ## Topic bank (from the playbook, priority order)
 1. Fresher vs Senior: Flash Fill, Ctrl+E (Excel 2013+)

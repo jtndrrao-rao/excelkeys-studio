@@ -1,29 +1,225 @@
 {
-  "date": "2026-12-21",
-  "slug": "excel-total-shortcut-alt-equals",
-  "hook": "POV: Boss ने बोला \"5 मिनट में Total भेजो\" 😰",
-  "grid": {
-    "file": "Sales_Report.xlsx",
-    "columns": ["Region", "Jan", "Feb", "Mar", "Total"],
-    "rows": [
-      ["Mumbai", 120, 135, 150, null],
-      ["Delhi", 110, 95, 130, null],
-      ["Pune", 80, 90, 85, null],
-      ["Thane", 60, 75, 70, null]
-    ],
-    "total_row": true
-  },
-  "scenes": [
-    {"say": "बॉस ने बोला, पाँच मिनट में पूरा टोटल भेजो।", "grid": "plain"},
-    {"say": "एक-एक रो में SUM लगाओगे? मत लगाओ।", "screen": "हर row में SUM? ❌", "grid": "plain", "formula": "=SUM(B2:D2)"},
-    {"say": "पूरा डेटा सिलेक्ट करो, कंट्रोल A।", "badge": "CTRL + A", "grid": "select"},
-    {"say": "अब दबाओ, ऑल्ट और बराबर।", "badge": "ALT + =", "grid": "select", "formula": "=SUM(B2:D2)"},
-    {"say": "रो और कॉलम, दोनों का टोटल, दो सेकंड में।", "screen": "Row + Column Total = 2 सेकंड ✅", "grid": "done", "formula": "=SUM(B6:D6)"},
-    {"say": "सेव कर लो, कल काम आएगा।", "screen": "Save कर लो 🔖", "grid": "done"},
-    {"say": "और उस दोस्त को भेजो, जो अभी भी कैलकुलेटर से टोटल करता है।", "screen": "Calculator वाले दोस्त को भेजो 📤"}
+ "date": "2026-12-21",
+ "slug": "excel-total-shortcut-alt-equals",
+ "hook": "*POV:* Boss ने बोला\n*5 मिनट में Total भेजो* 😰",
+ "pill": "और Tricks चैनल पर",
+ "sheet": {
+  "cols": [
+   {
+    "w": 250
+   },
+   {
+    "w": 165
+   },
+   {
+    "w": 165
+   },
+   {
+    "w": 165
+   },
+   {
+    "w": 190
+   }
   ],
-  "title": "Excel में सबका Total 2 सेकंड में | Alt + = Shortcut #shorts",
-  "description": "Excel में Row और Column का Total एक साथ कैसे निकालें? पूरा data select करो (Ctrl + A), फिर Alt + = दबाओ। Excel हर row और हर column का SUM अपने आप लगा देता है। ये shortcut Excel 2010 से हर version में चलता है।\n\nSteps:\n1. Data के साथ एक खाली Total row और Total column रखो।\n2. Ctrl + A से पूरा data select करो।\n3. Alt + = दबाओ (AutoSum)।\n\nऐसे और Excel shortcuts और free templates: https://excelkeys.in\n\n#excel #exceltips #excelshortcuts #officelife #excelkeys",
-  "caption": "Boss ने 5 मिनट दिए, Excel ने 2 सेकंड लिए 😎\nCtrl + A, फिर Alt + =. Row और column दोनों का total एक साथ, हर Excel version में।\nSave करो और उस दोस्त को भेजो जो अभी भी calculator से total करता है 🧮\n#excel #exceltips #officelife #corporatelife #excelkeys",
-  "tags": ["excel shortcut", "excel total shortcut", "alt equals excel", "autosum shortcut", "excel tips in hindi", "excel sum shortcut", "excel keys"]
+  "rows": [
+   [
+    "Region",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Total"
+   ],
+   [
+    "Mumbai",
+    120,
+    135,
+    150,
+    ""
+   ],
+   [
+    "Delhi",
+    110,
+    95,
+    130,
+    ""
+   ],
+   [
+    "Pune",
+    80,
+    90,
+    85,
+    ""
+   ],
+   [
+    "Thane",
+    60,
+    75,
+    70,
+    ""
+   ],
+   [
+    "Total",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "active": "B2",
+  "zoom": 1.6
+ },
+ "scenes": [
+  {
+   "say": "बॉस ने बोला, पाँच मिनट में पूरा टोटल भेजो।",
+   "events": [
+    {
+     "do": "tag",
+     "text": "⏰ सिर्फ 5 मिनट!",
+     "kind": "error",
+     "at": 1.0,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "say": "एक-एक रो में SUM लगाओगे? मत लगाओ।",
+   "events": [
+    {
+     "do": "type",
+     "cell": "E2",
+     "text": "=SUM(B2:D2)",
+     "at": 0.1
+    },
+    {
+     "do": "tag",
+     "text": "हर row में? ✕",
+     "kind": "error",
+     "at": -1.1,
+     "dur": 1.0
+    },
+    {
+     "do": "clear",
+     "cell": "E2",
+     "at": -0.1
+    }
+   ]
+  },
+  {
+   "say": "पूरा डेटा सिलेक्ट करो, कंट्रोल A।",
+   "events": [
+    {
+     "do": "move",
+     "cell": "A1",
+     "at": 0.1
+    },
+    {
+     "do": "key",
+     "keys": [
+      "Ctrl",
+      "A"
+     ],
+     "at": 1.2
+    },
+    {
+     "do": "select",
+     "range": "A1:E6",
+     "at": 1.35
+    },
+    {
+     "do": "zoom",
+     "scale": 1.12,
+     "cell": "C3",
+     "at": 1.35
+    }
+   ]
+  },
+  {
+   "say": "अब दबाओ, ऑल्ट और बराबर।",
+   "events": [
+    {
+     "do": "key",
+     "keys": [
+      "Alt",
+      "="
+     ],
+     "at": 0.9
+    },
+    {
+     "do": "fill",
+     "at": 1.5,
+     "cells": {
+      "E2": "405",
+      "E3": "335",
+      "E4": "255",
+      "E5": "205",
+      "B6": "370",
+      "C6": "395",
+      "D6": "435",
+      "E6": "1200"
+     },
+     "formulas": {
+      "E2": "=SUM(B2:D2)",
+      "E6": "=SUM(B6:D6)"
+     }
+    }
+   ]
+  },
+  {
+   "say": "रो और कॉलम, दोनों का टोटल, दो सेकंड में।",
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0.1
+    },
+    {
+     "do": "zoom",
+     "scale": 1.75,
+     "cell": "E6",
+     "at": 0.15
+    },
+    {
+     "do": "move",
+     "cell": "E6",
+     "at": 0.2
+    },
+    {
+     "do": "tag",
+     "text": "2 सेकंड में ✓",
+     "kind": "success",
+     "at": 1.0,
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "say": "सेव कर लो, कल काम आएगा।",
+   "end": true
+  },
+  {
+   "say": "और उस दोस्त को भेजो, जो अभी भी कैलकुलेटर से टोटल करता है।"
+  }
+ ],
+ "end": {
+  "title": "सबका Total\n*2 सेकंड* में",
+  "keys": [
+   "Alt",
+   "="
+  ],
+  "example": "Ctrl + A\nफिर Alt + =\nRow + Column Total ✓",
+  "badge": "हर Excel में",
+  "sub": "Calculator वाले दोस्त को भेजो 📤"
+ },
+ "save": "Save करो, कल काम आएगा",
+ "title": "Excel में सबका Total 2 सेकंड में | Alt + = Shortcut #shorts",
+ "description": "Excel में Row और Column का Total एक साथ कैसे निकालें? पूरा data select करो (Ctrl + A), फिर Alt + = दबाओ। Excel हर row और हर column का SUM अपने आप लगा देता है। ये shortcut Excel 2010 से हर version में चलता है।\n\nSteps:\n1. Data के साथ एक खाली Total row और Total column रखो।\n2. Ctrl + A से पूरा data select करो।\n3. Alt + = दबाओ (AutoSum)।\n\nऐसे और Excel shortcuts और free templates: https://excelkeys.in\n\n#excel #exceltips #excelshortcuts #officelife #excelkeys",
+ "caption": "Boss ने 5 मिनट दिए, Excel ने 2 सेकंड लिए 😎\nCtrl + A, फिर Alt + =. Row और column दोनों का total एक साथ, हर Excel version में।\nSave करो और उस दोस्त को भेजो जो अभी भी calculator से total करता है 🧮\n#excel #exceltips #officelife #corporatelife #excelkeys",
+ "tags": [
+  "excel shortcut",
+  "excel total shortcut",
+  "alt equals excel",
+  "autosum shortcut",
+  "excel tips in hindi",
+  "excel sum shortcut",
+  "excel keys"
+ ]
 }
