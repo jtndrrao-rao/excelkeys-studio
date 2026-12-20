@@ -59,6 +59,8 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0c1040;font-family:'
 #cap .c{background:#fcd34d;color:#141414}
 #site{position:absolute;top:390px;left:0;right:0;text-align:center;color:#b8bde6;font-weight:700;font-size:34px;letter-spacing:3px}
 #follow{position:absolute;top:230px;left:50%;transform:translateX(-50%);font-weight:800;font-size:40px;padding:14px 34px;border-radius:14px;display:none;white-space:nowrap}
+#remind{position:absolute;top:235px;left:50%;font-weight:800;font-size:38px;padding:12px 30px;border-radius:999px;display:none;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+#remind .bell{display:inline-block;transform-origin:50% 10%}
 #save{position:absolute;top:320px;left:50%;transform:translateX(-50%) rotate(-1deg);background:#fcd34d;color:#3b2500;font-weight:800;font-size:34px;padding:8px 24px;border-radius:10px;display:none;white-space:nowrap}
 </style></head>
 <body>
@@ -77,7 +79,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0c1040;font-family:'
  <div id="end"></div>
  <div id="endsub"></div>
 </div>
-<div id="bottom"><div id="cap"></div><div id="follow"></div><div id="save"></div><div id="site">excelkeys.in</div></div>
+<div id="bottom"><div id="cap"></div><div id="remind"></div><div id="follow"></div><div id="save"></div><div id="site">excelkeys.in</div></div>
 <script>
 {
 const J=window.JOB, S=J.sheet;
@@ -172,8 +174,11 @@ const cam=camAt(t,lay,st.active);
   const op=Math.min(1,dt/0.3);$('scrim').style.cssText=`display:block;opacity:${op}`;$('end').style.cssText=`display:block;opacity:${op};transform:scale(${0.9+0.1*pop(dt/0.35)})`;$('endsub').style.cssText=`display:block;opacity:${op}`}
  else{['scrim','end','endsub'].forEach(i=>$(i).style.display='none');lastEnd=false}
  $('cap').innerHTML=capAt(t);
+ const rm=$('remind');let rem=null;
+ for(const r of (J.reminders||[])){if(t>=r.t&&t<r.t+2.4&&!(J.endAt!=null&&t>=J.endAt)){rem={r,dt:t-r.t}}}
+ if(rem){const k=rem.r.kind==='templates';rm.innerHTML=(k?'<span class="bell">📥</span> ':'<span class="bell">🔔</span> ')+esc(rem.r.text);const sc=pop(rem.dt/0.3),op=rem.dt>2.1?Math.max(0,(2.4-rem.dt)/0.3):1;const sh=Math.sin(rem.dt*28)*Math.max(0,1-rem.dt/0.9)*18;rm.style.cssText=`display:block;background:${k?'#22c55e':'#e5332a'};color:#fff;opacity:${op};transform:translateX(-50%) scale(${sc})`;rm.querySelector('.bell').style.transform=`rotate(${sh}deg)`}else rm.style.display='none';
  const fo=$('follow'),sv=$('save');const tf=J.total-2.0;
- if(t>=tf){const fol=t>=J.total-1.2;fo.textContent=fol?'FOLLOWED ✓':'+ FOLLOW';fo.style.cssText=`display:block;background:${fol?'#4b5070':'#e5332a'};color:#fff;transform:translateX(-50%) scale(${pop((t-tf)/0.3)})`;sv.textContent=J.save||'Save करो, बाद में काम आएगा';sv.style.display='block'}
+ if(t>=tf){const fol=t>=J.total-1.2;fo.textContent=fol?'SUBSCRIBED ✓':'🔔 SUBSCRIBE';fo.style.cssText=`display:block;background:${fol?'#4b5070':'#e5332a'};color:#fff;transform:translateX(-50%) scale(${pop((t-tf)/0.3)})`;sv.textContent=J.save||'Save करो, बाद में काम आएगा';sv.style.display='block'}
  else{fo.style.display='none';sv.style.display='none'}
  return true;
 };

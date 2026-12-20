@@ -17,5 +17,5 @@
 If he asks for changes instead, update the draft with `vidiq_social_post_draft_update` (never a second draft) and show it again.
 
 ## Saved answers
-- YouTube "altered or synthetic content" (`containsSyntheticMedia`): not answered yet. Ask Jitendra; save his answer here.
+- YouTube "altered or synthetic content" (`containsSyntheticMedia`): **false** (Jitendra answered "No", 20 Dec 2026).
 - Default publish time: 7:00 PM IST, Shorts every day.

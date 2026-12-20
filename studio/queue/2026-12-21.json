@@ -192,11 +192,11 @@
    ]
   },
   {
-   "say": "सेव कर लो, कल काम आएगा।",
+   "say": "सेव कर लो, और उस दोस्त को भेजो जो अभी भी कैलकुलेटर से टोटल करता है।",
    "end": true
   },
   {
-   "say": "और उस दोस्त को भेजो, जो अभी भी कैलकुलेटर से टोटल करता है।"
+   "say": "ऐसी रोज़ एक नई ट्रिक के लिए सब्सक्राइब करो, और फ्री एक्सेल टेम्पलेट्स के लिए एक्सेल कीज़ डॉट इन देखो।"
   }
  ],
  "end": {
@@ -207,11 +207,11 @@
   ],
   "example": "Ctrl + A\nफिर Alt + =\nRow + Column Total ✓",
   "badge": "हर Excel में",
-  "sub": "Calculator वाले दोस्त को भेजो 📤"
+  "sub": "Subscribe करो | Free Templates: excelkeys.in"
  },
- "save": "Save करो, कल काम आएगा",
+ "save": "Save करो, दोस्त को भेजो 📤",
  "title": "Excel में सबका Total 2 सेकंड में | Alt + = Shortcut #shorts",
- "description": "Excel में Row और Column का Total एक साथ कैसे निकालें? पूरा data select करो (Ctrl + A), फिर Alt + = दबाओ। Excel हर row और हर column का SUM अपने आप लगा देता है। ये shortcut Excel 2010 से हर version में चलता है।\n\nSteps:\n1. Data के साथ एक खाली Total row और Total column रखो।\n2. Ctrl + A से पूरा data select करो।\n3. Alt + = दबाओ (AutoSum)।\n\nऐसे और Excel shortcuts और free templates: https://excelkeys.in\n\n#excel #exceltips #excelshortcuts #officelife #excelkeys",
+ "description": "Excel में Row और Column का Total एक साथ कैसे निकालें? पूरा data select करो (Ctrl + A), फिर Alt + = दबाओ। Excel हर row और हर column का SUM अपने आप लगा देता है। ये shortcut Excel 2010 से हर version में चलता है।\n\nSteps:\n1. Data के साथ एक खाली Total row और Total column रखो।\n2. Ctrl + A से पूरा data select करो।\n3. Alt + = दबाओ (AutoSum)।\n\n🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।\n📥 Free Excel templates download करो: https://excelkeys.in\n\n#excel #exceltips #excelshortcuts #officelife #excelkeys",
  "caption": "Boss ने 5 मिनट दिए, Excel ने 2 सेकंड लिए 😎\nCtrl + A, फिर Alt + =. Row और column दोनों का total एक साथ, हर Excel version में।\nSave करो और उस दोस्त को भेजो जो अभी भी calculator से total करता है 🧮\n#excel #exceltips #officelife #corporatelife #excelkeys",
  "tags": [
   "excel shortcut",

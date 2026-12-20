@@ -159,14 +159,21 @@ def build_timeline(job, work, dry):
                 e["cps"] = float(e.get("cps") or min(22.0, max(9.0, len(e["text"]) / room)))
             events.append(e)
         t += d
-    return {"voices": voices, "total": t, "caps": caps, "events": events, "endAt": end_at, "engine": engine}
+    rem = job.get("reminders")
+    if rem is None:  # default: subscribe reminder at ~30%, templates reminder at ~62% of the video
+        lim = end_at if end_at is not None else t
+        rem = [{"at": round(lim * 0.30, 2), "kind": "subscribe", "text": "Subscribe करो, रोज़ 1 Excel Trick"},
+               {"at": round(lim * 0.68, 2), "kind": "templates", "text": "Free Templates: excelkeys.in"}]
+    reminders = [{"t": float(r["at"]), "kind": r.get("kind", "subscribe"), "text": r["text"]} for r in rem]
+    return {"voices": voices, "total": t, "caps": caps, "events": events, "endAt": end_at, "engine": engine,
+            "reminders": reminders}
 
 
 # ---------------- frames ----------------
 def page_html(job, tl):
     data = {"hook": job["hook"], "pill": job.get("pill"), "sheet": job["sheet"], "events": tl["events"],
             "caps": tl["caps"], "endAt": tl["endAt"], "end": job.get("end", {}), "total": tl["total"],
-            "save": job.get("save")}
+            "save": job.get("save"), "reminders": tl["reminders"]}
     js = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     src = (HERE / "engine.html").read_text(encoding="utf-8")
     return src.replace("<script>\n{", f"<script>window.JOB={js};</script>\n<script>\n{{", 1)
@@ -270,6 +277,9 @@ def sfx_track(tl):
             put("whoosh", t)
         elif do == "select":
             put("tick", t)
+    for r in tl.get("reminders", []):
+        put("pop", r["t"])
+        put("ding", r["t"] + 0.12)
     if tl["endAt"] is not None:
         put("whoosh", tl["endAt"])
         put("ding", tl["endAt"] + 0.3)

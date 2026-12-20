@@ -17,7 +17,9 @@ Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM
 - One contrast number (2 घंटे vs 2 सेकंड). Every shortcut gets its own scene with `badge`.
 - Length: 6 to 8 scenes, about 18 to 30 seconds. Each `say` line is short (under 14 words).
 - `say` lines are **fully in Devanagari Hindi** (English product words written in Devanagari: एक्सेल, कंट्रोल, टोटल). The `screen` text may mix Hindi and English with one emoji.
-- Last scene = CTA: "सेव कर लो" + "उस दोस्त को भेजो जो..." or "कमेंट करो: SHEET". Only promise a sheet if one exists.
+- CTA in the voice, every video: second-last scene = "सेव कर लो" + share-to-a-friend line (mark it `"end": true`); last scene = "सब्सक्राइब करो" + "फ्री एक्सेल टेम्पलेट्स के लिए एक्सेल कीज़ डॉट इन देखो". The engine also pops up a Subscribe reminder at ~30% and a Free Templates reminder at ~68% of the video by itself (override with a top-level `reminders` list only if needed).
+- Description must include the lines "🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।" and "📥 Free Excel templates download करो: https://excelkeys.in".
+- Old CTA rule (still applies to the wording): "सेव कर लो" + "उस दोस्त को भेजो जो..." or "कमेंट करो: SHEET". Only promise a sheet if one exists.
 - Data in the grid is dummy, small and realistic (Indian cities, months, names); totals must be correct.
 
 ## SEO pack (SEO, AEO, GEO, E-E-A-T)
