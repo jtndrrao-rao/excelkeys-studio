@@ -18,4 +18,5 @@ If he asks for changes instead, update the draft with `vidiq_social_post_draft_u
 
 ## Saved answers
 - YouTube "altered or synthetic content" (`containsSyntheticMedia`): **false** (Jitendra answered "No", 20 Dec 2026).
-- Default publish time: 7:00 PM IST, Shorts every day.
+- Default publish time: 7:00 PM IST, Shorts every day. If another video is already planned that day, use 9:00 AM IST.
+- Keyword research is approved (5 vidIQ credits per video). Proven India phrases (vidIQ, 20 Dec 2026): "ms excel" (high volume, low competition), "excel shortcut keys", "excel shortcut", "excel autosum", "how to sum in excel", "excel tips", "excel for beginners", "learn excel". Put the strongest phrase at the start of the title.

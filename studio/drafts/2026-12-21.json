@@ -1,12 +1,12 @@
 {
   "date": "2026-12-21",
   "postId": "3da04c64-299e-4d77-85a2-a0b84ca71ee8",
-  "revision": "b271f628",
-  "publishAt": "2026-12-21T19:00:00+05:30",
+  "revision": "70971df7",
+  "publishAt": "2026-12-21T09:00:00+05:30",
   "destinations": [
     "YOUTUBE"
   ],
   "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2026-12-21",
   "status": "waiting_for_ok",
-  "note": "video v2 with subscribe/templates reminders"
+  "note": "v2 video, keyword-researched title/tags, morning slot"
 }
