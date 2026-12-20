@@ -1,0 +1,21 @@
+# Publishing rules (vidIQ): nothing goes out without Jitendra's OK
+
+## Daily draft (done by the scheduled writer task, after the Short is rendered)
+1. `vidiq_social_account_list`: YouTube channel `UCasWsOojKrB7Teoic36zNRQ`; add Instagram and Facebook Page destinations only if `canPublish` is true.
+2. `vidiq_video_upload` with `url` = the release's `short.mp4` download link; `vidiq_upload_image` with the release's `cover.png`.
+3. `vidiq_social_post_draft_create`, one draft for all platforms:
+   - YOUTUBE: `title`, `text` = description, `tags`, `categoryId` 27 (Education), `privacyStatus` "public", `publishAt` = `<date>T19:00:00+05:30`, `thumbnailImageId` = cover, `containsSyntheticMedia` = the saved answer below.
+   - INSTAGRAM (Reel) and FACEBOOK_PAGES: `text` = caption, same `publishAt`.
+4. Never call `vidiq_social_post_publish` here. Save `studio/drafts/<date>.json` (postId, revision, publishAt, destinations, release, status "waiting_for_ok"), commit and push.
+5. Message Jitendra: video link, title, first line of the description, tags, schedule, and "OK ke liye is project ki chat mein likho: `<date> OK`".
+
+## When Jitendra writes "<date> OK" (any chat in the Excel Keys project)
+1. Read `studio/drafts/<date>.json`, then `vidiq_social_post_draft_get` with the postId; show him the final draft once if anything changed.
+2. If the publish time has passed, ask for a new time before publishing.
+3. `vidiq_social_post_publish` with postId and the current revision. Report each destination's result.
+4. Set status "scheduled" in the drafts file, commit and push.
+If he asks for changes instead, update the draft with `vidiq_social_post_draft_update` (never a second draft) and show it again.
+
+## Saved answers
+- YouTube "altered or synthetic content" (`containsSyntheticMedia`): not answered yet. Ask Jitendra; save his answer here.
+- Default publish time: 7:00 PM IST, Shorts every day.
