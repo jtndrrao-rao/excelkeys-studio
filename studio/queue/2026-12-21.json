@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-21",
+  "slug": "excel-total-shortcut-alt-equals",
+  "hook": "POV: Boss ने बोला \"5 मिनट में Total भेजो\" 😰",
+  "grid": {
+    "file": "Sales_Report.xlsx",
+    "columns": ["Region", "Jan", "Feb", "Mar", "Total"],
+    "rows": [
+      ["Mumbai", 120, 135, 150, null],
+      ["Delhi", 110, 95, 130, null],
+      ["Pune", 80, 90, 85, null],
+      ["Thane", 60, 75, 70, null]
+    ],
+    "total_row": true
+  },
+  "scenes": [
+    {"say": "बॉस ने बोला, पाँच मिनट में पूरा टोटल भेजो।", "grid": "plain"},
+    {"say": "एक-एक रो में SUM लगाओगे? मत लगाओ।", "screen": "हर row में SUM? ❌", "grid": "plain", "formula": "=SUM(B2:D2)"},
+    {"say": "पूरा डेटा सिलेक्ट करो, कंट्रोल A।", "badge": "CTRL + A", "grid": "select"},
+    {"say": "अब दबाओ, ऑल्ट और बराबर।", "badge": "ALT + =", "grid": "select", "formula": "=SUM(B2:D2)"},
+    {"say": "रो और कॉलम, दोनों का टोटल, दो सेकंड में।", "screen": "Row + Column Total = 2 सेकंड ✅", "grid": "done", "formula": "=SUM(B6:D6)"},
+    {"say": "सेव कर लो, कल काम आएगा।", "screen": "Save कर लो 🔖", "grid": "done"},
+    {"say": "और उस दोस्त को भेजो, जो अभी भी कैलकुलेटर से टोटल करता है।", "screen": "Calculator वाले दोस्त को भेजो 📤"}
+  ],
+  "title": "Excel में सबका Total 2 सेकंड में | Alt + = Shortcut #shorts",
+  "description": "Excel में Row और Column का Total एक साथ कैसे निकालें? पूरा data select करो (Ctrl + A), फिर Alt + = दबाओ। Excel हर row और हर column का SUM अपने आप लगा देता है। ये shortcut Excel 2010 से हर version में चलता है।\n\nSteps:\n1. Data के साथ एक खाली Total row और Total column रखो।\n2. Ctrl + A से पूरा data select करो।\n3. Alt + = दबाओ (AutoSum)।\n\nऐसे और Excel shortcuts और free templates: https://excelkeys.in\n\n#excel #exceltips #excelshortcuts #officelife #excelkeys",
+  "caption": "Boss ने 5 मिनट दिए, Excel ने 2 सेकंड लिए 😎\nCtrl + A, फिर Alt + =. Row और column दोनों का total एक साथ, हर Excel version में।\nSave करो और उस दोस्त को भेजो जो अभी भी calculator से total करता है 🧮\n#excel #exceltips #officelife #corporatelife #excelkeys",
+  "tags": ["excel shortcut", "excel total shortcut", "alt equals excel", "autosum shortcut", "excel tips in hindi", "excel sum shortcut", "excel keys"]
+}

@@ -1,0 +1,43 @@
+name: Excel Keys Short factory
+
+# Runs on GitHub's servers: no laptop needed.
+# A new script in studio/queue/ (pushed by the daily Claude scheduled task) starts it.
+on:
+  push:
+    paths: ["studio/queue/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: excelkeys-shorts
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install video tools and Hindi fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-core fonts-noto-color-emoji
+          pip install -q edge-tts playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Render every new Short and attach it to a release
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in studio/queue/*.json; do
+            d=$(basename "$f" .json)
+            if gh release view "short-$d" >/dev/null 2>&1; then echo "Already made: $d"; continue; fi
+            python studio/render/render.py "$f"
+            title=$(python -c "import json;print(json.load(open('$f',encoding='utf-8'))['title'])")
+            gh release create "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" \
+              --title "Short $d: $title" --notes-file "studio/out/$d/upload.md"
+          done
