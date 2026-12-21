@@ -133,11 +133,43 @@ def chunk(words, maxw=3, maxc=17):
 
 
 # ---------------- timeline ----------------
+MEME_KINDS = {"fall", "fly", "crash", "sweat", "freeze", "blown"}
+
+
+def silent(out, secs):
+    sh("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", f"{secs:.3f}", out)
+
+
+def meme_item(m, t, default_dur):
+    kind = m.get("kind", "fall")
+    if kind not in MEME_KINDS:
+        raise SystemExit(f"Unknown meme kind {kind!r}; use one of {sorted(MEME_KINDS)}")
+    return {"t": round(t, 3), "dur": float(m.get("dur", default_dur)), "kind": kind, "text": m.get("text", ""),
+            "bubble": m.get("bubble"), "size": m.get("size")}
+
+
 def build_timeline(job, work, dry):
     scenes = job["scenes"]
     voices, t, caps, events, engine = [], 0.0, [], [], ""
     end_at = None
+    memes = []
+    co = job.get("coldopen")
+    if co:  # original cartoon cold open before the first voice line
+        m = meme_item(co, 0.0, 1.8)
+        raw = work / "coldopen.wav"
+        silent(raw, m["dur"])
+        voices.append(raw)
+        memes.append(m)
+        t = m["dur"]
     for i, sc in enumerate(scenes):
+        if sc.get("meme") and not sc.get("say"):  # mid-video meme cutaway (no voice)
+            m = meme_item(sc["meme"], t, 1.5)
+            raw = work / f"meme{i:02d}.wav"
+            silent(raw, m["dur"])
+            voices.append(raw)
+            memes.append(m)
+            t += m["dur"]
+            continue
         raw = work / f"voice{i:02d}.wav"
         engine, s0, s1 = make_voice(sc["say"], raw, dry)
         d = duration(raw) + PAD + (TAIL if i == len(scenes) - 1 else 0)
@@ -165,15 +197,16 @@ def build_timeline(job, work, dry):
         rem = [{"at": round(lim * 0.30, 2), "kind": "subscribe", "text": "Subscribe करो, रोज़ 1 Excel Trick"},
                {"at": round(lim * 0.68, 2), "kind": "templates", "text": "Free Templates: excelkeys.in"}]
     reminders = [{"t": float(r["at"]), "kind": r.get("kind", "subscribe"), "text": r["text"]} for r in rem]
+    cover_t = (memes[0]["dur"] if co else 0.0) + 0.6
     return {"voices": voices, "total": t, "caps": caps, "events": events, "endAt": end_at, "engine": engine,
-            "reminders": reminders}
+            "reminders": reminders, "memes": memes, "cover_t": cover_t}
 
 
 # ---------------- frames ----------------
 def page_html(job, tl):
     data = {"hook": job["hook"], "pill": job.get("pill"), "sheet": job["sheet"], "events": tl["events"],
             "caps": tl["caps"], "endAt": tl["endAt"], "end": job.get("end", {}), "total": tl["total"],
-            "save": job.get("save"), "reminders": tl["reminders"]}
+            "save": job.get("save"), "reminders": tl["reminders"], "memes": tl.get("memes", [])}
     js = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     src = (HERE / "engine.html").read_text(encoding="utf-8")
     return src.replace("<script>\n{", f"<script>window.JOB={js};</script>\n<script>\n{{", 1)
@@ -236,6 +269,22 @@ def noise(dur, vol, lo=2000, hi=8000, shape="click"):
     return vol * x * env
 
 
+def sweep(f0, f1, dur, vol, decay=0.0, vib=0.0):
+    t = np.arange(int(SR * dur)) / SR
+    f = f0 + (f1 - f0) * t / dur + vib * np.sin(2 * np.pi * 14 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return vol * np.sin(ph) * np.exp(-decay * t)
+
+
+def scratch(dur, vol):
+    rng = np.random.default_rng(3)
+    x = rng.standard_normal(int(SR * dur))
+    t = np.arange(len(x)) / SR
+    am = 0.5 + 0.5 * np.sin(2 * np.pi * 9 * t)
+    sw = sweep(900, 240, dur, 1.0) + sweep(500, 1300, dur, 0.6)
+    return vol * (0.55 * x * am + sw) * np.minimum(1, (dur - t) / 0.08)
+
+
 def sfx_track(tl):
     total = tl["total"]
     out = np.zeros(int(SR * (total + 1)))
@@ -245,6 +294,15 @@ def sfx_track(tl):
         "ding": mix(tone(1568, 0.7, 0.26, 5), tone(2093, 0.6, 0.12, 6)),
         "buzz": tone(150, 0.28, 0.12, 6, "square"),
         "whoosh": noise(0.45, 0.22, 500, 3500, "swell"),
+        "fallwhistle": sweep(1900, 350, 0.65, 0.16),
+        "thud": mix(tone(70, 0.5, 0.55, 9), noise(0.12, 0.25, 60, 400)),
+        "boing": sweep(160, 420, 0.45, 0.22, 3.0, 60),
+        "rise": mix(noise(0.6, 0.2, 800, 6000, "swell"), sweep(300, 1600, 0.6, 0.1)),
+        "sparkle": mix(mix(tone(2637, 0.4, 0.1, 9), tone(3136, 0.35, 0.08, 10)), tone(3951, 0.3, 0.06, 12)),
+        "scratch": scratch(0.38, 0.3),
+        "boom": mix(sweep(90, 38, 1.1, 0.6, 3.5), noise(0.3, 0.22, 40, 300)),
+        "glass": mix(noise(0.35, 0.3, 2500, 11000), mix(tone(3520, 0.5, 0.1, 7), tone(4186, 0.4, 0.08, 8))),
+        "fasttick": noise(0.02, 0.2, 2500, 8000),
     }
 
     def put(name, at):
@@ -277,6 +335,31 @@ def sfx_track(tl):
             put("whoosh", t)
         elif do == "select":
             put("tick", t)
+    for m in tl.get("memes", []):
+        t0, d, k = m["t"], m["dur"], m["kind"]
+        put("whoosh", max(0, t0 - 0.05))
+        if k == "fall":
+            put("buzz", t0 + 0.05)
+            put("fallwhistle", t0 + d * 0.28)
+            put("thud", t0 + d * 0.62)
+            put("boing", t0 + d * 0.7)
+        elif k == "fly":
+            put("rise", t0 + d * 0.22)
+            put("sparkle", t0 + d * 0.45)
+            put("sparkle", t0 + d * 0.7)
+        elif k == "crash":
+            put("glass", t0 + d * 0.3)
+            put("thud", t0 + d * 0.55)
+        elif k == "sweat":
+            for q in range(int(d / 0.12)):
+                put("fasttick", t0 + 0.1 + q * 0.12)
+        elif k == "freeze":
+            put("scratch", t0)
+            put("pop", t0 + d * 0.2)
+        elif k == "blown":
+            put("rise", t0)
+            put("boom", t0 + d * 0.35)
+            put("sparkle", t0 + d * 0.45)
     for r in tl.get("reminders", []):
         put("pop", r["t"])
         put("ding", r["t"] + 0.12)
@@ -353,7 +436,7 @@ def build(queue_file, dry=False, preview=False):
     sh("ffmpeg", "-y", "-loglevel", "error", "-framerate", FPS, "-i", fdir / "f%05d.jpg", "-i", audio,
        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy",
        "-shortest", "-movflags", "+faststart", final)
-    cover_frame = fdir / f"f{min(nframes - 1, int(0.6 * FPS)):05d}.jpg"
+    cover_frame = fdir / f"f{min(nframes - 1, int(tl.get('cover_t', 0.6) * FPS)):05d}.jpg"
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", cover_frame, "-vf", "scale=1080:1920", outdir / "cover.png")
 
     upload = (f"# {job['title']}\n\n**Voice:** {tl['engine']}" + (f" (Sarvam problem: {SARVAM_NOTE})" if SARVAM_NOTE and not tl['engine'].startswith('sarvam') else "") + "  \n" + f"**Length:** {tl['total']:.1f} s\n\n"

@@ -62,6 +62,8 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0c1040;font-family:'
 #remind{position:absolute;top:235px;left:50%;font-weight:800;font-size:38px;padding:12px 30px;border-radius:999px;display:none;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.35)}
 #remind .bell{display:inline-block;transform-origin:50% 10%}
 #save{position:absolute;top:320px;left:50%;transform:translateX(-50%) rotate(-1deg);background:#fcd34d;color:#3b2500;font-weight:800;font-size:34px;padding:8px 24px;border-radius:10px;display:none;white-space:nowrap}
+#meme{position:absolute;inset:0;z-index:20;display:none;overflow:hidden}
+#meme svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
 </style></head>
 <body>
 <div id="top">
@@ -79,6 +81,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0c1040;font-family:'
  <div id="end"></div>
  <div id="endsub"></div>
 </div>
+<div id="meme"></div>
 <div id="bottom"><div id="cap"></div><div id="remind"></div><div id="follow"></div><div id="save"></div><div id="site">excelkeys.in</div></div>
 <script>
 {
@@ -180,6 +183,90 @@ const cam=camAt(t,lay,st.active);
  const fo=$('follow'),sv=$('save');const tf=J.total-2.0;
  if(t>=tf){const fol=t>=J.total-1.2;fo.textContent=fol?'SUBSCRIBED ✓':'🔔 SUBSCRIBE';fo.style.cssText=`display:block;background:${fol?'#4b5070':'#e5332a'};color:#fff;transform:translateX(-50%) scale(${pop((t-tf)/0.3)})`;sv.textContent=J.save||'Save करो, बाद में काम आएगा';sv.style.display='block'}
  else{fo.style.display='none';sv.style.display='none'}
+ return true;
+};
+
+// ---------- original cartoon meme cutaways (cold open + mid-video) ----------
+const MEMES=(J.memes||[]);
+const R2=d=>d*Math.PI/180;
+function face(mood,r){
+ const e=(x)=>{if(mood==='dizzy')return`<path d="M${x-16} -16 l32 32 M${x+16} -16 l-32 32" stroke="#111" stroke-width="9" stroke-linecap="round"/>`;
+  if(mood==='cool')return'';
+  const big=mood==='shock'||mood==='blown';return`<circle cx="${x}" cy="0" r="${big?17:12}" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="${x}" cy="${big?2:3}" r="${big?7:6}" fill="#111"/>`};
+ let m='';
+ if(mood==='shock'||mood==='blown')m=`<ellipse cx="0" cy="34" rx="16" ry="22" fill="#111"/>`;
+ else if(mood==='dizzy')m=`<path d="M-20 34 q10 -12 20 0 q10 12 20 0" stroke="#111" stroke-width="7" fill="none"/>`;
+ else if(mood==='worried')m=`<path d="M-24 40 q24 -22 48 0" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-40 -34 l22 8 M40 -34 l-22 8" stroke="#111" stroke-width="7" stroke-linecap="round"/>`;
+ else m=`<path d="M-26 26 q26 26 52 0" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+ const glasses=mood==='cool'?`<rect x="-52" y="-22" width="44" height="28" rx="8" fill="#111"/><rect x="8" y="-22" width="44" height="28" rx="8" fill="#111"/><path d="M-8 -12 h16" stroke="#111" stroke-width="7"/>`:'';
+ return `<circle r="${r}" fill="#fcd34d" stroke="#111" stroke-width="7"/>${e(-24)}${e(24)}${glasses}${m}`;
+}
+function stick(o){
+ const {x,y,rot=0,s=1,mood='happy',arms=[30,-30],legs=[12,-12],cape=false,head=true}=o;
+ const sh=[0,-150],L=(a,len,ox,oy)=>[ox+Math.sin(R2(a))*len,oy+Math.cos(R2(a))*len];
+ const a1=L(arms[0],125,...sh),a2=L(arms[1],125,...sh),l1=L(legs[0],155,0,0),l2=L(legs[1],155,0,0);
+ const cp=cape?`<path d="M0 -165 C ${-90} -120 ${-150} -20 ${-170} 40 L ${-40} -20 Z" fill="#e5332a" stroke="#111" stroke-width="6"/>`:'';
+ const ln=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#111" stroke-width="27" stroke-linecap="round"/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#fff" stroke-width="15" stroke-linecap="round"/>`;
+ return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})">${cp}${ln(0,0,0,-170)}${ln(...sh,...a1)}${ln(...sh,...a2)}${ln(0,0,...l1)}${ln(0,0,...l2)}${head?`<g transform="translate(0,-235)">${face(mood,62)}</g>`:''}</g>`;
+}
+function rays(t,c1,c2){let g=`<rect x="-200" y="-200" width="1480" height="2320" fill="${c1}"/>`;for(let i=0;i<16;i++){const a=i*22.5+t*25;g+=`<path d="M540 960 L ${540+1700*Math.cos(R2(a))} ${960+1700*Math.sin(R2(a))} L ${540+1700*Math.cos(R2(a+11))} ${960+1700*Math.sin(R2(a+11))} Z" fill="${c2}"/>`}return g}
+function memeText(txt,y,size){const lines=String(txt||'').split('\n');return lines.map((l,i)=>`<text x="540" y="${y+i*size*1.18}" text-anchor="middle" font-size="${size}" font-weight="800" fill="#fff" stroke="#111" stroke-width="${size*0.16}" paint-order="stroke" stroke-linejoin="round" font-family="Noto Sans Devanagari,Noto Sans,Noto Color Emoji,sans-serif">${esc(l)}</text>`).join('')}
+const easeOut=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function memeSVG(m,dt){
+ const D=m.dur,p=dt/D,k=m.kind;let bg='',fg='',shake=0;
+ const floorY=1330;
+ if(k==='fall'){
+  bg=rays(dt,'#2b1d8f','#3b28b8');
+  const tip=easeOut((p-0.28)/0.32);const drop=Math.max(0,Math.min(1,(p-0.4)/0.25));
+  const chair=`<g transform="translate(560,${floorY-150}) rotate(${tip*55})"><rect x="-80" y="-10" width="170" height="24" rx="8" fill="#8b5cf6" stroke="#111" stroke-width="6"/><rect x="70" y="-170" width="22" height="170" rx="8" fill="#8b5cf6" stroke="#111" stroke-width="6"/><line x1="-60" y1="14" x2="-60" y2="150" stroke="#111" stroke-width="12"/><line x1="70" y1="14" x2="70" y2="150" stroke="#111" stroke-width="12"/></g>`;
+  const man=stick({x:560+tip*70,y:floorY-160+drop*95,rot:tip*-95,mood:p<0.3?'shock':(p>0.68?'dizzy':'shock'),arms:p<0.3?[160+Math.sin(dt*40)*15,-160-Math.sin(dt*40)*15]:[150,-120],legs:p<0.3?[80,60]:[150,120]});
+  const bub=p<0.42?`<g transform="translate(360,700) scale(${pop(dt/0.18)})"><path d="M-170 -80 h340 a30 30 0 0 1 30 30 v100 a30 30 0 0 1 -30 30 h-210 l-60 50 l10 -50 h-80 a30 30 0 0 1 -30 -30 v-100 a30 30 0 0 1 30 -30z" fill="#fff" stroke="#111" stroke-width="7"/>${memeText(m.bubble||'जल्दी!!',20,64).replace(/x="540"/g,'x="0"').replace(/fill="#fff" stroke="#111"/g,'fill="#e5332a" stroke="#fff"')}</g>`:'';
+  let stars='';if(p>0.66){for(let i=0;i<5;i++){const a=dt*6+i*1.256;stars+=`<text x="${440+Math.cos(a)*110}" y="${floorY-40+Math.sin(a)*35}" font-size="54" text-anchor="middle">⭐</text>`}}
+  shake=(p>0.6&&p<0.72)?18:0;
+  fg=`<rect x="-300" y="${floorY}" width="1680" height="700" fill="#1a1450"/>${chair}${man}${stars}${bub}`;
+ }else if(k==='fly'){
+  bg=rays(dt,'#0e7490','#155e75');
+  const go=easeOut((p-0.2)/0.8);const x=540+go*330,y=1300-go*700;
+  let lines='';for(let i=0;i<9;i++){const yy=300+i*120;const off=((dt*1800+i*170)%1300);lines+=`<line x1="${1080-off}" y1="${yy+off*0.9}" x2="${1080-off-160}" y2="${yy+off*0.9+150}" stroke="#a5f3fc" stroke-width="8" stroke-linecap="round" opacity=".55"/>`}
+  let spark='';for(let i=0;i<10;i++){const q=Math.max(0,go-i*0.06);spark+=`<text x="${540+q*330-40}" y="${1300-q*700+120}" font-size="${44-i*3}" opacity="${1-i*0.09}">✨</text>`}
+  fg=`${go>0?lines:''}${spark}${stick({x,y,rot:go*40,s:1-go*0.35,mood:'cool',arms:go>0?[200,170]:[40,-40],legs:go>0?[-20,-40]:[40,-40],cape:true})}`;
+ }else if(k==='crash'){
+  bg=rays(dt,'#7f1d1d','#991b1b');
+  const fall=Math.max(0,p-0.3);let cells='';
+  for(let r=0;r<5;r++)for(let c=0;c<4;c++){const i=r*4+c;const vx=((i*37)%11-5)*60,rotv=((i*53)%13-6)*90;const g=fall*fall*5200;const x=260+c*150+vx*fall+(p<0.3?Math.sin(dt*60+i)*6:0),y=620+r*95+g*(0.6+((i*7)%5)*0.15);
+   cells+=`<g transform="translate(${x},${y}) rotate(${rotv*fall})"><rect x="-70" y="-42" width="140" height="84" fill="${r===0?'#e8f0e9':'#fff'}" stroke="#217346" stroke-width="4"/><text x="0" y="14" text-anchor="middle" font-size="34" font-weight="700" fill="#202124">${r===0?String.fromCharCode(65+c):((r*41+c*67)%900+100)}</text></g>`}
+  shake=p<0.32?10:0;fg=cells;
+ }else if(k==='sweat'){
+  bg=rays(dt,'#3f3f46','#52525b');
+  let drops='';for(let i=0;i<4;i++){const q=(dt*1.6+i*0.25)%1;drops+=`<path d="M${530+i*28} ${1000+q*200} q-14 22 0 32 q14 -10 0 -32z" fill="#67e8f9" stroke="#111" stroke-width="4" opacity="${1-q}"/>`}
+  const tr=Math.sin(dt*70)*6;
+  const calc=`<g transform="translate(700,1030) rotate(-8)"><rect x="-120" y="-170" width="240" height="320" rx="24" fill="#334155" stroke="#111" stroke-width="7"/><rect x="-95" y="-145" width="190" height="70" rx="8" fill="#a3e635"/><text x="85" y="-95" text-anchor="end" font-size="44" font-family="Noto Sans Mono,monospace" fill="#111">${Math.floor(dt*7919)%99999}</text>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${-95+c*68}" y="${-55+r*65}" width="54" height="50" rx="8" fill="#e2e8f0"/>`).join('')).join('')}</g>`;
+  const clock=`<g transform="translate(330,760)"><circle r="95" fill="#fff" stroke="#111" stroke-width="8"/><line x1="0" y1="0" x2="${Math.sin(dt*14)*70}" y2="${-Math.cos(dt*14)*70}" stroke="#e5332a" stroke-width="8" stroke-linecap="round"/><line x1="0" y1="0" x2="${Math.sin(dt*2)*45}" y2="${-Math.cos(dt*2)*45}" stroke="#111" stroke-width="10" stroke-linecap="round"/></g>`;
+  fg=`${clock}${stick({x:470+tr,y:1300,mood:'worried',arms:[130,60],legs:[18,-18]})}${calc}${drops}`;
+ }else if(k==='freeze'){
+  bg=`<rect x="-200" y="-200" width="1480" height="2320" fill="#475569"/>`;
+  const zoom=1+easeOut(p/0.25)*0.15;
+  fg=`<g transform="translate(540,1100) scale(${zoom}) translate(-540,-1100)" style="filter:grayscale(1)">${stick({x:540,y:1350,mood:'shock',arms:[120,-60],legs:[25,-25]})}</g>`;
+  if(p>0.18){const q=pop((dt-0.18*D)/0.25);fg+=`<g transform="translate(540,1115) scale(${q})"><ellipse cx="0" cy="0" rx="120" ry="120" fill="none" stroke="#e5332a" stroke-width="14"/></g><g transform="translate(800,880) rotate(25) scale(${q})"><path d="M0 0 L-120 150 M-120 150 l10 -70 M-120 150 l65 -30" stroke="#e5332a" stroke-width="16" stroke-linecap="round" fill="none"/></g>`}
+ }else{ // mindblown
+  bg=rays(dt,'#6d28d9','#7c3aed');
+  const b=Math.max(0,(p-0.35)/0.4);let conf='';
+  if(b>0){for(let i=0;i<22;i++){const a=i*16.4,v=420+(i*61)%300;const x=540+Math.cos(R2(a))*v*easeOut(b),y=820+Math.sin(R2(a))*v*easeOut(b)+b*b*260;conf+=`<text x="${x}" y="${y}" font-size="${40+(i%3)*14}" text-anchor="middle" opacity="${1-b*0.5}">${['⭐','✨','💥','🎉'][i%4]}</text>`}}
+  fg=`${stick({x:540,y:1300,mood:'blown',arms:p<0.35?[150,-150]:[170,-170],legs:[20,-20],head:b<0.05})}${b>0?`<circle cx="540" cy="1065" r="${60+b*90}" fill="#fff" opacity="${Math.max(0,0.8-b)}"/>`:''}${conf}`;
+  shake=(b>0&&b<0.25)?16:0;
+ }
+ const sx=shake?Math.sin(dt*90)*shake:0,sy=shake?Math.cos(dt*77)*shake:0;
+ const inS=1+0.08*(1-easeOut(dt/0.18));
+ const txt=`<rect x="40" y="150" width="1000" height="${String(m.text||'').split('\n').length*104+70}" rx="28" fill="#000" opacity=".35"/>`+memeText(m.text,245,m.size||88);
+ const wm=`<text x="540" y="1605" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" opacity=".85" letter-spacing="5" font-family="Noto Sans,sans-serif">🔑 EXCEL KEYS</text>`;
+ return `<svg viewBox="0 0 1080 1920"><g transform="translate(${sx},${sy}) translate(540,960) scale(${inS}) translate(-540,-960)">${bg}<g transform="translate(540,1250) scale(1.25) translate(-540,-1250)">${fg}</g></g>${txt}${wm}</svg>`;
+}
+const _render=window.render;
+window.render=function(t){
+ _render(t);
+ const mm=$('meme');let cur=null;
+ for(const m of MEMES){if(t>=m.t&&t<m.t+m.dur)cur=m}
+ if(cur){const dt=t-cur.t;const op=dt>cur.dur-0.1?Math.max(0,(cur.dur-dt)/0.1):1;mm.innerHTML=memeSVG(cur,dt);mm.style.cssText=`display:block;opacity:${op}`}else{mm.style.display='none'}
  return true;
 };
 window.render(0);
