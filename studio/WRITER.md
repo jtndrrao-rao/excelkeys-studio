@@ -32,6 +32,19 @@ Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM
 ## Video style (must match the approved Excel Keys tutorial Shorts)
 Top: navy band with the logo, the hook (2 short lines, `*stars*` make words yellow) and a red pill. Middle: a real-looking Excel sheet where things happen: letter-by-letter typing, the green active cell, the mouse, keycaps popping up, red/green tags, a numbered popup card, camera zooms. Bottom: word-by-word captions synced to the voice, then an end card with the keys, "+ FOLLOW → FOLLOWED ✓" and a Save line. The engine does all the drawing; you only describe it in JSON.
 
+## Funny cold open + meme cutaways (engagement, always original)
+Every Short gets one **cold open** gag (top-level `coldopen`, 1.5 to 2 s, before the first voice line) and **1 or 2 meme cutaways** (a scene with `meme` and no `say`, 1 to 2 s each) at the funniest moments: right after the pain line, and right after the payoff. The engine draws them as original Excel Keys cartoons with their own sound effects, so there is no copyright or reused-content risk, and no "altered or synthetic" disclosure is needed (clearly animated).
+- Kinds: `fall` (falls off the chair, optional `bubble` text), `fly` (flies away with a cape), `crash` (Excel cells fall apart), `sweat` (calculator panic, clock racing), `freeze` (record scratch, "that's me" circle), `blown` (mind blown, confetti).
+- `text`: max 2 short lines tied to this Short's situation (Hindi + English mix, one emoji). Never a joke that has nothing to do with the topic.
+- Never repeat a kind inside one Short; rotate kinds across days so videos never look the same. Never put a meme in the last two scenes (CTA) or as the first scene.
+```json
+"coldopen": {"kind": "fall", "dur": 1.8, "text": "Boss: 5 मिनट में\nपूरा Total चाहिए! 😱", "bubble": "5 मिनट!!"},
+"scenes": [ {"say": "..."}, {"say": "..."},
+  {"meme": {"kind": "sweat", "dur": 1.5, "text": "जब हर Row में\nSUM लगाना पड़े 😰"}},
+  ... ]
+```
+Model file: `studio/queue/demo-funny.json`. The 6 to 8 scene rule counts voice scenes only.
+
 ## JSON schema (v2)
 ```json
 {

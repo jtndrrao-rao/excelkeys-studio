@@ -96,9 +96,31 @@ def check(job):
 
     r.check(in_sheet(sh.get("active", "A1")), f"Active cell {sh.get('active')} is inside the sheet")
 
-    # Scenes
-    scenes = job["scenes"]
-    r.check(6 <= len(scenes) <= 8, f"6-8 scenes (has {len(scenes)})")
+    # Funny cold open and meme cutaways (original cartoons drawn by the engine)
+    kinds_ok = {"fall", "fly", "crash", "sweat", "freeze", "blown"}
+    all_scenes = job["scenes"]
+    memes = [sc["meme"] for sc in all_scenes if sc.get("meme") and not sc.get("say")]
+    co = job.get("coldopen")
+    used_kinds = ([co.get("kind")] if co else []) + [m.get("kind") for m in memes]
+    if co:
+        r.check(co.get("kind") in kinds_ok, f"Cold open kind '{co.get('kind')}' is valid")
+        r.check(float(co.get("dur", 1.8)) <= 2.0, f"Cold open 2 s or less ({co.get('dur', 1.8)} s)")
+        r.check(bool(co.get("text")), "Cold open has on-screen text tied to the topic")
+    else:
+        r.check(False, "No funny cold open (add coldopen for a stronger first 2 seconds)", warn=True)
+    r.check(len(memes) <= 2, f"At most 2 meme cutaways (has {len(memes)})")
+    for m in memes:
+        r.check(m.get("kind") in kinds_ok, f"Meme kind '{m.get('kind')}' is valid")
+        r.check(1.0 <= float(m.get("dur", 1.5)) <= 2.0, f"Meme cutaway 1-2 s ({m.get('dur', 1.5)} s)")
+        r.check(bool(m.get("text")), "Meme cutaway has on-screen text tied to the topic")
+    r.check(len(used_kinds) == len(set(used_kinds)), f"No meme kind repeated inside one Short ({used_kinds})")
+    if all_scenes:
+        r.check(not (all_scenes[0].get("meme") and not all_scenes[0].get("say")), "First scene is a voice scene (use coldopen for an opening gag)")
+        r.check(all(sc.get("say") for sc in all_scenes[-2:]), "Last two scenes are voice CTA scenes, not memes")
+
+    # Scenes (voice scenes only)
+    scenes = [sc for sc in all_scenes if sc.get("say")]
+    r.check(6 <= len(scenes) <= 8, f"6-8 voice scenes (has {len(scenes)})")
     for i, sc in enumerate(scenes, 1):
         say = sc.get("say", "")
         nw = len(say.split())
