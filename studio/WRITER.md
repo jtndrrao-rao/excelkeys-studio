@@ -5,7 +5,7 @@ Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM
 ## Steps
 1. Read this file, `studio/topics-used.md` and the last 5 queue files, so the topic and hook are new.
 2. Pick one topic from the bank below (or a better one of the same kind). Never repeat a topic or hook from `topics-used.md`.
-3. Write the JSON (schema below), check every number by working it out, then validate it with `python3 -c "import json;json.load(open('FILE'))"`.
+3. Write the JSON (schema below), check every number by working it out, then run the QA Reviewer: `python3 studio/qa/check_script.py studio/queue/<date>.json`. Fix every FAIL and run it again until it says PASS. Never push a script that fails: the GitHub Action runs the same check and stops the render (Release Gate NO-GO).
 4. Add one line to `studio/topics-used.md`: `- <date> | <topic> | <hook>`.
 5. Commit both files with the message `Short <date>: <topic>` and push to `main`.
 6. If tomorrow's file already exists, do nothing.
