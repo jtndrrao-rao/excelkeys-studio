@@ -27,13 +27,6 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Install video tools and Hindi fonts
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-noto-mono
-          pip install -q edge-tts playwright numpy
-          python -m playwright install --with-deps chromium
-
       - name: Pick the Shorts to make
         id: pick
         run: |
@@ -48,7 +41,28 @@ jobs:
           echo "files=$(echo $files)" >> "$GITHUB_OUTPUT"
           echo "Shorts to make: $files"
 
-      - name: Render (4K) and attach to a release
+      - name: Script QA (EK-23) before rendering
+        if: steps.pick.outputs.files != ''
+        run: |
+          bad=0
+          for f in ${{ steps.pick.outputs.files }}; do
+            [ -f "$f" ] || continue
+            if ! python studio/qa/check_script.py "$f"; then bad=1; fi
+          done
+          if [ "$bad" = 1 ]; then
+            echo "## Release Gate: NO-GO (script QA failed, nothing rendered)" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Install video tools and Hindi fonts
+        if: steps.pick.outputs.files != ''
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-noto-mono
+          pip install -q edge-tts playwright numpy
+          python -m playwright install --with-deps chromium
+
+      - name: Render (4K), QA + Release Gate, then attach GO Shorts to a release
         if: steps.pick.outputs.files != ''
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
@@ -58,16 +72,40 @@ jobs:
           SCALE: "2"
           WORKERS: "4"
         run: |
+          nogo=0
           for f in ${{ steps.pick.outputs.files }}; do
             [ -f "$f" ] || continue
             d=$(basename "$f" .json)
             python studio/render/render.py "$f"
+            # EK-23 QA + EK-24 Release Gate: a NO-GO Short gets no release, so it can never be drafted or scheduled
+            if ! python studio/qa/gate.py "$f"; then
+              echo "NO-GO: short-$d not released. See the job summary for what to fix."
+              nogo=1
+              continue
+            fi
+            cat "studio/out/$d/upload.md" "studio/out/$d/qa-report.md" > "studio/out/$d/notes.md"
             title=$(python -c "import json;print(json.load(open('$f',encoding='utf-8'))['title'])")
             if gh release view "short-$d" >/dev/null 2>&1; then
-              gh release upload "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" --clobber
-              gh release edit "short-$d" --title "Short $d: $title" --notes-file "studio/out/$d/upload.md"
+              gh release upload "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" --clobber
+              gh release edit "short-$d" --title "Short $d: $title" --notes-file "studio/out/$d/notes.md"
             else
-              gh release create "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" \
-                --title "Short $d: $title" --notes-file "studio/out/$d/upload.md"
+              gh release create "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" \
+                --title "Short $d: $title" --notes-file "studio/out/$d/notes.md"
             fi
           done
+          echo "nogo=$nogo" >> "$GITHUB_ENV"
+
+      - name: Save the QA log (for the Founder Report)
+        if: always() && steps.pick.outputs.files != ''
+        run: |
+          git config user.name "excelkeys-qa-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studio/qa/log.md
+          if ! git diff --cached --quiet; then
+            git commit -m "QA log: ${{ steps.pick.outputs.files }}"
+            for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+          fi
+
+      - name: Fail the run if any Short was NO-GO
+        if: env.nogo == '1'
+        run: exit 1
