@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-22",
+ "slug": "excel-flash-fill-ctrl-e-split-names",
+ "hook": "Fresher: 2 घंटे |\nSenior: *2 सेकंड* ⚡",
+ "pill": "और Tricks चैनल पर",
+ "sheet": {
+  "cols": [{"w": 280}, {"w": 200}, {"w": 200}, {"w": 170}],
+  "rows": [
+   ["Full Name", "First Name", "Last Name", "City"],
+   ["Rahul Sharma", "", "", "Mumbai"],
+   ["Priya Patil", "", "", "Pune"],
+   ["Amit Verma", "", "", "Delhi"],
+   ["Sneha Iyer", "", "", "Chennai"],
+   ["Karan Mehta", "", "", "Thane"],
+   ["Neha Joshi", "", "", "Nagpur"]
+  ],
+  "active": "A2",
+  "zoom": 1.6
+ },
+ "coldopen": {"kind": "sweat", "dur": 1.8, "text": "Boss: 500 नाम अलग करो,\nआज ही! 😱"},
+ "scenes": [
+  {
+   "say": "पाँच सौ पूरे नामों में से, फर्स्ट नेम अलग करना है।",
+   "events": [
+    {"do": "select", "range": "A2:A7", "at": 0.3},
+    {"do": "tag", "text": "😩 500 नाम!", "kind": "error", "cell": "A7", "at": 1.0, "dur": 1.6}
+   ]
+  },
+  {
+   "say": "फ्रेशर एक-एक नाम टाइप करता है, दो घंटे गए।",
+   "events": [
+    {"do": "deselect", "at": 0.05},
+    {"do": "move", "cell": "B2", "at": 0.1},
+    {"do": "type", "cell": "B2", "text": "Rahul", "at": 0.3},
+    {"do": "move", "cell": "B3", "at": 1.2},
+    {"do": "type", "cell": "B3", "text": "Priya", "at": 1.3},
+    {"do": "tag", "text": "हर नाम Type? ✕", "kind": "error", "cell": "B3", "at": -1.1, "dur": 1.0},
+    {"do": "clear", "cell": "B3", "at": -0.1}
+   ]
+  },
+  {"meme": {"kind": "crash", "dur": 1.5, "text": "जब 500 नाम\nहाथ से Type करने हों 😵"}},
+  {
+   "say": "सीनियर बस पहला नाम लिखता है, फिर कंट्रोल E।",
+   "events": [
+    {"do": "move", "cell": "B2", "at": 0.1},
+    {"do": "tag", "text": "1 example काफी ✓", "kind": "info", "cell": "B2", "at": 0.3, "dur": 1.2},
+    {"do": "move", "cell": "B3", "at": 1.5},
+    {"do": "key", "keys": ["Ctrl", "E"], "at": 1.9},
+    {"do": "fill", "at": 2.3, "cells": {"B3": "Priya", "B4": "Amit", "B5": "Sneha", "B6": "Karan", "B7": "Neha"}}
+   ]
+  },
+  {
+   "say": "बाकी सारे नाम, दो सेकंड में अपने आप भर गए।",
+   "events": [
+    {"do": "select", "range": "B2:B7", "at": 0.1},
+    {"do": "zoom", "scale": 1.12, "cell": "B4", "at": 0.15},
+    {"do": "tag", "text": "2 सेकंड में ✓", "kind": "success", "cell": "B7", "at": 1.0, "dur": 1.8}
+   ]
+  },
+  {"meme": {"kind": "blown", "dur": 1.5, "text": "Excel ने pattern\nखुद समझ लिया 🤯"}},
+  {
+   "say": "सरनेम चाहिए? वही ट्रिक, एक लिखो, फिर कंट्रोल E।",
+   "events": [
+    {"do": "deselect", "at": 0.05},
+    {"do": "zoom", "scale": 1.6, "cell": "C3", "at": 0.1},
+    {"do": "move", "cell": "C2", "at": 0.15},
+    {"do": "type", "cell": "C2", "text": "Sharma", "at": 0.4},
+    {"do": "move", "cell": "C3", "at": 1.5},
+    {"do": "key", "keys": ["Ctrl", "E"], "at": 1.8},
+    {"do": "fill", "at": 2.2, "cells": {"C3": "Patil", "C4": "Verma", "C5": "Iyer", "C6": "Mehta", "C7": "Joshi"}},
+    {"do": "tag", "text": "Excel 2013+ ✓", "kind": "info", "cell": "C7", "at": -1.2, "dur": 1.1}
+   ]
+  },
+  {
+   "say": "सेव कर लो, और उस दोस्त को भेजो जो अभी भी नाम एक-एक करके टाइप करता है।",
+   "end": true
+  },
+  {
+   "say": "ऐसी रोज़ एक नई ट्रिक के लिए सब्सक्राइब करो, और फ्री एक्सेल टेम्पलेट्स के लिए एक्सेल कीज़ डॉट इन देखो।"
+  }
+ ],
+ "end": {
+  "title": "नाम अलग करो\n*2 सेकंड* में",
+  "keys": ["Ctrl", "E"],
+  "example": "पहला नाम Type करो\nनीचे जाओ, Ctrl + E\nबाकी सब Auto Fill ✓",
+  "badge": "Excel 2013+",
+  "sub": "Subscribe करो | Free Templates: excelkeys.in"
+ },
+ "save": "Save करो, दोस्त को भेजो 📤",
+ "title": "Excel Flash Fill: नाम 2 सेकंड में अलग | Ctrl + E Shortcut #shorts",
+ "description": "Excel Flash Fill से First Name और Last Name 2 सेकंड में अलग करो: पहली row में नाम का हिस्सा खुद type करो, नीचे वाले cell पर जाओ और Ctrl + E दबाओ। Excel pattern समझकर बाकी सारी rows अपने आप भर देता है। ये shortcut Windows पर Excel 2013, 2016, 2019, 2021 और Microsoft 365 में चलता है।\n\nSteps:\n1. Full Name के बगल वाले column की पहली row में First Name type करो (जैसे Rahul)।\n2. नीचे वाले cell पर जाओ।\n3. Ctrl + E दबाओ (Flash Fill)। Last Name के लिए भी यही करो।\n\n🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।\n📥 Free Excel templates download करो: https://excelkeys.in\n\n#excelflashfill #exceltips #excelforbeginners #officelife #excelkeys",
+ "caption": "Fresher: 2 घंटे | Senior: 2 सेकंड ⚡\nपहला नाम type करो, नीचे जाओ, Ctrl + E. Excel बाकी सारे नाम खुद अलग कर देता है (Excel 2013+)।\nSave करो और उस दोस्त को भेजो जो अभी भी नाम एक-एक करके type करता है 😅\n#excelflashfill #exceltips #excelforbeginners #officelife #excelkeys",
+ "tags": [
+  "excel flash fill",
+  "how to use flash fill in excel",
+  "excel flash fill tutorial",
+  "flash fill shortcut excel",
+  "split first name and last name in excel",
+  "excel tips and tricks",
+  "excel for beginners",
+  "ms excel",
+  "excel shortcut keys",
+  "excel keys"
+ ]
+}
