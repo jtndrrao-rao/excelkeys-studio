@@ -43,7 +43,7 @@ Every Short gets one **cold open** gag (top-level `coldopen`, 1.5 to 2 s, before
   {"meme": {"kind": "sweat", "dur": 1.5, "text": "जब हर Row में\nSUM लगाना पड़े 😰"}},
   ... ]
 ```
-Model file: `studio/queue/demo-funny.json`. The 6 to 8 scene rule counts voice scenes only.
+Model file: `studio/examples/demo-funny.json` (example only, never put it in queue/). The 6 to 8 scene rule counts voice scenes only.
 
 ## JSON schema (v2)
 ```json
