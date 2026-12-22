@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-23",
+  "postId": "314e96b0-72cb-435d-b7b5-bdeb4b53fdba",
+  "revision": "37d7da79-f2fa398c",
+  "publishAt": "2026-12-23T19:00:00+05:30",
+  "destinations": [
+    "YOUTUBE",
+    "INSTAGRAM"
+  ],
+  "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2026-12-23",
+  "status": "waiting_for_ok",
+  "note": "Salary hike % (=(C2-B2)/B2, Ctrl+D, Ctrl+Shift+%); Release Gate GO 91/100 (warns: 37.4 s over 30 s playbook, yuvj420p pixel format, D2 formula checked by hand); Facebook Page not connected in vidIQ; voice sarvam:bulbul:v3:shubh"
+}
