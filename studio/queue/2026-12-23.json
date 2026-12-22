@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-23",
+ "slug": "excel-percentage-formula-salary-hike",
+ "hook": "*POV:* Appraisal आया,\n*Hike % कितना?* 🤔",
+ "pill": "और Tricks चैनल पर",
+ "sheet": {
+  "cols": [{"w": 230}, {"w": 210}, {"w": 210}, {"w": 180}],
+  "rows": [
+   ["Name", "Old Salary", "New Salary", "Hike %"],
+   ["Rohit", "25,000", "28,000", ""],
+   ["Anjali", "40,000", "46,000", ""],
+   ["Vikram", "30,000", "32,400", ""],
+   ["Pooja", "50,000", "55,000", ""],
+   ["Arjun", "36,000", "43,200", ""]
+  ],
+  "active": "A2",
+  "zoom": 1.6
+ },
+ "coldopen": {"kind": "fall", "dur": 1.8, "text": "HR: सबका Hike %\nआज ही भेजो! 😱", "bubble": "आज ही!!"},
+ "scenes": [
+  {
+   "say": "अप्रेज़ल आया, अब सबका हाइक परसेंट निकालना है।",
+   "events": [
+    {"do": "select", "range": "B2:C6", "at": 0.3},
+    {"do": "tag", "text": "😬 हर किसी का % ?", "kind": "error", "cell": "C6", "at": 1.0, "dur": 1.6}
+   ]
+  },
+  {
+   "say": "कैलकुलेटर उठाओगे? मत उठाओ, बस एक फॉर्मूला।",
+   "events": [
+    {"do": "deselect", "at": 0.05},
+    {"do": "move", "cell": "D2", "at": 0.1},
+    {"do": "tag", "text": "हर बार Calculator? ✕", "kind": "error", "cell": "D2", "at": 0.4, "dur": 1.4}
+   ]
+  },
+  {"meme": {"kind": "freeze", "dur": 1.5, "text": "जब 50 लोगों का %\nCalculator से निकालना हो 😶"}},
+  {
+   "say": "नई सैलरी माइनस पुरानी, भाग पुरानी सैलरी।",
+   "events": [
+    {"do": "move", "cell": "D2", "at": 0.05},
+    {"do": "type", "cell": "D2", "text": "=(C2-B2)/B2", "at": 0.2},
+    {"do": "key", "keys": ["Enter"], "at": -0.9, "dur": 0.8},
+    {"do": "fill", "at": -0.6, "cells": {"D2": "0.12"}, "formulas": {"D2": "=(C2-B2)/B2"}}
+   ]
+  },
+  {
+   "say": "नीचे तक कॉपी करो, कंट्रोल डी।",
+   "events": [
+    {"do": "select", "range": "D2:D6", "at": 0.1},
+    {"do": "key", "keys": ["Ctrl", "D"], "at": 0.9},
+    {"do": "fill", "at": 1.3, "cells": {"D3": "0.15", "D4": "0.08", "D5": "0.1", "D6": "0.2"}}
+   ]
+  },
+  {
+   "say": "डेसिमल आया? अब दबाओ कंट्रोल, शिफ्ट, परसेंट।",
+   "events": [
+    {"do": "tag", "text": "0.12 = ?", "kind": "info", "cell": "D2", "at": 0.2, "dur": 1.0},
+    {"do": "key", "keys": ["Ctrl", "Shift", "%"], "at": 1.4},
+    {"do": "fill", "at": 2.0, "cells": {"D2": "12%", "D3": "15%", "D4": "8%", "D5": "10%", "D6": "20%"}}
+   ]
+  },
+  {
+   "say": "पाँचों का हाइक परसेंट, दो सेकंड में तैयार।",
+   "events": [
+    {"do": "deselect", "at": 0.05},
+    {"do": "zoom", "scale": 1.75, "cell": "D6", "at": 0.1},
+    {"do": "move", "cell": "D6", "at": 0.15},
+    {"do": "tag", "text": "2 सेकंड में ✓", "kind": "success", "cell": "D6", "at": 1.0, "dur": 1.8}
+  ]
+  },
+  {"meme": {"kind": "fly", "dur": 1.5, "text": "Appraisal sheet\n2 सेकंड में Done 😎"}},
+  {
+   "say": "सेव कर लो, और उस दोस्त को भेजो जो अभी भी कैलकुलेटर से परसेंट निकालता है।",
+   "end": true
+  },
+  {
+   "say": "ऐसी रोज़ एक नई ट्रिक के लिए सब्सक्राइब करो, और फ्री एक्सेल टेम्पलेट्स के लिए एक्सेल कीज़ डॉट इन देखो।"
+  }
+ ],
+ "end": {
+  "title": "Hike % निकालो\n*2 सेकंड* में",
+  "keys": ["Ctrl", "Shift", "%"],
+  "example": "=(New-Old)/Old\nCtrl + D से Copy\nCtrl + Shift + % ✓",
+  "badge": "हर Excel में",
+  "sub": "Subscribe करो | Free Templates: excelkeys.in"
+ },
+ "save": "Save करो, दोस्त को भेजो 📤",
+ "title": "Excel Percentage Formula: Salary Hike % 2 सेकंड में #shorts",
+ "description": "Excel में Salary Hike % निकालने का percentage formula: =(New Salary - Old Salary)/Old Salary, यानी =(C2-B2)/B2 लगाओ, Ctrl + D से नीचे copy करो, फिर Ctrl + Shift + % दबाओ। Decimal (0.12) तुरंत 12% में बदल जाता है। ये formula और shortcut Windows पर Excel 2010 से Microsoft 365 तक हर version में चलते हैं।\n\nSteps:\n1. Hike % column की पहली cell में =(C2-B2)/B2 लिखो और Enter दबाओ।\n2. पूरा column select करो और Ctrl + D से formula नीचे copy करो।\n3. Ctrl + Shift + % दबाओ, decimal percentage बन जाएगा।\n\n🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।\n📥 Free Excel templates download करो: https://excelkeys.in\n\n#excelpercentage #exceltips #excelforbeginners #appraisal #excelkeys",
+ "caption": "Appraisal आया, Hike % कितना? 🤔\n=(C2-B2)/B2, फिर Ctrl + D, फिर Ctrl + Shift + %. पूरी team का hike % 2 सेकंड में, हर Excel version में।\nSave करो और उस दोस्त को भेजो जो अभी भी calculator से percentage निकालता है 🧮\n#excelpercentage #exceltips #excelforbeginners #appraisal #excelkeys",
+ "tags": [
+  "excel percentage",
+  "excel percentage formula",
+  "how to calculate percentage in excel",
+  "how to make percentage in excel",
+  "percentage calculation in excel",
+  "excel me percentage kaise nikale",
+  "salary hike percentage in excel",
+  "ms excel",
+  "excel shortcut keys",
+  "excel keys"
+ ]
+}
