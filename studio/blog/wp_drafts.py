@@ -8,7 +8,7 @@ Usage:
   python studio/blog/wp_drafts.py check
 
 Secrets (GitHub repo secrets, added by Jitendra, never seen by Claude):
-  WP_USER          WordPress username
+  WP_USER          WordPress username (best: a separate account with the Editor role, not the admin)
   WP_APP_PASSWORD  WordPress Application Password (Users > Profile > Application Passwords)
 Optional: WP_URL (default https://excelkeys.in)
 
@@ -144,12 +144,16 @@ def push_draft(s, folder):
     body = {"title": meta["title"], "slug": slug, "content": html, "status": "draft", "date": meta["date"],
             "categories": [cat], "tags": tags, "featured_media": feat["id"], "excerpt": meta.get("excerpt", ""),
             "comment_status": "open"}
+    if meta.get("author"):
+        body["author"] = meta["author"]   # show the founder as author even when a separate Editor account sends the post
     if post:
         res = call(s, "POST", f"/wp/v2/posts/{post['id']}", json=body)
         say(f"- Draft **updated** (id {res['id']})")
     else:
         res = call(s, "POST", "/wp/v2/posts", json=body)
         say(f"- Draft **created** (id {res['id']})")
+    if meta.get("author") and res.get("author") != meta["author"]:
+        say(f"- **Warning:** author is user {res.get('author')}, not {meta['author']}. Give the sending account the Editor role.")
     rm = meta.get("rank_math")
     if rm:
         call(s, "POST", "/rankmath/v1/updateMeta", json={"objectType": "post", "objectID": res["id"], "meta": {

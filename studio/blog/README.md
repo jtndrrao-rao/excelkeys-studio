@@ -18,14 +18,15 @@ GitHub then saves it on excelkeys.in as a **draft**. Nothing is published withou
 
 Safety: the draft action never publishes or schedules, and never touches a post that is already scheduled or live.
 
-## One-time setup (Jitendra, 5 minutes)
-1. WordPress: Users > Profile > scroll to **Application Passwords** > name `excelkeys-studio` > **Add New Application Password**. Copy the password (it is shown only once).
-2. GitHub, this repo: Settings > Secrets and variables > Actions > **New repository secret**:
-   - `WP_USER` = your WordPress username
+## One-time setup (Jitendra, 10 minutes)
+1. WordPress: Users > Add New User: username `excelkeys-bot`, an email that no other WordPress user has, role **Editor** (not Administrator). An Editor can write and upload posts but cannot install plugins, change settings or add users.
+2. Log in as `excelkeys-bot` once (or edit that user as admin) > Profile > **Application Passwords** > name `excelkeys-studio` > **Add New Application Password**. Copy it (shown only once). An Application Password works only for the API; it cannot open wp-admin.
+3. GitHub, this repo: Settings > Secrets and variables > Actions > **New repository secret**:
+   - `WP_USER` = `excelkeys-bot`
    - `WP_APP_PASSWORD` = the password from step 1
-3. Actions > **Excel Keys blog: save WordPress draft** > Run workflow > slug `attendance-sheet-2027-in-excel` > Run.
+4. Actions > **Excel Keys blog: save WordPress draft** > Run workflow > slug `attendance-sheet-2027-in-excel` > Run.
 
-You can revoke the Application Password in WordPress at any time; the actions then stop working until a new one is added.
+Posts still show Jitendra as the author (`"author": 1` in meta.json). Turn on two-factor login for GitHub and WordPress. GitHub secrets are encrypted, hidden in logs and cannot be viewed again, even by the repo owner. You can revoke the Application Password in WordPress at any time; the actions then stop working until a new one is added.
 
 ## Files
 - `wp_drafts.py`: the uploader (`draft`, `approve`, `check`).
