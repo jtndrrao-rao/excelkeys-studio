@@ -2,7 +2,7 @@
 
 ## Standing approval: auto-publish (Jitendra, 23 Dec 2026)
 Jitendra said: "Mere se date ka wait mat karna" — Instagram must get something every day, and he chose **Instagram + YouTube both** for auto-publish. So from 23 Dec 2026:
-- **Daily Short:** after the draft is made, the daily task publishes (schedules) it itself for `<date>T19:00:00+05:30` on YouTube + Instagram (+ Facebook Page if `canPublish`), **only if** the release's `qa-report.json` verdict is `GO`. Missing report or NO-GO → no publish, notify Jitendra with what must be fixed.
+- **Daily Short:** after the draft is made, the daily task publishes (schedules) it itself for `<date>T18:15:00+05:30` on YouTube + Instagram (+ Facebook Page if `canPublish`), **only if** the release's `qa-report.json` verdict is `GO`. Missing report or NO-GO → no publish, notify Jitendra with what must be fixed.
 - Before publishing, read the draft back (`vidiq_social_post_draft_get`): every destination must show the planned time. If one is missing, set it with `vidiq_social_post_draft_update` first, so nothing goes out early.
 - **Carousels (Tue + Fri):** published on Instagram for 1:00 PM IST after the carousel QA pass (every slide opened and checked).
 - After scheduling, message Jitendra with the links and: "Rokna ho to likho: `<date> rok do`". On that message: `vidiq_social_post_draft_update` with `replaceScheduled: true` for each destination (this cancels it), set status "cancelled" in the drafts file.
@@ -15,7 +15,7 @@ Jitendra said: "Mere se date ka wait mat karna" — Instagram must get something
 1. `vidiq_social_account_list`: YouTube channel `UCasWsOojKrB7Teoic36zNRQ`; add Instagram and Facebook Page destinations only if `canPublish` is true.
 2. `vidiq_video_upload` with `url` = the release's `short.mp4` download link; `vidiq_upload_image` with the release's `cover.png`.
 3. `vidiq_social_post_draft_create`, one draft for all platforms:
-   - YOUTUBE: `title`, `text` = description, `tags`, `categoryId` 27 (Education), `privacyStatus` "public", `publishAt` = `<date>T19:00:00+05:30`, `thumbnailImageId` = cover, `containsSyntheticMedia` = the saved answer below.
+   - YOUTUBE: `title`, `text` = description, `tags`, `categoryId` 27 (Education), `privacyStatus` "public", `publishAt` = `<date>T18:15:00+05:30`, `thumbnailImageId` = cover, `containsSyntheticMedia` = the saved answer below.
    - INSTAGRAM (Reel) and FACEBOOK_PAGES: `text` = caption, same `publishAt`.
 4. Auto-publish is ON (see top): publish only after the Release Gate GO check. Save `studio/drafts/<date>.json` (postId, revision, publishAt, destinations, release, status "waiting_for_ok"), commit and push.
 5. Message Jitendra: video link, title, first line of the description, tags, schedule, the Release Gate line (verdict, confidence, any warnings), and "OK ke liye is project ki chat mein likho: `<date> OK`".
@@ -29,10 +29,10 @@ If he asks for changes instead, update the draft with `vidiq_social_post_draft_u
 
 ## Saved answers
 - YouTube "altered or synthetic content" (`containsSyntheticMedia`): **false** (Jitendra answered "No", 20 Dec 2026).
-- Default publish time: 7:00 PM IST, Shorts every day. If another video is already planned that day, use 9:00 AM IST.
+- Default publish time: **6:15 PM IST** (Jitendra, 23 Dec 2026; was 7:00 PM), Shorts every day. Why: vidIQ subscriber activity (90 days) starts climbing after 6:30 PM and peaks 9:30-10:30 PM IST, so the Short is already live when subscribers arrive. If another video is already planned that day, use 9:00 AM IST.
 - Keyword research is approved (5 vidIQ credits per video). Proven India phrases (vidIQ, 20 Dec 2026): "ms excel" (high volume, low competition), "excel shortcut keys", "excel shortcut", "excel autosum", "how to sum in excel", "excel tips", "excel for beginners", "learn excel". Put the strongest phrase at the start of the title.
 
 ## Instagram Story (daily, posted by Jitendra from the app)
 - vidIQ cannot post Instagram Stories (its Instagram drafts take only posts and Reels). So every GO release also carries `story.png` (1080x1920, made by `studio/story/make_story.py` in the Action): hook, framed Reel preview, keys, "पूरी Trick Reel में देखो".
 - The daily message gives Jitendra the story.png link and a ready poll line. He posts it when the Reel goes live: Instagram app → + → Story → pick story.png → add the Link sticker (excelkeys.in) or the Poll sticker → Share. Shortcut: on the live Reel tap the paper-plane → "Add to story".
-- Instagram gets something every day: the daily Short as a Reel (7:00 PM IST), carousels on Tuesday and Friday (1:00 PM IST), and the Story with each Reel.
+- Instagram gets something every day: the daily Short as a Reel (6:15 PM IST), carousels on Tuesday and Friday (1:00 PM IST), and the Story with each Reel.
