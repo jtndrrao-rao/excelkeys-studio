@@ -1,0 +1,64 @@
+name: "Excel Keys blog: save WordPress draft"
+
+# Runs on GitHub's servers: no laptop needed.
+# A new or changed post package in studio/blog/queue/<slug>/ is saved to excelkeys.in as a DRAFT.
+# It never publishes and never schedules. Jitendra checks the draft and clicks Schedule
+# (or runs the "approve and schedule" action).
+on:
+  push:
+    paths: ["studio/blog/queue/**"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Post folder to (re)send as a draft, e.g. attendance-sheet-2027-in-excel (leave empty to only test the login)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: excelkeys-blog
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Pick the posts
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            s="${{ github.event.inputs.slug }}"
+            [ -n "$s" ] && dirs="studio/blog/queue/$s" || dirs=""
+          else
+            dirs=$(git diff --name-only HEAD~1 HEAD -- studio/blog/queue/ | cut -d/ -f1-4 | sort -u | while read d; do [ -f "$d/meta.json" ] && echo "$d"; done)
+          fi
+          echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"
+          echo "Posts: $dirs"
+      - name: Save drafts in WordPress
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          if [ -z "${{ steps.pick.outputs.dirs }}" ]; then
+            python studio/blog/wp_drafts.py check
+          else
+            python studio/blog/wp_drafts.py draft ${{ steps.pick.outputs.dirs }}
+          fi
+      - name: Save status in the repo
+        run: |
+          if [ -n "$(git status --porcelain studio/blog/status)" ]; then
+            git config user.name "excelkeys-studio"
+            git config user.email "actions@users.noreply.github.com"
+            git add studio/blog/status
+            git commit -m "Blog draft status update"
+            git pull --rebase -q && git push -q
+          fi
