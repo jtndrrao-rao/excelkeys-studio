@@ -1,13 +1,13 @@
 {
   "date": "2026-12-22",
   "postId": "200f891f-77c5-4b90-9409-60f5293ed295",
-  "revision": "4c26e199-6f3b639d",
-  "publishAt": "2026-12-22T19:00:00+05:30",
+  "revision": "4035a874-e984c61b",
+  "publishAt": "2026-12-24T19:00:00+05:30",
   "destinations": [
     "YOUTUBE",
     "INSTAGRAM"
   ],
   "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2026-12-22",
-  "status": "waiting_for_ok",
-  "note": "Flash Fill Ctrl+E split names; Release Gate GO 97/100; Facebook Page not connected in vidIQ; voice sarvam:bulbul:v3:shubh"
+  "status": "scheduled",
+  "note": "Flash Fill Ctrl+E split names; Release Gate GO 97/100; Facebook Page not connected in vidIQ; voice sarvam:bulbul:v3:shubh | Moved by Jitendra's OK (23 Dec): Instagram scheduled 24 Dec 7:00 PM IST; YouTube upload submitted with publishAt 24 Dec 7:00 PM IST."
 }

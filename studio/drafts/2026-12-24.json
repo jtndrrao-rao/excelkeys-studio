@@ -1,13 +1,13 @@
 {
   "date": "2026-12-24",
   "postId": "0f936cc0-399a-4c27-942b-39859269c522",
-  "revision": "5c398af4-d830b3d9",
-  "publishAt": "2026-12-24T19:00:00+05:30",
+  "revision": "3b233fa8",
+  "publishAt": "2026-12-23T18:05:00+05:30",
   "destinations": [
     "YOUTUBE",
     "INSTAGRAM"
   ],
   "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2026-12-24",
-  "status": "waiting_for_ok",
-  "note": "Serial numbers that never break (=ROW()-1, Ctrl+D); Release Gate GO 94/100 (warns: A2 formula checked by hand, yuvj420p pixel format); 31.4 s; Facebook Page not connected in vidIQ; voice sarvam:bulbul:v3:shubh; keyword 'serial number formula in excel' ~5,184/month IN, competition 14"
+  "status": "scheduled",
+  "note": "Serial numbers that never break (=ROW()-1, Ctrl+D); Release Gate GO 94/100 (warns: A2 formula checked by hand, yuvj420p pixel format); 31.4 s; Facebook Page not connected in vidIQ; voice sarvam:bulbul:v3:shubh; keyword 'serial number formula in excel' ~5,184/month IN, competition 14 | Jitendra OK + asked for today 23 Dec 6:05 PM IST: Instagram scheduled 6:05 PM IST; YouTube upload was already submitted with 24 Dec 7:00 PM (YouTube rateLimitExceeded, retrying) - to move to 23 Dec 6:05 PM via update_video after upload."
 }
