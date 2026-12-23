@@ -29,10 +29,19 @@ If he asks for changes instead, update the draft with `vidiq_social_post_draft_u
 
 ## Saved answers
 - YouTube "altered or synthetic content" (`containsSyntheticMedia`): **false** (Jitendra answered "No", 20 Dec 2026).
-- Default publish time: **6:15 PM IST** (Jitendra, 23 Dec 2026; was 7:00 PM), Shorts every day. Why: vidIQ subscriber activity (90 days) starts climbing after 6:30 PM and peaks 9:30-10:30 PM IST, so the Short is already live when subscribers arrive. If another video is already planned that day, use 9:00 AM IST.
+- Default publish time: **6:15 PM IST, one Short a day.** Jitendra left the time to the YouTube data (23 Dec 2026). Data from his last 50 public Shorts: posted at exactly 6:15 PM = 6 Shorts, median about 1,265 views; 6:00-6:10 PM = 12 Shorts, median 264; 7:00 PM = 3 Shorts, median 151. Subscriber activity climbs after 6:30 PM and peaks 9:30-10:30 PM. Small sample, and topic matters too, so it is re-checked monthly.
+- One Short per slot: if any `studio/drafts/*.json` with status "scheduled" already has tomorrow 6:15 PM as `publishAt`, make no new Short for tomorrow.
 - Keyword research is approved (5 vidIQ credits per video). Proven India phrases (vidIQ, 20 Dec 2026): "ms excel" (high volume, low competition), "excel shortcut keys", "excel shortcut", "excel autosum", "how to sum in excel", "excel tips", "excel for beginners", "learn excel". Put the strongest phrase at the start of the title.
 
 ## Instagram Story (daily, posted by Jitendra from the app)
 - vidIQ cannot post Instagram Stories (its Instagram drafts take only posts and Reels). So every GO release also carries `story.png` (1080x1920, made by `studio/story/make_story.py` in the Action): hook, framed Reel preview, keys, "पूरी Trick Reel में देखो".
 - The daily message gives Jitendra the story.png link and a ready poll line. He posts it when the Reel goes live: Instagram app → + → Story → pick story.png → add the Link sticker (excelkeys.in) or the Poll sticker → Share. Shortcut: on the live Reel tap the paper-plane → "Add to story".
 - Instagram gets something every day: the daily Short as a Reel (6:15 PM IST), carousels on Tuesday and Friday (1:00 PM IST), and the Story with each Reel.
+
+## Monthly growth review (daily task, on the 1st of each month)
+Goal from Jitendra: views should grow every day and every month. No promise of views is ever made; the job is to measure and correct.
+1. `vidiq_channel_analytics` for the channel: last full month against the month before (views, engagedViews, subscribersGained, averageViewPercentage).
+2. `vidiq_user_videos` (public Shorts, 50): median views by posting time (IST) and by topic. Compare only Shorts at least 7 days old.
+3. If another time beats 6:15 PM with at least 5 Shorts and a clearly higher median, change the default time above; otherwise keep it.
+4. Rewrite "What works on this channel" in WRITER.md with the new top and bottom topics.
+5. Send Jitendra a short Hinglish report: views this month against last month, best 3 Shorts, weakest 3, what changes next month. Say it plainly if views fell.

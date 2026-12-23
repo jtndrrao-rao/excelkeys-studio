@@ -29,6 +29,11 @@ Shorts now auto-publish, so this gate replaces his manual check. Do all of it be
 3. **Score the script out of 10 and rewrite until it is at least 8:** hook names a pain or a shocking result in at most 8 words (2); payoff (the trick working) shows by about 8 s (2); one clear contrast number (1); total 20 to 30 s, never over 32 s (1); relatable office situation in the first line (1); the end loops back to the hook or teases "part 2" so people rewatch or follow (1); a save/share line naming a specific person ("उस दोस्त को भेजो जो...") (1); one comment trigger such as "कमेंट करो: SHEET" only if a file really exists, else a question (1).
 4. Write the score and the chosen keyword (phrase, monthly searches, competition) as one line in the commit message body.
 
+## What works on this channel (own Shorts, 23 Dec 2026)
+- **Winners:** AutoFit rows and columns (2,694), percentages in 30 seconds (2,692), formula guide for beginners (2,201), fixing formula errors (1,849), charts (1,845), attendance sheet that updates by month (1,247), serial number that survives row delete (1,237), daily sales report FTD/MTD (931). Pattern: a basic task every office worker does, with one clear result.
+- **Weak:** quizzes (43), free course promotion (39), VBA teaser (37), FILTER in meetings (50), multi-part org chart clips (45-91). Avoid quizzes, promotions, split parts and version-only news.
+- Prefer basic, high-demand tasks close to the winners, with a new angle. Check the older-Shorts list in topics-used.md before choosing a topic.
+
 ## SEO pack (SEO, AEO, GEO, E-E-A-T)
 - `title`: under 70 characters, main keyword first in Hindi-English mix, ends with `#shorts`.
 - `description`: first line answers the question directly (what to press, what happens, which versions). Then 3 numbered steps, the link https://excelkeys.in, and 5 hashtags (1 topic, 2 audience, 1 situation, #excelkeys).
