@@ -1,4 +1,14 @@
-# Publishing rules (vidIQ): nothing goes out without Jitendra's OK
+# Publishing rules (vidIQ)
+
+## Standing approval: auto-publish (Jitendra, 23 Dec 2026)
+Jitendra said: "Mere se date ka wait mat karna" — Instagram must get something every day, and he chose **Instagram + YouTube both** for auto-publish. So from 23 Dec 2026:
+- **Daily Short:** after the draft is made, the daily task publishes (schedules) it itself for `<date>T19:00:00+05:30` on YouTube + Instagram (+ Facebook Page if `canPublish`), **only if** the release's `qa-report.json` verdict is `GO`. Missing report or NO-GO → no publish, notify Jitendra with what must be fixed.
+- Before publishing, read the draft back (`vidiq_social_post_draft_get`): every destination must show the planned time. If one is missing, set it with `vidiq_social_post_draft_update` first, so nothing goes out early.
+- **Carousels (Tue + Fri):** published on Instagram for 1:00 PM IST after the carousel QA pass (every slide opened and checked).
+- After scheduling, message Jitendra with the links and: "Rokna ho to likho: `<date> rok do`". On that message: `vidiq_social_post_draft_update` with `replaceScheduled: true` for each destination (this cancels it), set status "cancelled" in the drafts file.
+- He can switch this off any time ("auto band karo"): then go back to the OK flow below.
+
+## OK flow (used only if auto-publish is switched off)
 
 ## Daily draft (done by the scheduled writer task, after the Short is rendered)
 0. Release Gate first: the release `short-<date>` exists only if the QA + Release Gate said GO. Read its `qa-report.json`; if it is missing or the verdict is not "GO", make no draft and tell Jitendra what the job summary says must be fixed.
@@ -7,7 +17,7 @@
 3. `vidiq_social_post_draft_create`, one draft for all platforms:
    - YOUTUBE: `title`, `text` = description, `tags`, `categoryId` 27 (Education), `privacyStatus` "public", `publishAt` = `<date>T19:00:00+05:30`, `thumbnailImageId` = cover, `containsSyntheticMedia` = the saved answer below.
    - INSTAGRAM (Reel) and FACEBOOK_PAGES: `text` = caption, same `publishAt`.
-4. Never call `vidiq_social_post_publish` here. Save `studio/drafts/<date>.json` (postId, revision, publishAt, destinations, release, status "waiting_for_ok"), commit and push.
+4. Auto-publish is ON (see top): publish only after the Release Gate GO check. Save `studio/drafts/<date>.json` (postId, revision, publishAt, destinations, release, status "waiting_for_ok"), commit and push.
 5. Message Jitendra: video link, title, first line of the description, tags, schedule, the Release Gate line (verdict, confidence, any warnings), and "OK ke liye is project ki chat mein likho: `<date> OK`".
 
 ## When Jitendra writes "<date> OK" (any chat in the Excel Keys project)
