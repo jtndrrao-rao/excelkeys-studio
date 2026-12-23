@@ -1,0 +1,43 @@
+name: "Excel Keys blog: approve and schedule"
+
+# Jitendra runs this himself (GitHub > Actions > this workflow > Run workflow, works on the phone)
+# after checking a draft. It schedules the draft for the date already set in WordPress.
+# It refuses if that date is not in the future, so it can never publish a post at once.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Post slug to schedule, e.g. attendance-sheet-2027-in-excel"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: excelkeys-blog
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Schedule the approved draft
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python studio/blog/wp_drafts.py approve "${{ github.event.inputs.slug }}"
+      - name: Save status in the repo
+        run: |
+          if [ -n "$(git status --porcelain studio/blog/status)" ]; then
+            git config user.name "excelkeys-studio"
+            git config user.email "actions@users.noreply.github.com"
+            git add studio/blog/status
+            git commit -m "Blog post approved and scheduled"
+            git pull --rebase -q && git push -q
+          fi

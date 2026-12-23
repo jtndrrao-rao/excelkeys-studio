@@ -8,3 +8,6 @@ The cloud video factory for [Excel Keys](https://excelkeys.in). It runs on GitHu
 4. The finished Short, its cover, upload text (title, description, tags, caption) and QA report appear under **Releases** as `short-<date>`. Nothing is published until Jitendra watches it and says OK.
 
 Open the Releases page on your phone to watch and download each day's Short.
+
+## Blog drafts
+Blog posts also run from here: Guruji pushes a post package to `studio/blog/queue/<slug>/`, the **Excel Keys blog: save WordPress draft** action saves it on excelkeys.in as a draft (media, Rank Math, featured image), and Jitendra clicks Schedule or runs **Excel Keys blog: approve and schedule**. Details and the one-time setup: `studio/blog/README.md`.

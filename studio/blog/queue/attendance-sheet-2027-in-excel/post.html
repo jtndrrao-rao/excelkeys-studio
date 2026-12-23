@@ -1,0 +1,385 @@
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">This free <strong>attendance sheet 2027</strong> in Excel has 12 monthly sheets with automatic dates, weekly offs and holidays, plus a yearly summary for every employee. Type P, A, HD or L each working day and it works out present days, loss of pay (LOP), leave, paid days and attendance %. Change one cell to reuse it in 2028.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Most attendance templates cover one month, so HR and admin teams copy the sheet twelve times, fix the dates by hand and build the yearly total later. This workbook does that work once for the whole of 2027. It uses the same P, A, HD and L codes as our <a href="https://excelkeys.in/attendance-sheet-in-excel-with-formula/">monthly attendance sheet in Excel with formula</a>, so daily marking works the same way in both files.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"is-style-key-takeaways"} -->
+<div class="wp-block-group is-style-key-takeaways"><div class="wp-block-group__inner-container"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Key takeaways</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list">
+<!-- wp:list-item -->
+<li>2027 has <strong>311 working days</strong> with Sunday off and the three national holidays, 287 if the 2nd and 4th Saturdays are also off, and 260 with Saturday and Sunday off.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>One Year cell drives all 12 month sheets. The weekly off is a 7-digit code, the same idea as NETWORKDAYS.INTL.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Codes: P present, A absent (loss of pay), HD half day, L approved leave. Weekly offs and holidays are paid automatically.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Attendance % is worked out on marked working days, so a month in progress does not look low.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Work done on a Sunday or holiday is counted separately for comp-off or overtime.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list --></div></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">In this guide</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list">
+<!-- wp:list-item -->
+<li><a href="#working-days">Working days in 2027 by month (India)</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#inside">What is inside the 2027 attendance workbook</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#setup">How to set up the attendance sheet for 2027</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#formulas">The formulas behind the sheet</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#example">Worked example: January 2027</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#summary">Monthly and yearly summary</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#download">Free attendance sheet 2027 download</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#mistakes">Common mistakes</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#next">From attendance to salary and HR dashboards</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="#faq">Frequently asked questions</a></li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 id="working-days" class="wp-block-heading">Working days in 2027 by month (India)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Before you set targets or calculate salary for 2027, know how many working days each month really has. The table below counts every day of 2027 and removes the weekly off and the three national holidays: Republic Day (Tuesday, 26 January), Independence Day (Sunday, 15 August) and Gandhi Jayanti (Saturday, 2 October).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Month</th><th>Days</th><th>Sundays</th><th>Sunday off</th><th>Sunday + 2nd/4th Saturday off</th><th>Saturday + Sunday off</th></tr></thead><tbody><tr><td>January</td><td>31</td><td>5</td><td>25</td><td>23</td><td>20</td></tr><tr><td>February</td><td>28</td><td>4</td><td>24</td><td>22</td><td>20</td></tr><tr><td>March</td><td>31</td><td>4</td><td>27</td><td>25</td><td>23</td></tr><tr><td>April</td><td>30</td><td>4</td><td>26</td><td>24</td><td>22</td></tr><tr><td>May</td><td>31</td><td>5</td><td>26</td><td>24</td><td>21</td></tr><tr><td>June</td><td>30</td><td>4</td><td>26</td><td>24</td><td>22</td></tr><tr><td>July</td><td>31</td><td>4</td><td>27</td><td>25</td><td>22</td></tr><tr><td>August</td><td>31</td><td>5</td><td>26</td><td>24</td><td>22</td></tr><tr><td>September</td><td>30</td><td>4</td><td>26</td><td>24</td><td>22</td></tr><tr><td>October</td><td>31</td><td>5</td><td>25</td><td>23</td><td>21</td></tr><tr><td>November</td><td>30</td><td>4</td><td>26</td><td>24</td><td>22</td></tr><tr><td>December</td><td>31</td><td>4</td><td>27</td><td>25</td><td>23</td></tr><tr><td>Total 2027</td><td>365</td><td>52</td><td>311</td><td>287</td><td>260</td></tr></tbody></table><figcaption class="wp-element-caption">Working days in 2027 after the three national holidays. State and festival holidays are not included.</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Two dates change the totals in 2027. Independence Day falls on a Sunday, so it does not cost a working day for Sunday-off teams. Gandhi Jayanti falls on a Saturday, so teams with Saturday and Sunday off lose nothing that week either. Every state, festival or company holiday you add on a working day reduces the count by one, and the workbook does this for you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 id="inside" class="wp-block-heading">What is inside the 2027 attendance workbook</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list">
+<!-- wp:list-item -->
+<li><strong>Settings:</strong> year, weekly off pattern, a Yes/No switch for 2nd and 4th Saturday off, and a holiday list with 40 rows. The three national holidays are already filled with DATE formulas, so they move with the year.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Employees:</strong> ID, name and department typed once for up to 30 people. Every month sheet reads this list.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Jan to Dec:</strong> one sheet per month with automatic dates and weekday names, grey off-day columns, a drop-down for P, A, HD and L, colour coding, nine totals per employee and a daily present and absent count.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Monthly Summary:</strong> working days, average attendance %, LOP days, leave days, work on off days and the number of employees below 90% for each month.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Yearly Summary:</strong> present days per month for every employee, yearly totals and a yearly attendance % with anyone under 90% in red.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>How to use:</strong> the steps and the code meanings in plain words.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">There are two files. The blank template is ready for your team. The example file has 15 dummy employees with January and 1 to 12 February marked, so you can see every formula working before you start.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 id="setup" class="wp-block-heading">How to set up the attendance sheet for 2027</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list">
+<!-- wp:list-item -->
+<li><strong>Check the year.</strong> Settings, cell B3 is 2027. All dates, weekday names and national holiday dates follow it.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Set the weekly off.</strong> Cell B4 takes seven digits from Monday to Sunday, where 1 means off: 0000001 for Sunday off, 0000011 for Saturday and Sunday off.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Choose the Saturday rule.</strong> Set B5 to Yes if your office closes on the 2nd and 4th Saturday, as many banks in India do.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Add holidays.</strong> Type your state, festival and company holidays in the blue rows. Festival dates change every year, so copy them from your official holiday list. Outside India, replace the three national holidays in rows 9 to 11 with your own.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Add employees.</strong> Fill the Employees sheet once. Names appear in all twelve month sheets.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Mark attendance daily.</strong> In the month sheet, choose P, A, HD or L from the drop-down for each working day. Leave grey columns empty.</li>
+<!-- /wp:list-item -->
+</ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 id="formulas" class="wp-block-heading">The formulas behind the sheet</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">These formulas drive the workbook. All of them work in Excel 2010 and later, with no macros and no dynamic arrays.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. Dates that fit the month</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>=IF(MONTH($B$3+30)=MONTH($B$3),$B$3+30,"")</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">On each month sheet, cell B3 holds the first day of the month, built from the year in Settings. The formula shown is the column for day 31. Each day column adds 0 to 30 days to B3 and shows the date only while it is still in the same month, so February stops at 28 and April at 30 without any manual change.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. The off-day flag</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>=IF(D$5="","",IF(OR(MID(Settings!$B$4,WEEKDAY(D$5,2),1)="1",
+   AND(Settings!$B$5="Yes",WEEKDAY(D$5,2)=6,
+       OR(INT((DAY(D$5)-1)/7)=1,INT((DAY(D$5)-1)/7)=3)),
+   COUNTIF(Holidays,D$5)&gt;0),1,0))</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">WEEKDAY with 2 numbers Monday as 1 and Sunday as 7, which matches the position in the 7-digit weekly off code. INT((DAY-1)/7) gives 0 for the 1st week, 1 for the 2nd and 3 for the 4th, which finds the 2nd and 4th Saturday. COUNTIF checks the holiday list. A 1 in this helper row turns the column grey and keeps it out of working days.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Present, LOP and leave</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>Present = SUMPRODUCT((D8:AH8="P")*($D$7:$AH$7=0)) + 0.5*SUMPRODUCT((D8:AH8="HD")*($D$7:$AH$7=0))
+LOP     = SUMPRODUCT((D8:AH8="A")*($D$7:$AH$7=0)) + 0.5*SUMPRODUCT((D8:AH8="HD")*($D$7:$AH$7=0))
+Leave   = SUMPRODUCT((D8:AH8="L")*($D$7:$AH$7=0))</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">SUMPRODUCT counts a code only on working days, where the flag is 0. A half day counts 0.5 as present and 0.5 as LOP, so present plus LOP plus leave always equals the working days that are marked.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. Paid days and attendance %</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>Paid days    = Present + Leave + Weekly offs and holidays
+Attendance % = Present / (Working days - Not marked)
+Working days = COUNTIF($D$7:$AH$7,0)</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Paid days are final only when Not marked is 0. An unmarked working day is neither paid nor LOP until someone fills it, which makes missing entries easy to spot before payroll.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">If you only need a working-day count without a daily grid, Excel's built-in <a href="https://support.microsoft.com/office/a9b26239-4f20-46a1-9ab8-4e925bfd5e28" target="_blank" rel="noopener">NETWORKDAYS.INTL function</a> gives the same count when the Saturday switch is off: =NETWORKDAYS.INTL(DATE(2027,1,1),DATE(2027,1,31),"0000001",Holidays). The workbook counts the flag row instead, because the same row also colours the sheet and handles the Saturday rule.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 id="example" class="wp-block-heading">Worked example: January 2027</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">In the example file, January 2027 has 31 days. Five Sundays, Republic Day on 26 January and one example company holiday on 1 January make seven off days, which leaves 24 working days. Here are three dummy employees from that month:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Employee</th><th>Present</th><th>LOP</th><th>Leave</th><th>Worked on off day</th><th>Paid days</th><th>Attendance %</th></tr></thead><tbody><tr><td>Rohan Patil</td><td>20.5</td><td>2.5</td><td>1</td><td>1</td><td>28.5</td><td>85.4%</td></tr><tr><td>Vikram Singh</td><td>20</td><td>0</td><td>4</td><td>0</td><td>31</td><td>83.3%</td></tr><tr><td>Rahul Verma</td><td>18</td><td>6</td><td>0</td><td>0</td><td>25</td><td>75.0%</td></tr></tbody></table><figcaption class="wp-element-caption">January 2027, dummy data, 24 working days and 7 paid off days</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Rohan had three half days, one absence and one day of leave: 20.5 present + 2.5 LOP + 1 leave = 24. He also worked on Sunday 10 January, which shows in its own column for comp-off or overtime and does not inflate his attendance %. His paid days are 20.5 + 1 + 7 = 28.5.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Vikram took 4 days of approved leave and had no LOP, so he is paid for all 31 days, yet his attendance is 83.3%. That is the right reading: paid days answer the salary question and attendance % answers the presence question. Rahul has 6 LOP days, so his salary is for 25 of 31 days and he is one of the 4 employees under 90% in January.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 id="summary" class="wp-block-heading">Monthly and yearly summary</h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://excelkeys.in/wp-content/uploads/2026/12/attendance-sheet-2027-summary.webp" alt="Monthly summary sheet of the 2027 attendance workbook with working days, average attendance, LOP and leave by month"/><figcaption class="wp-element-caption">Monthly Summary sheet in the example file (dummy data)</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">The Monthly Summary shows the company view. In the example, January average attendance is 91.9% with 4 employees below 90%. The Yearly Summary lists present days for every employee by month, then totals for present, LOP, leave and work on off days, and a yearly attendance % of marked working days. Months you have not filled yet do not pull the yearly figure down.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 id="download" class="wp-block-heading">Free attendance sheet 2027 download</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Both files are .xlsx and use no macros. The example file holds only dummy names. Start with it to see the formulas, then use the blank template for your team. To print a month, open its sheet, choose landscape and set scaling to Fit All Columns on One Page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list">
+<!-- wp:list-item -->
+<li>12 month sheets for 2027 with automatic dates and weekday names</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Weekly off code, 2nd and 4th Saturday switch and a 40-row holiday list</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Present, LOP, leave, not marked, paid days and attendance % for each employee</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Monthly Summary and Yearly Summary sheets</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Works for 2028 and later by changing one cell</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://excelkeys.in/wp-content/uploads/2026/12/attendance-sheet-2027-template.xlsx">Download the blank attendance sheet 2027 (.xlsx)</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://excelkeys.in/wp-content/uploads/2026/12/attendance-sheet-2027-example.xlsx">Download the example file with dummy data (.xlsx)</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+
+<!-- wp:heading -->
+<h2 id="mistakes" class="wp-block-heading">Common mistakes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list">
+<!-- wp:list-item -->
+<li><strong>Typing on grey columns.</strong> A P on a weekly off goes to 'Worked on off day', not present. Leave off days empty unless someone really worked.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Forgetting state holidays.</strong> Only the national holidays are filled in. A missing festival holiday shows as a working day and lowers everyone's attendance %.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Typing names in month sheets.</strong> Names come from the Employees sheet. Typing over the grey name cells breaks the link for that month.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Mixing codes.</strong> 'Pr', 'p ' or 'Leave' are not counted. The drop-down allows only P, A, HD and L.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Reading attendance % as paid days.</strong> Approved leave is paid but is not presence. Use paid days for salary and attendance % for discipline reports.</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 id="next" class="wp-block-heading">From attendance to salary and HR dashboards</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Paid days from this sheet are the input for salary. Our <a href="https://excelkeys.in/salary-sheet-in-excel-with-formula/">salary sheet in Excel with formula</a> shows how LOP turns into a deduction, and the <a href="https://excelkeys.in/overtime-calculator-in-excel/">overtime calculator in Excel</a> handles extra hours. If you track daily punch times, use the <a href="https://excelkeys.in/attendance-sheet-in-excel-with-in-time-and-out-time/">attendance sheet with in time and out time</a>. For leave balances, see the <a href="https://excelkeys.in/leave-tracker-in-excel/">leave tracker in Excel</a>, or the <a href="https://excelkeys.in/pto-tracker-in-excel/">PTO tracker</a> for US teams.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">When attendance needs to sit next to headcount and attrition, an <a href="https://excelkeys.in/human-resource-dashboard-in-excel/">HR dashboard in Excel</a> is the next step. You can see a working example in our <a href="https://excelkeys.in/work/hr-analytics-dashboard/">HR Analytics Dashboard</a> demo, and more files on the <a href="https://excelkeys.in/free-excel-templates/">free Excel templates</a> page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 id="faq" class="wp-block-heading">Frequently asked questions</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">How many working days are there in 2027?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">With Sunday off and the three national holidays, 2027 has 311 working days. With the 2nd and 4th Saturdays also off it has 287, and with Saturday and Sunday off it has 260. Subtract each state, festival or company holiday that falls on a working day.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">How do I make an attendance sheet for 2027 in Excel?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Put 2027 in one cell, build the dates with DATE and an IF on MONTH so each sheet stops at the month end, mark weekly offs and holidays in a helper row, then count P, A, HD and L with COUNTIF or SUMPRODUCT. The free template above has all of this ready.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">How do I mark the 2nd and 4th Saturday as off in Excel?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Check two things for each date: WEEKDAY(date,2)=6 finds a Saturday, and INT((DAY(date)-1)/7) returns 1 in the second week and 3 in the fourth. When both are true, mark the day as off. In the template, set the Saturday switch in Settings to Yes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Can I use this attendance sheet for 2028?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">Yes. Save a copy, change the year in Settings, clear the marks and update the festival holiday dates. All dates, weekday names, off days and national holidays move to the new year by themselves, because they are formulas, not typed values.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Is attendance % calculated on working days or calendar days?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">On working days that are marked. Weekly offs and holidays are excluded, and approved leave counts as a working day without presence. If your company treats paid leave as present, change the formula to present plus leave, divided by marked working days.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 id="closing" class="wp-block-heading">Set it up once for the whole year</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph">A yearly attendance file saves the same small fixes every month: dates, Sundays, holidays and totals. Set the year, weekly off and holidays once, add your team, and then mark one code per person each working day. The summaries are ready whenever payroll or management asks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:paragraph -->
+<p class="wp-block-paragraph"><strong>About the author:</strong> Jitendra Rao is the founder of Excel Keys and has spent over 11 years building MIS reports, sales analytics and dashboard automation for banking and finance teams. He builds Excel dashboards that run offline, on your own files. <em>Last updated: 30 December 2026.</em></p>
+<!-- /wp:paragraph -->
