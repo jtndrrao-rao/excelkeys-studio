@@ -22,6 +22,13 @@ Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM
 - Old CTA rule (still applies to the wording): "सेव कर लो" + "उस दोस्त को भेजो जो..." or "कमेंट करो: SHEET". Only promise a sheet if one exists.
 - Data in the grid is dummy, small and realistic (Indian cities, months, names); totals must be correct.
 
+## Viral quality gate (Jitendra, 23 Dec 2026: "reels achi ho, keywords ache ho, topic acha ho")
+Shorts now auto-publish, so this gate replaces his manual check. Do all of it before writing the JSON:
+1. **Topic by demand, not by guess.** Take 2 candidate topics (topic bank or better). Run vidiq_keyword_research (mode research, country IN) on the first one's main phrase. Keep it if some phrase in the result has estimatedMonthlySearch of at least 1,000 (or a volume score of at least 40) with competition at most 35; otherwise run ONE more call on the second candidate and take the stronger (max 2 calls = 10 credits). Prefer pains every Indian office worker feels (salary, appraisal, attendance, MIS deadline, boss, interview, dirty data) over niche features.
+2. **Keywords placed where they rank:** the strongest real phrase starts the title and the description's first line, and is the first tag; the next 2 strong phrases go in the tags and once each in the description. Never invent volumes.
+3. **Score the script out of 10 and rewrite until it is at least 8:** hook names a pain or a shocking result in at most 8 words (2); payoff (the trick working) shows by about 8 s (2); one clear contrast number (1); total 20 to 30 s, never over 32 s (1); relatable office situation in the first line (1); the end loops back to the hook or teases "part 2" so people rewatch or follow (1); a save/share line naming a specific person ("उस दोस्त को भेजो जो...") (1); one comment trigger such as "कमेंट करो: SHEET" only if a file really exists, else a question (1).
+4. Write the score and the chosen keyword (phrase, monthly searches, competition) as one line in the commit message body.
+
 ## SEO pack (SEO, AEO, GEO, E-E-A-T)
 - `title`: under 70 characters, main keyword first in Hindi-English mix, ends with `#shorts`.
 - `description`: first line answers the question directly (what to press, what happens, which versions). Then 3 numbered steps, the link https://excelkeys.in, and 5 hashtags (1 topic, 2 audience, 1 situation, #excelkeys).
