@@ -83,13 +83,15 @@ jobs:
               nogo=1
               continue
             fi
+            # Daily Instagram Story image (Stories cannot be posted through vidIQ: Jitendra posts it from the app)
+            python studio/story/make_story.py "$f" "studio/out/$d/cover.png" "studio/out/$d/story.png" || echo "Story image failed (Short still released)"
             cat "studio/out/$d/upload.md" "studio/out/$d/qa-report.md" > "studio/out/$d/notes.md"
             title=$(python -c "import json;print(json.load(open('$f',encoding='utf-8'))['title'])")
             if gh release view "short-$d" >/dev/null 2>&1; then
-              gh release upload "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" --clobber
+              gh release upload "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" $( [ -f "studio/out/$d/story.png" ] && echo "studio/out/$d/story.png" ) --clobber
               gh release edit "short-$d" --title "Short $d: $title" --notes-file "studio/out/$d/notes.md"
             else
-              gh release create "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" \
+              gh release create "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" $( [ -f "studio/out/$d/story.png" ] && echo "studio/out/$d/story.png" ) \
                 --title "Short $d: $title" --notes-file "studio/out/$d/notes.md"
             fi
           done

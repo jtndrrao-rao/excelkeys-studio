@@ -21,3 +21,8 @@ If he asks for changes instead, update the draft with `vidiq_social_post_draft_u
 - YouTube "altered or synthetic content" (`containsSyntheticMedia`): **false** (Jitendra answered "No", 20 Dec 2026).
 - Default publish time: 7:00 PM IST, Shorts every day. If another video is already planned that day, use 9:00 AM IST.
 - Keyword research is approved (5 vidIQ credits per video). Proven India phrases (vidIQ, 20 Dec 2026): "ms excel" (high volume, low competition), "excel shortcut keys", "excel shortcut", "excel autosum", "how to sum in excel", "excel tips", "excel for beginners", "learn excel". Put the strongest phrase at the start of the title.
+
+## Instagram Story (daily, posted by Jitendra from the app)
+- vidIQ cannot post Instagram Stories (its Instagram drafts take only posts and Reels). So every GO release also carries `story.png` (1080x1920, made by `studio/story/make_story.py` in the Action): hook, framed Reel preview, keys, "पूरी Trick Reel में देखो".
+- The daily message gives Jitendra the story.png link and a ready poll line. He posts it when the Reel goes live: Instagram app → + → Story → pick story.png → add the Link sticker (excelkeys.in) or the Poll sticker → Share. Shortcut: on the live Reel tap the paper-plane → "Add to story".
+- Instagram gets something every day: the daily Short as a Reel (7:00 PM IST), carousels on Tuesday and Friday (1:00 PM IST), and the Story with each Reel.
