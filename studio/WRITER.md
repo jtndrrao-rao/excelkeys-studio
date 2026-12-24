@@ -15,7 +15,7 @@ Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM
 - Hook: max 8 words, Devanagari + English mix, starts with "POV:" or a contrast ("Fresher: 2 घंटे | Senior: 2 सेकंड"). Never a formula name in the hook: name the result or the pain.
 - Trick must work in Excel 2010+ (or say "Excel 365" on screen).
 - One contrast number (2 घंटे vs 2 सेकंड). Every shortcut gets its own scene with `badge`.
-- Length: 6 to 8 scenes, about 18 to 30 seconds. Each `say` line is short (under 14 words).
+- Length: 6 to 8 scenes, about 18 to 26 seconds. Each `say` line is short (under 14 words).
 - `say` lines are **fully in Devanagari Hindi** (English product words written in Devanagari: एक्सेल, कंट्रोल, टोटल). The `screen` text may mix Hindi and English with one emoji.
 - CTA in the voice, every video: second-last scene = "सेव कर लो" + share-to-a-friend line (mark it `"end": true`); last scene = "सब्सक्राइब करो" + "फ्री एक्सेल टेम्पलेट्स के लिए एक्सेल कीज़ डॉट इन देखो". The engine also pops up a Subscribe reminder at ~30% and a Free Templates reminder at ~68% of the video by itself (override with a top-level `reminders` list only if needed).
 - Description must include the lines "🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।" and "📥 Free Excel templates download करो: https://excelkeys.in".
@@ -26,13 +26,25 @@ Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM
 Shorts now auto-publish, so this gate replaces his manual check. Do all of it before writing the JSON:
 1. **Topic by demand, not by guess.** Take 2 candidate topics (topic bank or better). Run vidiq_keyword_research (mode research, country IN) on the first one's main phrase. Keep it if some phrase in the result has estimatedMonthlySearch of at least 1,000 (or a volume score of at least 40) with competition at most 35; otherwise run ONE more call on the second candidate and take the stronger (max 2 calls = 10 credits). Prefer pains every Indian office worker feels (salary, appraisal, attendance, MIS deadline, boss, interview, dirty data) over niche features.
 2. **Keywords placed where they rank:** the strongest real phrase starts the title and the description's first line, and is the first tag; the next 2 strong phrases go in the tags and once each in the description. Never invent volumes.
-3. **Score the script out of 10 and rewrite until it is at least 8:** hook names a pain or a shocking result in at most 8 words (2); payoff (the trick working) shows by about 8 s (2); one clear contrast number (1); total 20 to 30 s, never over 32 s (1); relatable office situation in the first line (1); the end loops back to the hook or teases "part 2" so people rewatch or follow (1); a save/share line naming a specific person ("उस दोस्त को भेजो जो...") (1); one comment trigger such as "कमेंट करो: SHEET" only if a file really exists, else a question (1).
+3. **Score the script out of 10 and rewrite until it is at least 8:** hook names a pain or a shocking result in at most 8 words (2); payoff (the trick working) shows by about 6 s (2); one clear contrast number (1); total 18 to 26 s, never over 30 s (1); relatable office situation in the first line (1); the end loops back to the hook or teases "part 2" so people rewatch or follow (1); a save/share line naming a specific person ("उस दोस्त को भेजो जो...") (1); one comment trigger such as "कमेंट करो: SHEET" only if a file really exists, else a question (1).
 4. Write the score and the chosen keyword (phrase, monthly searches, competition) as one line in the commit message body.
 
 ## What works on this channel (own Shorts, 23 Dec 2026)
 - **Winners:** AutoFit rows and columns (2,694), percentages in 30 seconds (2,692), formula guide for beginners (2,201), fixing formula errors (1,849), charts (1,845), attendance sheet that updates by month (1,247), serial number that survives row delete (1,237), daily sales report FTD/MTD (931). Pattern: a basic task every office worker does, with one clear result.
 - **Weak:** quizzes (43), free course promotion (39), VBA teaser (37), FILTER in meetings (50), multi-part org chart clips (45-91). Avoid quizzes, promotions, split parts and version-only news.
 - Prefer basic, high-demand tasks close to the winners, with a new angle. Check the older-Shorts list in topics-used.md before choosing a topic.
+
+## Instagram: followers falling, fix the first 3 seconds (data 24 Dec 2026)
+- Last 30 days on Instagram (90,392 followers): 338 followers gained, 686 lost (net -348). Only 3 Reels went out in December before 23 Dec, and on days with no post reach was about 20-60 accounts. Daily posting (Reel every day + carousels Tue/Fri) is the first fix and is now running.
+- Retention is the second problem: recent Reels have a skip rate of 67-81% and average watch time of 3-6 s, on videos about 31 s long. Most people leave in the first 3 seconds.
+- Instagram winners (views): Serial Number on row delete (91,228, 17 Sep), "अभी भी =SUM( टाइप कर रहे हो?" (3,208), wrong mobile numbers out of 1000 (3,067), Serial Number repeat (2,888), 2 lists compare (2,144), attendance sheet by month (2,128). Weak: free course promo (1,039), quiz (871), HR report/dashboard demos (870-882), "Comment DEMO" (1,188 views, 2 likes).
+- Rules from 24 Dec 2026, for every Short:
+  1. Frame 1 must already show the pain or the result as big text (the hook). If you use a `coldopen`, keep it to 1.0-1.2 s and its text must be the hook's pain itself, not a separate joke.
+  2. The first voice line is the pain, in 8 words or fewer, as a question or a "POV", starting with a number or "अभी भी" where it fits ("अभी भी एक-एक नाम टाइप करते हो?").
+  3. The trick is shown working by about 6 s. Cut any setup scene that does not move to the payoff.
+  4. Total 18 to 26 s. Use at most one meme cutaway, placed right after the payoff.
+  5. Caption line 1 = the same pain question as the hook. Last caption line before the hashtags: "Follow @excelkeys: रोज़ 1 नई Excel trick". Put the pain phrase in plain words in line 1 (Instagram search reads captions).
+  6. Choose topics from the Instagram winners' pattern: a mistake everyone makes or a pain with a big number (1000 rows, 500 names, 2 घंटे).
 
 ## SEO pack (SEO, AEO, GEO, E-E-A-T)
 - `title`: under 70 characters, main keyword first in Hindi-English mix, ends with `#shorts`.
