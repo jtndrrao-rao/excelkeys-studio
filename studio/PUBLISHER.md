@@ -8,6 +8,14 @@ Jitendra said: "Mere se date ka wait mat karna" — Instagram must get something
 - After scheduling, message Jitendra with the links and: "Rokna ho to likho: `<date> rok do`". On that message: `vidiq_social_post_draft_update` with `replaceScheduled: true` for each destination (this cancels it), set status "cancelled" in the drafts file.
 - He can switch this off any time ("auto band karo"): then go back to the OK flow below.
 
+## Pinned comment (Jitendra, 24 Dec 2026)
+Jitendra wants a comment on every Short, Reel and carousel, pinned at the top. No connected tool can do this: vidIQ can only reply to someone else's YouTube comment and send Instagram DMs, and as far as we know neither YouTube's nor Instagram's API offers pinning at all. So:
+- Every producer writes `pinnedComment` into the drafts file (`studio/drafts/<date>.json` or `carousel-<date>.json`): 2 short lines in the post's language mix: line 1 `📥 Free Excel templates: https://excelkeys.in` (or the exact template page when one exists), line 2 one question tied to the topic that people can answer in a word ("... Comment करो 👇"). No invented facts, no promise of a file that does not exist.
+- The producer's schedule message shows it, and the "Instagram Story reminder" task sends it again the moment the post is live, with the steps:
+  - YouTube app: Short kholo → 💬 Comments → comment paste karo → Post → apne comment ke ⋮ → Pin.
+  - Instagram app: post kholo → 💬 → comment paste karo → Post → apne comment ko left swipe (iPhone) ya long-press (Android) → 📌 Pin.
+- If a tool for posting or pinning comments shows up later (vidIQ, Metricool, Zapier), switch to it and tell Jitendra. Metricool can post an automatic Instagram first comment (not pinned) only if Instagram is connected there; on 24 Dec 2026 no network was connected in Metricool.
+
 ## OK flow (used only if auto-publish is switched off)
 
 ## Daily draft (done by the scheduled writer task, after the Short is rendered)

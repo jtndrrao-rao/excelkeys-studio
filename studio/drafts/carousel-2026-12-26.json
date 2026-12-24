@@ -8,5 +8,6 @@
   "platform": "INSTAGRAM",
   "platformAccountId": "29042526635427907",
   "publishAt": "2026-12-26T13:00:00+05:30",
-  "status": "scheduled"
+  "status": "scheduled",
+  "pinnedComment": "Quick answer key: Present = COUNTIF(B2:K2,\"P\"). LOP = COUNTIF(B2:K2,\"A\")+COUNTIF(B2:K2,\"HD\")/2. Full month: change K to AF.\n📥 Free template: https://excelkeys.in/attendance-sheet-in-excel-with-formula/"
 }
