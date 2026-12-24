@@ -1,0 +1,22 @@
+name: One-off voice (24 Dec)
+on:
+  push:
+    branches: ["xmas-voice-2026-12-24"]
+    paths: ["tmpvoice/lines.json"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q numpy
+      - env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
+          SARVAM_MODEL: ${{ vars.SARVAM_MODEL }}
+        run: python tmpvoice/go.py && rm -f tmpvoice/*.sarvam.wav
+      - run: |
+          git config user.name "excelkeys-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmpvoice/*.wav && git commit -m "Voice lines" && git push
