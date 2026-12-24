@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-25",
+  "topic": "6 Excel shortcuts every MIS executive uses daily",
+  "hook": "अभी भी सब कुछ Mouse से करते हो? 😩",
+  "keyword": {
+    "phrase": "excel shortcut keys",
+    "estimatedMonthlySearch": 24552,
+    "competition": 52,
+    "also": [
+      "excel shortcut (72,393/mo, IN 30,164)",
+      "shortcut keys (355,855/mo, IN 158,429)"
+    ],
+    "source": "vidIQ research, IN, 24 Dec 2026"
+  },
+  "slides": [
+    {
+      "file": "slide-01.png",
+      "text": "MIS Executive की Daily List | अभी भी सब कुछ Mouse से करते हो? 😩 | ये 6 Excel Shortcuts रोज़ काम आएँगे 👇"
+    },
+    {
+      "file": "slide-02.png",
+      "text": "#1 Filter एक झटके में: Ctrl + Shift + L | Example: City = Pune → 2 rows, 95 + 80 = 175"
+    },
+    {
+      "file": "slide-03.png",
+      "text": "#2 आख़िरी Row तक Select: Ctrl + Shift + ↓ | A2:A501 = 500 rows, Status Bar Count 500 | खाली cell पर रुकता है"
+    },
+    {
+      "file": "slide-04.png",
+      "text": "#3 Formula में $ Lock: F4 | C2: =B2*$E$1, E1 = 5% | 40,000→2,000, 25,000→1,250, 18,000→900"
+    },
+    {
+      "file": "slide-05.png",
+      "text": "#4 आज की Date: Ctrl + ; (fixed) vs =TODAY() (बदलता है) | Time: Ctrl + Shift + ;"
+    },
+    {
+      "file": "slide-06.png",
+      "text": "#5 Column Fit: Ctrl + A, फिर Alt → H → O → I (एक-एक करके) | ######## → 1,25,000 / 25-12-2026"
+    },
+    {
+      "file": "slide-07.png",
+      "text": "#6 Table: Ctrl + T | SUM(Table1[Sales]) 405 → Apr 160 जोड़ते ही 565"
+    },
+    {
+      "file": "slide-08.png",
+      "text": "Recap of 6 shortcuts | Save करो, दोस्त को भेजो 📌 | + Follow @excelkeys | Free Excel templates: excelkeys.in"
+    }
+  ],
+  "caption": "अभी भी सब कुछ Mouse से करते हो? ये 6 Excel shortcut keys रोज़ काम आएँगी 👇\nFilter, $ lock, आज की date, column fit और Table: MIS report का रोज़ का काम अब keyboard से।\nहर slide पर dummy data वाला example है। Windows Excel 2007 से 365 तक सब में चलते हैं।\n📌 Save करो और उस दोस्त को भेजो जो अभी भी Mouse से Filter लगाता है।\nFollow @excelkeys: रोज़ 1 नई Excel trick\n📥 Free Excel templates: excelkeys.in\n\n#excelshortcutkeys #shortcutkeys #exceltipsinhindi #misexecutive #excelkeys",
+  "publishAt": "2026-12-25T13:00:00+05:30"
+}
