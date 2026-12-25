@@ -4,56 +4,298 @@
  "hook": "*POV:* 500 Rows नीचे,\n*Header गायब* 😩",
  "pill": "और Tricks चैनल पर",
  "sheet": {
-  "cols": [{"w": 220}, {"w": 200}, {"w": 165}, {"w": 165}, {"w": 165}],
+  "cols": [
+   {
+    "w": 220
+   },
+   {
+    "w": 200
+   },
+   {
+    "w": 165
+   },
+   {
+    "w": 165
+   },
+   {
+    "w": 165
+   }
+  ],
   "rows": [
-   ["Name", "City", "Jan", "Feb", "Mar"],
-   ["Rahul", "Mumbai", 120, 135, 150],
-   ["Priya", "Pune", 95, 110, 105],
-   ["Amit", "Delhi", 140, 125, 160],
-   ["Sneha", "Thane", 80, 90, 85],
-   ["Karan", "Nagpur", 110, 100, 120],
-   ["Neha", "Nashik", 75, 85, 95],
-   ["Vikram", "Surat", 130, 145, 140],
-   ["Pooja", "Indore", 90, 80, 100],
-   ["Arjun", "Jaipur", 105, 115, 125],
-   ["Riya", "Bhopal", 85, 95, 90]
+   [
+    "Name",
+    "City",
+    "Jan",
+    "Feb",
+    "Mar"
+   ],
+   [
+    "Rahul",
+    "Mumbai",
+    120,
+    135,
+    150
+   ],
+   [
+    "Priya",
+    "Pune",
+    95,
+    110,
+    105
+   ],
+   [
+    "Amit",
+    "Delhi",
+    140,
+    125,
+    160
+   ],
+   [
+    "Sneha",
+    "Thane",
+    80,
+    90,
+    85
+   ],
+   [
+    "Karan",
+    "Nagpur",
+    110,
+    100,
+    120
+   ],
+   [
+    "Neha",
+    "Nashik",
+    75,
+    85,
+    95
+   ],
+   [
+    "Vikram",
+    "Surat",
+    130,
+    145,
+    140
+   ],
+   [
+    "Pooja",
+    "Indore",
+    90,
+    80,
+    100
+   ],
+   [
+    "Arjun",
+    "Jaipur",
+    105,
+    115,
+    125
+   ],
+   [
+    "Riya",
+    "Bhopal",
+    85,
+    95,
+    90
+   ],
+   [
+    "Rohit",
+    "Lucknow",
+    125,
+    120,
+    135
+   ],
+   [
+    "Anjali",
+    "Patna",
+    70,
+    80,
+    75
+   ],
+   [
+    "Sahil",
+    "Kochi",
+    115,
+    105,
+    110
+   ],
+   [
+    "Meera",
+    "Goa",
+    95,
+    100,
+    120
+   ],
+   [
+    "Yash",
+    "Kolhapur",
+    100,
+    110,
+    95
+   ],
+   [
+    "Kavya",
+    "Mysuru",
+    88,
+    92,
+    104
+   ],
+   [
+    "Nikhil",
+    "Vadodara",
+    132,
+    128,
+    140
+   ],
+   [
+    "Isha",
+    "Raipur",
+    78,
+    84,
+    90
+   ],
+   [
+    "Dev",
+    "Ranchi",
+    108,
+    96,
+    112
+   ],
+   [
+    "Tanvi",
+    "Udaipur",
+    92,
+    98,
+    106
+   ]
   ],
   "active": "A2",
   "zoom": 1.7
  },
- "coldopen": {"kind": "freeze", "dur": 1.2, "text": "500 Rows नीचे...\nHeader गायब! 😱"},
+ "coldopen": {
+  "kind": "freeze",
+  "dur": 1.2,
+  "text": "500 Rows नीचे...\nHeader गायब! 😱"
+ },
  "scenes": [
   {
    "say": "अभी भी हेडर देखने बार-बार ऊपर जाते हो?",
    "events": [
-    {"do": "move", "cell": "D11", "at": 0.1},
-    {"do": "tag", "text": "😩 ये Jan है या Feb?", "kind": "error", "cell": "D11", "at": 0.8, "dur": 1.7}
+    {
+     "do": "move",
+     "cell": "D20",
+     "at": 0.1
+    },
+    {
+     "do": "tag",
+     "text": "😩 ये Jan है या Feb?",
+     "kind": "error",
+     "cell": "D20",
+     "at": 0.9,
+     "dur": 1.7
+    }
    ]
   },
   {
-   "say": "बस दबाओ, ऑल्ट, डब्ल्यू, एफ, आर।",
+   "say": "पहले कंट्रोल होम, फिर ऑल्ट, डब्ल्यू, एफ, आर।",
    "events": [
-    {"do": "key", "keys": ["Alt", "W", "F", "R"], "at": 0.5, "dur": 1.5},
-    {"do": "select", "range": "A1:E1", "at": 1.6},
-    {"do": "tag", "text": "Top Row Freeze ✓", "kind": "success", "cell": "A1", "at": 1.8, "dur": 1.4}
+    {
+     "do": "key",
+     "keys": [
+      "Ctrl",
+      "Home"
+     ],
+     "at": 0.1,
+     "dur": 1.0
+    },
+    {
+     "do": "move",
+     "cell": "A1",
+     "at": 0.3
+    },
+    {
+     "do": "key",
+     "keys": [
+      "Alt",
+      "W",
+      "F",
+      "R"
+     ],
+     "at": 1.4,
+     "dur": 1.4
+    },
+    {
+     "do": "freeze",
+     "rows": 1,
+     "at": -0.9
+    },
+    {
+     "do": "tag",
+     "text": "Top Row Freeze ✓",
+     "kind": "success",
+     "cell": "A1",
+     "at": -0.85,
+     "dur": 1.3
+    }
    ]
   },
   {
-   "say": "पाँच सौ रो हों या पाँच हज़ार, हेडर ऊपर ही रहेगा।",
+   "say": "अब पाँच सौ रो नीचे जाओ, हेडर ऊपर ही रहेगा।",
    "events": [
-    {"do": "deselect", "at": 0.05},
-    {"do": "zoom", "scale": 1.1, "cell": "C5", "at": 0.1},
-    {"do": "tag", "text": "📌 Header हमेशा ऊपर", "kind": "success", "cell": "A1", "at": 0.9, "dur": 1.9}
+    {
+     "do": "move",
+     "cell": "D11",
+     "at": 0.15
+    },
+    {
+     "do": "move",
+     "cell": "D19",
+     "at": 0.95
+    },
+    {
+     "do": "tag",
+     "text": "📌 Header हमेशा ऊपर",
+     "kind": "success",
+     "cell": "C1",
+     "at": 1.7,
+     "dur": 1.8
+    }
    ]
   },
-  {"meme": {"kind": "fly", "dur": 1.5, "text": "Header अब\nकभी नहीं भागेगा 😎"}},
+  {
+   "meme": {
+    "kind": "fly",
+    "dur": 1.5,
+    "text": "Header अब\nकभी नहीं भागेगा 😎"
+   }
+  },
   {
    "say": "हटाना हो, तो वही, ऑल्ट, डब्ल्यू, एफ, एफ।",
    "events": [
-    {"do": "zoom", "scale": 1.6, "cell": "B2", "at": 0.05},
-    {"do": "move", "cell": "A2", "at": 0.1},
-    {"do": "key", "keys": ["Alt", "W", "F", "F"], "at": 1.0, "dur": 1.4},
-    {"do": "tag", "text": "Unfreeze ✓", "kind": "info", "cell": "A2", "at": -1.3, "dur": 1.2}
+    {
+     "do": "key",
+     "keys": [
+      "Alt",
+      "W",
+      "F",
+      "F"
+     ],
+     "at": 0.7,
+     "dur": 1.4
+    },
+    {
+     "do": "unfreeze",
+     "at": 1.6
+    },
+    {
+     "do": "tag",
+     "text": "Unfreeze ✓",
+     "kind": "info",
+     "cell": "D19",
+     "at": 1.7,
+     "dur": 1.2
+    }
    ]
   },
   {
@@ -66,15 +308,20 @@
  ],
  "end": {
   "title": "Header\n*हमेशा ऊपर* 📌",
-  "keys": ["Alt", "W", "F", "R"],
-  "example": "Alt, W, F, R\nRow 1 Freeze ✓\nहटाना: Alt, W, F, F",
+  "keys": [
+   "Alt",
+   "W",
+   "F",
+   "R"
+  ],
+  "example": "Ctrl + Home\nफिर Alt, W, F, R ✓\nहटाना: Alt, W, F, F",
   "badge": "Windows Excel",
   "sub": "Subscribe करो | Free Templates: excelkeys.in"
  },
  "save": "Save करो, दोस्त को भेजो 📤",
  "title": "Excel Freeze Panes: Header हमेशा ऊपर | Alt W F R Shortcut #shorts",
- "description": "Excel Freeze Panes से header row हमेशा ऊपर रखो: Alt दबाकर छोड़ो, फिर W, F, R एक-एक करके दबाओ (Freeze Top Row)। अब 500 rows नीचे scroll करो, Row 1 का header दिखता रहेगा। ये shortcut Windows पर Excel 2010 से Microsoft 365 तक चलता है।\n\nSteps:\n1. Header Row 1 में रखो और sheet की किसी भी cell पर click करो।\n2. Alt, फिर W, F, R दबाओ (View > Freeze Panes > Freeze Top Row)।\n3. हटाना हो तो Alt, W, F, F दबाओ (Unfreeze Panes)।\n\nFreeze panes in Excel में row और column दोनों रोकने हैं? पहले Unfreeze करो, B2 select करो और Alt, W, F, F दबाओ: Row 1 और Column A दोनों रुक जाएंगे। How to freeze rows and columns in Excel का यही सबसे तेज़ तरीका है।\n\n🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।\n📥 Free Excel templates download करो: https://excelkeys.in\n\n#excelfreezepanes #exceltips #excelforbeginners #officelife #excelkeys",
- "caption": "500 rows नीचे scroll किया और header गायब? 😩\nAlt, फिर W, F, R दबाओ: Row 1 freeze, अब header हमेशा ऊपर दिखेगा (Windows Excel 2010+)। हटाना हो तो Alt, W, F, F.\nSave करो और उस दोस्त को भेजो जो बार-बार ऊपर scroll करता है 😅\nआप header देखने कितनी बार ऊपर जाते हो? Comment करो 👇\nFollow @excelkeys: रोज़ 1 नई Excel trick\n#excelfreezepanes #exceltips #excelforbeginners #officelife #excelkeys",
+ "description": "Excel Freeze Panes से header row हमेशा ऊपर रखो: Ctrl + Home से sheet के top पर जाओ, फिर Alt दबाकर छोड़ो और W, F, R एक-एक करके दबाओ (Freeze Top Row)। अब 500 rows नीचे scroll करो, Row 1 का header दिखता रहेगा। ये shortcut Windows पर Excel 2010 से Microsoft 365 तक चलता है।\n\nSteps:\n1. Ctrl + Home दबाओ, ताकि Row 1 screen पर सबसे ऊपर दिखे (Freeze Top Row वही row रोकता है जो उस समय सबसे ऊपर दिख रही हो)।\n2. Alt, फिर W, F, R दबाओ (View → Freeze Panes → Freeze Top Row)।\n3. हटाना हो तो Alt, W, F, F दबाओ (Unfreeze Panes)।\n\nFreeze panes in Excel में row और column दोनों रोकने हैं? पहले Unfreeze करो, B2 select करो और Alt, W, F, F दबाओ: Row 1 और Column A दोनों रुक जाएंगे। How to freeze rows and columns in Excel का यही सबसे तेज़ तरीका है।\n\n🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।\n📥 Free Excel templates download करो: https://excelkeys.in\n\n#excelfreezepanes #exceltips #excelforbeginners #officelife #excelkeys",
+ "caption": "500 rows नीचे scroll किया और header गायब? 😩\nCtrl + Home, फिर Alt, W, F, R: Row 1 freeze, अब header हमेशा ऊपर दिखेगा (Windows Excel 2010+)। हटाना हो तो Alt, W, F, F.\nSave करो और उस दोस्त को भेजो जो बार-बार ऊपर scroll करता है 😅\nआप header देखने कितनी बार ऊपर जाते हो? Comment करो 👇\nFollow @excelkeys: रोज़ 1 नई Excel trick\n#excelfreezepanes #exceltips #excelforbeginners #officelife #excelkeys",
  "tags": [
   "excel freeze panes",
   "freeze panes excel",

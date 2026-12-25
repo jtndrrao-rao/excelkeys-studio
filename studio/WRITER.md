@@ -105,6 +105,7 @@ Events (inside a scene; `at` = seconds from the scene start, negative = from the
 | `clear` | `cell` | empties the cell |
 | `zoom` | `scale`, optional `cell` | smooth camera zoom (1.1 = whole table, 1.75 = close-up) |
 | `card` | `title`, `kicker`, `items` [..], optional `example`, `dur` | numbered popup card over the sheet (e.g. "4 तरीके") |
+| `freeze` / `unfreeze` | optional `rows` (default 1) | Freeze Panes: the top rows and column letters stay pinned while the camera moves down (a `move` to a low cell works as the scroll); `unfreeze` lets them scroll away again |
 
 Rules: one clear action per scene, in sync with what the voice says in that scene. Mark the first CTA scene with `"end": true` (the end card shows from there). Every value you `fill` must be worked out and correct. Copy `studio/queue/2026-12-21.json` as the model.
 

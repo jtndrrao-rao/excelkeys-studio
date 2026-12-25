@@ -9,7 +9,7 @@ import json, re, sys, pathlib
 DEV = re.compile(r"[\u0900-\u097F]")
 LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
 CELL = re.compile(r"^([A-Z]{1,2})(\d{1,3})$")
-EVENTS = {"type", "move", "key", "tag", "select", "deselect", "fill", "clear", "zoom", "card"}
+EVENTS = {"type", "move", "key", "tag", "select", "deselect", "fill", "clear", "zoom", "card", "freeze", "unfreeze"}
 BANNED = ["artificial intelligence", "chatgpt", "claude", "made with ai", "ai generated", "ai-generated",
           "एआई", "guaranteed", "100% guarantee"]
 SUB_LINE = "Subscribe"
