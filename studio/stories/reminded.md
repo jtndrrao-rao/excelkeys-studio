@@ -1,3 +1,4 @@
 # Story reminders already sent (one line per Short, newest last)
 - 2026-12-24 | reminded 2026-12-23 18:22 IST
 - 2026-12-22 | reminded 2026-12-24 18:23 IST
+- carousel-2026-12-25 | reminded 2026-12-25 13:23 IST
