@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-27",
+  "postId": "3f72128e-bc9d-4b44-8284-6bd491e3331b",
+  "revision": "24b1c560-de531fff",
+  "publishAt": "2026-12-27T18:15:00+05:30",
+  "destinations": [
+    "YOUTUBE",
+    "INSTAGRAM"
+  ],
+  "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2026-12-27",
+  "status": "waiting_for_ok",
+  "pinnedComment": "📥 Free Excel templates: https://excelkeys.in\n% Formula खींचते ही #DIV/0! आया है कभी? हाँ या ना, Comment करो 👇",
+  "note": "% of Total with $ lock (=C2/$C$6 via F4, Ctrl+D, Ctrl+Shift+%). Release Gate GO 90/100 (warns: 4 formulas checked by hand, yuvj420p pixel format); length 26.4 s. Visual check: v1 tag covered the Total 1000, rebuilt as v2 (tags on D6), v2 passed (error shown, F4 lock, Ctrl+D, % format, 100% check, end card + CTA visible). Viral score 9/10. Keyword 'excel percentage' 71,148 searches/month (IN 35,574), competition 31 (vidIQ IN). Voice sarvam:bulbul:v3:shubh. Draft ready with 27 Dec 6:15 PM IST on both destinations (YouTube time set by draft_update, revision 24b1c560). Publish call was blocked by the session's auto-mode permission check on 26 Dec, so nothing is scheduled yet: waiting for Jitendra's '2026-12-27 OK'. Facebook Page not connected in vidIQ."
+}
