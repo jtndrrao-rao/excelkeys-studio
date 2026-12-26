@@ -1,0 +1,199 @@
+<!-- wp:paragraph -->
+<p>This <strong>Excel practice file with questions</strong> is a free .xlsx workbook with 30 office problems, 36 short drills and 38 data sheets. You write the formulas yourself in blank answer cells. It covers lookups, conditional totals, dates, text cleaning and reports, using invented data that looks like everyday office work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Last updated: 28 December 2026</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://excelkeys.in/wp-content/uploads/2026/12/Excel-Keys-Practice-File.xlsx">Download the free Excel practice file (.xlsx)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:paragraph -->
+<p><strong>Read this before you download.</strong> The file has the questions and the data, but no answers. If you already build formulas with confidence, it is a good test. If you get stuck on many of them, that is normal: the thinking behind each problem is taught in our book, <a href="https://excelkeys.in/excel-book/">The Excel Problem Solver</a>, and the file will help you most when you use the two together.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">What is inside the practice file</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>Part of the file</th><th>What you get</th></tr></thead><tbody><tr><td>30 office problems</td><td>Latest status, three-condition lookup, reconciliation, incentive slabs, ageing, duplicates and more, each marked Core, Advanced or Expert</td></tr><tr><td>36 practice drills</td><td>Short questions to build speed</td></tr><tr><td>38 data sheets</td><td>Orders, attendance, payments, tickets, staff and other tables, already formatted as Excel Tables</td></tr><tr><td>Answer space</td><td>A yellow cell beside every question and a practice area on every data sheet</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img src="https://excelkeys.in/wp-content/uploads/2026/12/excel-practice-file-with-questions-inside.webp" alt="Excel practice file with questions: 30 problems, 36 drills and 38 data sheets"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">How to practise so that you actually improve</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item --><li>Read the question and write down what the answer should look like: one number, one name or a list.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Open the named sheet and look at the columns before you type anything.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Write the formula without searching. Give it five minutes.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Check the result by hand on a filtered view.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Add one new row to the Table. A good formula picks it up without any editing.</li><!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Ten focused minutes a day is a good start. Do two drills daily and one bigger problem at the weekend.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Five sample questions with answers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>All five use the <em>Orders</em> sheet. Try each one first, then compare.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">1. How many orders are above 50,000?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>=COUNTIFS(Orders[Amount], "&gt;50000")</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Answer: <strong>6</strong>. COUNTIFS counts the rows that pass the condition.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">2. What is the average order value in West?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>=AVERAGEIFS(Orders[Amount], Orders[Region], "West")</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Answer: <strong>81,700</strong>. The first range is the one to average; the pair after it is the condition.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">3. Which share of total sales comes from laptops?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>=SUMIFS(Orders[Amount], Orders[Product], "Laptop") / SUM(Orders[Amount])</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Answer: <strong>69.4%</strong>. Format the cell as a percentage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">4. What did we sell from 1 to 15 November 2026?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>=SUMIFS(Orders[Amount], Orders[Date], "&gt;=" &amp; DATE(2026,11,1), Orders[Date], "&lt;=" &amp; DATE(2026,11,15))</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Answer: <strong>2,21,600</strong>. Build dates with DATE so that regional date settings cannot change the meaning.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">5. Which order is the largest?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>=XLOOKUP(MAX(Orders[Amount]), Orders[Amount], Orders[OrderID])</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Answer: <strong>ORD-111</strong>. <a href="https://support.microsoft.com/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929">XLOOKUP</a> is not available in Excel 2016 or 2019. In those versions use INDEX with MATCH; see <a href="https://excelkeys.in/vlookup-vs-index-match/">VLOOKUP vs INDEX MATCH</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Stuck on the questions? This is what the book is for</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Our short videos on YouTube and Instagram show one formula at a time. They are free and they help. But a real sheet does not tell you which formula it needs. You have to see it yourself, and that is the skill that makes people come to your desk with their Excel problems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>The Excel Problem Solver</strong> by Jitendra Rao is a 223-page book that teaches this skill with the same 30 problems you find in the practice file. For each one you see what most people do, how an expert thinks, the formula in small steps, the place where it breaks and how to prove the answer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>The book covers</th><th>Details</th></tr></thead><tbody><tr><td>A method</td><td>The KEYS method, clean data and references</td></tr><tr><td>Advanced functions</td><td>Lookups, dynamic arrays, LET and LAMBDA</td></tr><tr><td>30 office problems</td><td>What most people do, how an expert thinks, the formula and a check of the answer</td></tr><tr><td>Your own functions</td><td>24 reusable functions built with LAMBDA</td></tr><tr><td>Analysis</td><td>Regression, forecasting, break-even, NPV and IRR</td></tr><tr><td>Reports</td><td>Conditional formatting, validation, dashboards, Power Query and a one-page MIS</td></tr><tr><td>Repair and AI</td><td>Fixing errors, and asking an AI tool for formulas and checking them</td></tr><tr><td>Practice plan</td><td>36 drills, interview questions and a 60-day plan</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:shortcode -->
+[eks_book_box]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Buyers also get the Practice Workbook, where the solutions are live formulas. No book can promise you a job or a salary figure. What it gives you is work you can show and explain, in an interview or in your next review.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Keep learning</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item --><li><a href="https://excelkeys.in/mtd-ytd-formula-in-excel/">MTD and YTD formula in Excel</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="https://excelkeys.in/mis-report-in-excel/">MIS report in Excel, step by step</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="https://excelkeys.in/how-to-create-a-dashboard-in-excel/">How to create a dashboard in Excel</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="https://excelkeys.in/free-excel-templates/">Free Excel templates</a></li><!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Frequently asked questions</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Is this Excel practice file free?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Yes. You can download it from this page and use it for your own practice. It does not ask for an email address.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Which Excel version do I need?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Many questions work in any recent version. Some need XLOOKUP, FILTER or LAMBDA, which are available in Microsoft 365 and, for part of them, in Excel 2021 and Excel 2024.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Does the file contain the answers?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>No. The practice file has the data, the questions and blank answer space. The worked solutions, with the thinking behind them, are in the book The Excel Problem Solver, which comes with a solved workbook.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Is it suitable for interview preparation?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Yes. The questions cover lookups, conditional totals, dates, text cleaning and reporting, which are common areas in office Excel tests. Time yourself on the 36 drills.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Is the data real?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>No. All names, companies, accounts and amounts are invented for practice, so you can share your screen or your formulas without any privacy risk.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://excelkeys.in/wp-content/uploads/2026/12/Excel-Keys-Practice-File.xlsx">Download the free Excel practice file (.xlsx)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">About the author</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Jitendra Rao</strong> is the Founder of Excel Keys. He has more than 11 years of experience in MIS reporting, sales analytics and dashboard automation, mostly in banking, insurance and finance.</p>
+<!-- /wp:paragraph -->
