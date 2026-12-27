@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-28",
+  "postId": "1beeb644-8276-4ac8-91cc-cdc8fb74e194",
+  "revision": "64ebfec6-df52d117",
+  "publishAt": "2026-12-28T18:15:00+05:30",
+  "destinations": [
+    "YOUTUBE",
+    "INSTAGRAM"
+  ],
+  "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2026-12-28",
+  "status": "scheduled",
+  "pinnedComment": "📥 Free Excel templates: https://excelkeys.in\nSalary ढूंढने के लिए आप VLOOKUP use करते हो या XLOOKUP? Comment करो 👇",
+  "note": "VLOOKUP salary by Employee ID (=VLOOKUP(D2,A:C,3,0), Enter, Ctrl+D). Release Gate GO 90/100 (warns: 3 VLOOKUP formulas checked by hand = 51000/32000/39000, yuvj420p pixel format); length 27.3 s. Visual check passed on first render (formula typed, 51000 appears ~6.5 s, 4-part card, Ctrl+D fills 32000/39000, full table with '2 घंटे → 2 सेकंड', end card + CTA visible); pre-render preview fixes: shorter hook (was 3 lines), camera zooms so all columns show. Viral score 9/10. Keyword 'vlookup excel'/'excel vlookup' 444,345 searches/month (IN 195,136), competition 38-39 (vidIQ IN). Voice sarvam:bulbul:v3:shubh. Instagram scheduled 28 Dec 6:15 PM IST; YouTube upload submitted with publishAt 28 Dec 6:15 PM IST (set by draft_update after read-back showed it missing). Facebook Page not connected in vidIQ."
+}
