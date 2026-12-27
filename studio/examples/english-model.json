@@ -1,0 +1,276 @@
+{
+ "date": "english-model",
+ "slug": "excel-vlookup-salary-by-employee-id",
+ "hook": "*POV:* Find salary\n*for 500 names* 😩",
+ "pill": "More tricks on the channel",
+ "sheet": {
+  "cols": [
+   {
+    "w": 150
+   },
+   {
+    "w": 160
+   },
+   {
+    "w": 170
+   },
+   {
+    "w": 160
+   },
+   {
+    "w": 240
+   }
+  ],
+  "rows": [
+   [
+    "Emp ID",
+    "Name",
+    "Salary",
+    "Find ID",
+    "Salary?"
+   ],
+   [
+    "E101",
+    "Rahul",
+    32000,
+    "E104",
+    ""
+   ],
+   [
+    "E102",
+    "Priya",
+    45000,
+    "E101",
+    ""
+   ],
+   [
+    "E103",
+    "Amit",
+    28000,
+    "E105",
+    ""
+   ],
+   [
+    "E104",
+    "Sneha",
+    51000,
+    "",
+    ""
+   ],
+   [
+    "E105",
+    "Karan",
+    39000,
+    "",
+    ""
+   ]
+  ],
+  "active": "D2",
+  "zoom": 1.6
+ },
+ "coldopen": {
+  "kind": "fall",
+  "dur": 1.2,
+  "text": "Find salary\nfor 500 names? 😩",
+  "bubble": "500!!"
+ },
+ "scenes": [
+  {
+   "say": "Still finding each salary one by one?",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1.1,
+     "cell": "C3",
+     "at": 0.05
+    },
+    {
+     "do": "select",
+     "range": "D2:D4",
+     "at": 0.1
+    },
+    {
+     "do": "tag",
+     "text": "Ctrl+F = 2 hours 😩",
+     "kind": "error",
+     "cell": "D4",
+     "at": 0.6,
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "say": "In the salary cell, type this VLOOKUP formula.",
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0.05
+    },
+    {
+     "do": "zoom",
+     "scale": 1.35,
+     "cell": "E2",
+     "at": 0.05
+    },
+    {
+     "do": "move",
+     "cell": "E2",
+     "at": 0.05
+    },
+    {
+     "do": "type",
+     "cell": "E2",
+     "text": "=VLOOKUP(D2,A:C,3,0)",
+     "cps": 15,
+     "hold": 0.2,
+     "at": 0.15
+    },
+    {
+     "do": "key",
+     "keys": [
+      "Enter"
+     ],
+     "at": -0.7,
+     "dur": 0.7
+    },
+    {
+     "do": "fill",
+     "at": -0.45,
+     "cells": {
+      "E2": "51000"
+     },
+     "formulas": {
+      "E2": "=VLOOKUP(D2,A:C,3,0)"
+     }
+    },
+    {
+     "do": "tag",
+     "text": "E104 → 51000 ✓",
+     "kind": "success",
+     "cell": "E2",
+     "at": -0.35,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "say": "The ID, the table, column three, and zero for exact match.",
+   "events": [
+    {
+     "do": "card",
+     "kicker": "=VLOOKUP(D2,A:C,3,0)",
+     "title": "4 parts",
+     "items": [
+      "D2 → what to find (ID)",
+      "A:C → where to look (table)",
+      "3 → third column (Salary)",
+      "0 → exact match"
+     ],
+     "at": 0.1,
+     "dur": 3.4
+    }
+   ]
+  },
+  {
+   "say": "Now fill it down with Control D.",
+   "events": [
+    {
+     "do": "select",
+     "range": "E2:E4",
+     "at": 0.1
+    },
+    {
+     "do": "key",
+     "keys": [
+      "Ctrl",
+      "D"
+     ],
+     "at": 0.6,
+     "dur": 1.1
+    },
+    {
+     "do": "fill",
+     "at": 1.0,
+     "cells": {
+      "E3": "32000",
+      "E4": "39000"
+     },
+     "formulas": {
+      "E2": "=VLOOKUP(D2,A:C,3,0)",
+      "E3": "=VLOOKUP(D3,A:C,3,0)",
+      "E4": "=VLOOKUP(D4,A:C,3,0)"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Five hundred names, still just two seconds.",
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0.1
+    },
+    {
+     "do": "zoom",
+     "scale": 1.1,
+     "cell": "C4",
+     "at": 0.15
+    },
+    {
+     "do": "move",
+     "cell": "E4",
+     "at": 0.2
+    },
+    {
+     "do": "tag",
+     "text": "2 hours → 2 seconds ✓",
+     "kind": "success",
+     "cell": "E5",
+     "at": 0.8,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "meme": {
+    "kind": "fly",
+    "dur": 1.3,
+    "text": "Salary search done,\nI'm going home 🦸"
+   }
+  },
+  {
+   "say": "Save this, and send it to the friend who still uses Control F.",
+   "end": true
+  },
+  {
+   "say": "Subscribe for a new trick daily. Free templates at Excel Keys dot in."
+  }
+ ],
+ "end": {
+  "title": "Type the ID,\n*salary appears* ✓",
+  "keys": [
+   "Ctrl",
+   "D"
+  ],
+  "example": "=VLOOKUP(D2,A:C,3,0)\nEnter, then Ctrl + D\n500 names, 2 seconds ✓",
+  "badge": "Every Excel",
+  "sub": "Subscribe | Free Templates: excelkeys.in"
+ },
+ "save": "Save it, send it to a friend 📤",
+ "title": "VLOOKUP in Excel: Find Salary for 500 Names in 2 Seconds #shorts",
+ "description": "VLOOKUP in Excel returns the salary as soon as you enter an Employee ID: type =VLOOKUP(D2,A:C,3,0) in E2, press Enter, then select E2:E4 and press Ctrl + D to fill down. VLOOKUP works in every Excel version, from Excel 2010 to Microsoft 365.\n\nSteps:\n1. In the salary cell, type =VLOOKUP(D2,A:C,3,0): D2 = the ID to find, A:C = the table, 3 = the third column (Salary), 0 = exact match.\n2. Press Enter: the salary for E104 shows 51000.\n3. Select the cells below and press Ctrl + D: every ID gets its salary at once.\n\nThe easiest VLOOKUP formula rule: the ID must be in the first column of the table, then the column number, then 0. Forget the 0 and VLOOKUP can return a wrong value.\n\n🔔 Subscribe for 1 new Excel trick every day.\n📥 Download free Excel templates: https://excelkeys.in\n\n#excelvlookup #exceltips #excelforbeginners #officelife #excelkeys",
+ "caption": "Still finding each salary with Ctrl+F? 😩\nVLOOKUP formula in Excel: =VLOOKUP(D2,A:C,3,0), Enter, then Ctrl + D. Type the ID and the salary appears, in every Excel version.\nSave this and send it to the friend who still searches with Ctrl+F 😅\nDo you use VLOOKUP or XLOOKUP? Comment below 👇\nFollow @excelkeys: 1 new Excel trick every day\n#excelvlookup #exceltips #excelforbeginners #officelife #excelkeys",
+ "tags": [
+  "vlookup in excel",
+  "vlookup excel",
+  "excel vlookup",
+  "vlookup formula in excel",
+  "how to use vlookup in excel",
+  "excel vlookup formula",
+  "ms excel",
+  "excel tips",
+  "excel for beginners",
+  "excel keys"
+ ],
+ "lang": "en"
+}

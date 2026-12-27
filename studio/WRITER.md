@@ -2,6 +2,14 @@
 
 Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM-DD>.json`, dated **tomorrow (IST)**. Pushing it to `main` starts the GitHub Action, which makes the voice and the video and attaches them to a release named `short-<date>`.
 
+## LANGUAGE: ENGLISH ONLY (Founder's decision, 27 Dec 2026)
+Every Short is now fully in **English**: hook, voice lines (`say`), on-screen text (tags, cards, memes, end card, save line, pill), title, description, caption, tags, pinned comment and poll. Hindi videos are skipped. Put `"lang": "en"` at the top of every script. The QA check fails any script with Devanagari text, so a Hindi Short can never be released.
+- Write plain Indian office English: short lines, easy words, one idea per line, about 2.5 words a second. No slang, no idioms a learner would not know.
+- Voice lines are written the way they are spoken: "Control D", "F4", "VLOOKUP", "column three", "Excel Keys dot in". Never put a raw formula or a cell address like "=C2/$C$6" or "E2" in a `say` line (show it on screen with `type` instead).
+- Titles start with the search phrase ("How to ... in Excel", "VLOOKUP in Excel: ..."). Use English search phrases from vidIQ (country IN); drop "in hindi" keywords.
+- Model script: `studio/examples/english-model.json` (example only, never put it in queue/). Older queue files are Hindi: use them only for the event/scene structure, never for wording.
+- Everything below that mentions Hindi, Devanagari or Hindi wording is replaced by this section; the method (pain hook, payoff by 6 s, CTA, memes, SEO) stays.
+
 ## Steps
 1. Read this file, `studio/topics-used.md` and the last 5 queue files, so the topic and hook are new.
 2. Pick one topic from the bank below (or a better one of the same kind). Never repeat a topic or hook from `topics-used.md`.
@@ -12,21 +20,21 @@ Every morning the scheduled task writes **one** new file: `studio/queue/<YYYY-MM
 
 ## Viral playbook (always apply)
 - Formula: office POV hook → Excel trick payoff → Save + share-to-a-friend + comment-keyword CTA.
-- Hook: max 8 words, Devanagari + English mix, starts with "POV:" or a contrast ("Fresher: 2 घंटे | Senior: 2 सेकंड"). Never a formula name in the hook: name the result or the pain.
+- Hook: max 8 words, in English, starts with "POV:" or a contrast ("Fresher: 2 hours | Senior: 2 seconds"). Never a formula name in the hook: name the result or the pain.
 - Trick must work in Excel 2010+ (or say "Excel 365" on screen).
-- One contrast number (2 घंटे vs 2 सेकंड). Every shortcut gets its own scene with `badge`.
+- One contrast number (2 hours vs 2 seconds). Every shortcut gets its own scene with `badge`.
 - Length: 6 to 8 scenes, about 18 to 26 seconds. Each `say` line is short (under 14 words).
-- `say` lines are **fully in Devanagari Hindi** (English product words written in Devanagari: एक्सेल, कंट्रोल, टोटल). The `screen` text may mix Hindi and English with one emoji.
-- CTA in the voice, every video: second-last scene = "सेव कर लो" + share-to-a-friend line (mark it `"end": true`); last scene = "सब्सक्राइब करो" + "फ्री एक्सेल टेम्पलेट्स के लिए एक्सेल कीज़ डॉट इन देखो". The engine also pops up a Subscribe reminder at ~30% and a Free Templates reminder at ~68% of the video by itself (override with a top-level `reminders` list only if needed).
-- Description must include the lines "🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।" and "📥 Free Excel templates download करो: https://excelkeys.in".
-- Old CTA rule (still applies to the wording): "सेव कर लो" + "उस दोस्त को भेजो जो..." or "कमेंट करो: SHEET". Only promise a sheet if one exists.
+- `say` lines are **plain spoken English** (see the language section). On-screen text is English with at most one emoji.
+- CTA in the voice, every video: second-last scene = "Save this" + a share-to-a-friend line ("send it to the friend who still ...") (mark it `"end": true`); last scene = "Subscribe for a new trick daily" + "Free templates at Excel Keys dot in". The engine also pops up a Subscribe reminder at ~30% and a Free Templates reminder at ~68% of the video by itself (override with a top-level `reminders` list only if needed).
+- Description must include the lines "🔔 Subscribe for 1 new Excel trick every day." and "📥 Download free Excel templates: https://excelkeys.in".
+- CTA wording: "Save this" + "send it to the friend who..." or "Comment SHEET". Only promise a sheet if one exists.
 - Data in the grid is dummy, small and realistic (Indian cities, months, names); totals must be correct.
 
 ## Viral quality gate (Jitendra, 23 Dec 2026: "reels achi ho, keywords ache ho, topic acha ho")
 Shorts now auto-publish, so this gate replaces his manual check. Do all of it before writing the JSON:
 1. **Topic by demand, not by guess.** Take 2 candidate topics (topic bank or better). Run vidiq_keyword_research (mode research, country IN) on the first one's main phrase. Keep it if some phrase in the result has estimatedMonthlySearch of at least 1,000 (or a volume score of at least 40) with competition at most 35; otherwise run ONE more call on the second candidate and take the stronger (max 2 calls = 10 credits). Prefer pains every Indian office worker feels (salary, appraisal, attendance, MIS deadline, boss, interview, dirty data) over niche features.
 2. **Keywords placed where they rank:** the strongest real phrase starts the title and the description's first line, and is the first tag; the next 2 strong phrases go in the tags and once each in the description. Never invent volumes.
-3. **Score the script out of 10 and rewrite until it is at least 8:** hook names a pain or a shocking result in at most 8 words (2); payoff (the trick working) shows by about 6 s (2); one clear contrast number (1); total 18 to 26 s, never over 30 s (1); relatable office situation in the first line (1); the end loops back to the hook or teases "part 2" so people rewatch or follow (1); a save/share line naming a specific person ("उस दोस्त को भेजो जो...") (1); one comment trigger such as "कमेंट करो: SHEET" only if a file really exists, else a question (1).
+3. **Score the script out of 10 and rewrite until it is at least 8:** hook names a pain or a shocking result in at most 8 words (2); payoff (the trick working) shows by about 6 s (2); one clear contrast number (1); total 18 to 26 s, never over 30 s (1); relatable office situation in the first line (1); the end loops back to the hook or teases "part 2" so people rewatch or follow (1); a save/share line naming a specific person ("send it to the friend who...") (1); one comment trigger such as "Comment SHEET" only if a file really exists, else a question (1).
 4. Write the score and the chosen keyword (phrase, monthly searches, competition) as one line in the commit message body.
 
 ## What works on this channel (own Shorts, 23 Dec 2026)
@@ -40,17 +48,17 @@ Shorts now auto-publish, so this gate replaces his manual check. Do all of it be
 - Instagram winners (views): Serial Number on row delete (91,228, 17 Sep), "अभी भी =SUM( टाइप कर रहे हो?" (3,208), wrong mobile numbers out of 1000 (3,067), Serial Number repeat (2,888), 2 lists compare (2,144), attendance sheet by month (2,128). Weak: free course promo (1,039), quiz (871), HR report/dashboard demos (870-882), "Comment DEMO" (1,188 views, 2 likes).
 - Rules from 24 Dec 2026, for every Short:
   1. Frame 1 must already show the pain or the result as big text (the hook). If you use a `coldopen`, keep it to 1.0-1.2 s and its text must be the hook's pain itself, not a separate joke.
-  2. The first voice line is the pain, in 8 words or fewer, as a question or a "POV", starting with a number or "अभी भी" where it fits ("अभी भी एक-एक नाम टाइप करते हो?").
+  2. The first voice line is the pain, in 8 words or fewer, as a question or a "POV", starting with a number or "Still" where it fits ("Still typing every name one by one?").
   3. The trick is shown working by about 6 s. Cut any setup scene that does not move to the payoff.
   4. Total 18 to 26 s. Use at most one meme cutaway, placed right after the payoff.
-  5. Caption line 1 = the same pain question as the hook. Last caption line before the hashtags: "Follow @excelkeys: रोज़ 1 नई Excel trick". Put the pain phrase in plain words in line 1 (Instagram search reads captions).
-  6. Choose topics from the Instagram winners' pattern: a mistake everyone makes or a pain with a big number (1000 rows, 500 names, 2 घंटे).
+  5. Caption line 1 = the same pain question as the hook. Last caption line before the hashtags: "Follow @excelkeys: 1 new Excel trick every day". Put the pain phrase in plain words in line 1 (Instagram search reads captions).
+  6. Choose topics from the Instagram winners' pattern: a mistake everyone makes or a pain with a big number (1000 rows, 500 names, 2 hours).
 
 ## SEO pack (SEO, AEO, GEO, E-E-A-T)
-- `title`: under 70 characters, main keyword first in Hindi-English mix, ends with `#shorts`.
+- `title`: under 70 characters, English, main search phrase first, ends with `#shorts`.
 - `description`: first line answers the question directly (what to press, what happens, which versions). Then 3 numbered steps, the link https://excelkeys.in, and 5 hashtags (1 topic, 2 audience, 1 situation, #excelkeys).
 - `caption`: Instagram/Facebook text: line 1 = hook, 2 to 3 short lines, same 5 hashtags.
-- `tags`: 6 to 10 real search phrases (Hindi + English), include "excel keys".
+- `tags`: 6 to 10 real English search phrases, include "excel keys".
 - Never mention AI, never mention Jitendra's employer, no invented facts or statistics.
 
 ## Video style (must match the approved Excel Keys tutorial Shorts)
@@ -59,23 +67,24 @@ Top: navy band with the logo, the hook (2 short lines, `*stars*` make words yell
 ## Funny cold open + meme cutaways (engagement, always original)
 Every Short gets one **cold open** gag (top-level `coldopen`, 1.5 to 2 s, before the first voice line) and **1 or 2 meme cutaways** (a scene with `meme` and no `say`, 1 to 2 s each) at the funniest moments: right after the pain line, and right after the payoff. The engine draws them as original Excel Keys cartoons with their own sound effects, so there is no copyright or reused-content risk, and no "altered or synthetic" disclosure is needed (clearly animated).
 - Kinds: `fall` (falls off the chair, optional `bubble` text), `fly` (flies away with a cape), `crash` (Excel cells fall apart), `sweat` (calculator panic, clock racing), `freeze` (record scratch, "that's me" circle), `blown` (mind blown, confetti).
-- `text`: max 2 short lines tied to this Short's situation (Hindi + English mix, one emoji). Never a joke that has nothing to do with the topic.
+- `text`: max 2 short English lines tied to this Short's situation (one emoji). Never a joke that has nothing to do with the topic.
 - Never repeat a kind inside one Short; rotate kinds across days so videos never look the same. Never put a meme in the last two scenes (CTA) or as the first scene.
 ```json
-"coldopen": {"kind": "fall", "dur": 1.8, "text": "Boss: 5 मिनट में\nपूरा Total चाहिए! 😱", "bubble": "5 मिनट!!"},
+"coldopen": {"kind": "fall", "dur": 1.2, "text": "Boss: I need the\nfull total in 5 min! 😱", "bubble": "5 min!!"},
 "scenes": [ {"say": "..."}, {"say": "..."},
-  {"meme": {"kind": "sweat", "dur": 1.5, "text": "जब हर Row में\nSUM लगाना पड़े 😰"}},
+  {"meme": {"kind": "sweat", "dur": 1.5, "text": "When every row\nneeds its own SUM 😰"}},
   ... ]
 ```
-Model file: `studio/examples/demo-funny.json` (example only, never put it in queue/). The 6 to 8 scene rule counts voice scenes only.
+Model files: `studio/examples/english-model.json` (English wording) and `studio/examples/demo-funny.json` (meme structure only; its wording is Hindi). Examples only, never put them in queue/. The 6 to 8 scene rule counts voice scenes only.
 
 ## JSON schema (v2)
 ```json
 {
   "date": "YYYY-MM-DD",
+  "lang": "en",
   "slug": "kebab-case-topic",
-  "hook": "*POV:* Boss ने बोला\n*5 मिनट में Total भेजो* 😰",
-  "pill": "और Tricks चैनल पर",
+  "hook": "*POV:* Boss wants\n*the total in 5 min* 😰",
+  "pill": "More tricks on the channel",
   "sheet": {
     "cols": [{"w": 250}, {"w": 165}],
     "rows": [["Region", "Jan"], ["Mumbai", 120]],
@@ -83,11 +92,11 @@ Model file: `studio/examples/demo-funny.json` (example only, never put it in que
     "zoom": 1.6
   },
   "scenes": [
-    {"say": "Devanagari voice line", "events": [ ... ]},
+    {"say": "Plain spoken English line", "events": [ ... ]},
     {"say": "CTA line", "end": true}
   ],
-  "end": {"title": "सबका Total\n*2 सेकंड* में", "keys": ["Alt", "="], "example": "3 short lines\nof the result", "badge": "हर Excel में", "sub": "line under the card", "free": "FREE FILE ⬇ (only if a file really exists)"},
-  "save": "Save करो, कल काम आएगा",
+  "end": {"title": "Every total\nin *2 seconds*", "keys": ["Alt", "="], "example": "3 short lines\nof the result", "badge": "Every Excel", "sub": "line under the card", "free": "FREE FILE ⬇ (only if a file really exists)"},
+  "save": "Save it for tomorrow",
   "title": "...", "description": "...", "caption": "...", "tags": ["..."]
 }
 ```
@@ -104,10 +113,10 @@ Events (inside a scene; `at` = seconds from the scene start, negative = from the
 | `fill` | `cells` {"E2":"405",...}, optional `formulas` {"E2":"=SUM(B2:D2)"} | values appear one by one, highlighted, with a ding |
 | `clear` | `cell` | empties the cell |
 | `zoom` | `scale`, optional `cell` | smooth camera zoom (1.1 = whole table, 1.75 = close-up) |
-| `card` | `title`, `kicker`, `items` [..], optional `example`, `dur` | numbered popup card over the sheet (e.g. "4 तरीके") |
+| `card` | `title`, `kicker`, `items` [..], optional `example`, `dur` | numbered popup card over the sheet (e.g. "4 parts") |
 | `freeze` / `unfreeze` | optional `rows` (default 1) | Freeze Panes: the top rows and column letters stay pinned while the camera moves down (a `move` to a low cell works as the scroll); `unfreeze` lets them scroll away again |
 
-Rules: the trick must be **shown** working with these events, not only said: if the engine cannot draw the result (like Freeze Panes before 25 Dec 2026), add the event to the engine first or pick another topic. One clear action per scene, in sync with what the voice says in that scene. Mark the first CTA scene with `"end": true` (the end card shows from there). Every value you `fill` must be worked out and correct. Copy `studio/queue/2026-12-21.json` as the model.
+Rules: the trick must be **shown** working with these events, not only said: if the engine cannot draw the result (like Freeze Panes before 25 Dec 2026), add the event to the engine first or pick another topic. One clear action per scene, in sync with what the voice says in that scene. Mark the first CTA scene with `"end": true` (the end card shows from there). Every value you `fill` must be worked out and correct. Copy `studio/examples/english-model.json` as the model.
 
 ## Topic bank (from the playbook, priority order)
 1. Fresher vs Senior: Flash Fill, Ctrl+E (Excel 2013+)

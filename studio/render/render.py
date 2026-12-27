@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Excel Keys Short factory v2: tutorial-style animated Shorts.
 
-Reads studio/queue/<date>.json (schema: studio/WRITER.md), makes the Hindi
-voiceover with word timings (Sarvam if SARVAM_API_KEY is set, else the free
+Reads studio/queue/<date>.json (schema: studio/WRITER.md), makes the
+voiceover in the script's language (English since 27 Dec 2026; old Hindi
+scripts still render in Hindi) with word timings (Sarvam if SARVAM_API_KEY is set, else the free
 Microsoft Edge neural voice), animates every frame in Chromium with
 render/engine.html (Excel sheet, typing, keycaps, tags, popup card, camera
 zoom, word-by-word captions, end card), builds click/ding/whoosh sounds and a
@@ -25,7 +26,28 @@ FPS = 30
 SR = 44100
 PAD = 0.3      # pause after each voice line
 TAIL = 1.8     # extra seconds at the end for the follow animation
-EDGE_VOICE = os.environ.get("EDGE_VOICE", "hi-IN-MadhurNeural")
+# Language: English is the default since 27 Dec 2026 (Founder's rule). A script with a
+# top-level "lang": "hi", or with Devanagari voice lines, still renders in Hindi.
+LANGS = {
+    "en": {"sarvam": "en-IN", "edge": "en-IN-PrateekNeural",
+           "subscribe": "Subscribe for 1 new Excel trick daily", "templates": "Free Templates: excelkeys.in"},
+    "hi": {"sarvam": "hi-IN", "edge": "hi-IN-MadhurNeural",
+           "subscribe": "Subscribe करो, रोज़ 1 Excel Trick", "templates": "Free Templates: excelkeys.in"},
+}
+LANG = "en"
+EDGE_VOICE = os.environ.get("EDGE_VOICE", "")
+
+
+def job_lang(job):
+    lang = (job.get("lang") or "").strip().lower()
+    if lang in LANGS:
+        return lang
+    says = " ".join(sc.get("say", "") for sc in job.get("scenes", []))
+    return "hi" if any("\u0900" <= ch <= "\u097f" for ch in says) else "en"
+
+
+def edge_voice():
+    return EDGE_VOICE or LANGS[LANG]["edge"]
 
 
 def sh(*a):
@@ -53,7 +75,7 @@ def tts_sarvam(text, out):
         if m and m not in models:
             models.append(m)
     for m in models:
-        body = json.dumps({"text": text, "target_language_code": "hi-IN", "speaker": spk, "model": m}).encode()
+        body = json.dumps({"text": text, "target_language_code": LANGS[LANG]["sarvam"], "speaker": spk, "model": m}).encode()
         req = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=body,
                                      headers={"api-subscription-key": key, "Content-Type": "application/json"})
         try:
@@ -73,9 +95,9 @@ def tts_sarvam(text, out):
 async def _edge(text, mp3):
     import edge_tts
     try:
-        com = edge_tts.Communicate(text, EDGE_VOICE, rate="+4%", boundary="WordBoundary")
+        com = edge_tts.Communicate(text, edge_voice(), rate="+4%", boundary="WordBoundary")
     except TypeError:
-        com = edge_tts.Communicate(text, EDGE_VOICE, rate="+4%")
+        com = edge_tts.Communicate(text, edge_voice(), rate="+4%")
     marks = []
     with open(mp3, "wb") as f:
         async for ch in com.stream():
@@ -101,8 +123,8 @@ def make_voice(text, out, dry):
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", SR, "-ac", "1", out)
     d = duration(out)
     if marks:
-        return "edge:" + EDGE_VOICE, max(0.0, marks[0][0]), min(d, marks[-1][1])
-    return "edge:" + EDGE_VOICE, 0.08, d - 0.1
+        return "edge:" + edge_voice(), max(0.0, marks[0][0]), min(d, marks[-1][1])
+    return "edge:" + edge_voice(), 0.08, d - 0.1
 
 
 def word_times(text, s0, s1):
@@ -194,8 +216,8 @@ def build_timeline(job, work, dry):
     rem = job.get("reminders")
     if rem is None:  # default: subscribe reminder at ~30%, templates reminder at ~62% of the video
         lim = end_at if end_at is not None else t
-        rem = [{"at": round(lim * 0.30, 2), "kind": "subscribe", "text": "Subscribe करो, रोज़ 1 Excel Trick"},
-               {"at": round(lim * 0.68, 2), "kind": "templates", "text": "Free Templates: excelkeys.in"}]
+        rem = [{"at": round(lim * 0.30, 2), "kind": "subscribe", "text": LANGS[LANG]["subscribe"]},
+               {"at": round(lim * 0.68, 2), "kind": "templates", "text": LANGS[LANG]["templates"]}]
     reminders = [{"t": float(r["at"]), "kind": r.get("kind", "subscribe"), "text": r["text"]} for r in rem]
     cover_t = (memes[0]["dur"] if co else 0.0) + 0.6
     return {"voices": voices, "total": t, "caps": caps, "events": events, "endAt": end_at, "engine": engine,
@@ -206,7 +228,7 @@ def build_timeline(job, work, dry):
 def page_html(job, tl):
     data = {"hook": job["hook"], "pill": job.get("pill"), "sheet": job["sheet"], "events": tl["events"],
             "caps": tl["caps"], "endAt": tl["endAt"], "end": job.get("end", {}), "total": tl["total"],
-            "save": job.get("save"), "reminders": tl["reminders"], "memes": tl.get("memes", [])}
+            "save": job.get("save"), "reminders": tl["reminders"], "memes": tl.get("memes", []), "lang": LANG}
     js = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     src = (HERE / "engine.html").read_text(encoding="utf-8")
     return src.replace("<script>\n{", f"<script>window.JOB={js};</script>\n<script>\n{{", 1)
@@ -406,6 +428,9 @@ def write_wav(path, x):
 # ---------------- build ----------------
 def build(queue_file, dry=False, preview=False):
     job = json.loads(pathlib.Path(queue_file).read_text(encoding="utf-8"))
+    global LANG
+    LANG = job_lang(job)
+    print("Language:", LANG)
     date = job["date"]
     outdir = ROOT / "out" / date
     work = outdir / "work"

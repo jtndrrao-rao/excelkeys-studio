@@ -3,7 +3,8 @@
 Usage: python studio/story/make_story.py studio/queue/<date>.json studio/out/<date>/cover.png studio/out/<date>/story.png
 
 Instagram Stories cannot be posted through vidIQ, so this makes a ready-to-post Story:
-hook + a framed preview of the Reel cover + the keys + "Reel में देखो". Jitendra posts it from the
+hook + a framed preview of the Reel cover + the keys + "Watch the full trick in the Reel"
+(English since 27 Dec 2026; a Hindi script still gets the Hindi lines). Jitendra posts it from the
 Instagram app (add the Reel link sticker / a poll sticker there). Key content stays inside the
 Story safe area (top 220 px and bottom 300 px are left for Instagram's own buttons).
 Fonts: the GitHub Action has fonts-noto-core installed. For a local run, set STORY_FONT_DIR to a
@@ -35,7 +36,17 @@ def font_faces():
     return "\n".join(faces)
 
 
+def is_hindi(job):
+    if (job.get("lang") or "").lower() in ("hi", "en"):
+        return job["lang"].lower() == "hi"
+    says = " ".join(sc.get("say", "") for sc in job.get("scenes", []))
+    return any("\u0900" <= ch <= "\u097f" for ch in says)
+
+
 def build(job, cover_uri):
+    hi = is_hindi(job)
+    kick = "आज की Excel Trick" if hi else "Today's Excel Trick"
+    cta = "पूरी Trick Reel में देखो" if hi else "Watch the full trick in the Reel"
     keys = (job.get("end") or {}).get("keys") or []
     keycaps = "<span class='plus'>+</span>".join(f"<span class='k'>{html.escape(k)}</span>" for k in keys)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -62,12 +73,12 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans','Noto S
 </style></head><body>
 <div class="glow"></div>
 <div class="logo"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2438b8" stroke-width="2.8" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9m-3 0v4m3-4v3"/></svg></i>EXCEL KEYS</div>
-<div class="kick">आज की Excel Trick</div>
+<div class="kick">{kick}</div>
 <div class="hook">{hook_html(job["hook"])}</div>
 <div class="card"><img src="{cover_uri}"></div>
 <div class="badge"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>NEW REEL</div>
 <div class="keys">{keycaps}</div>
-<div class="cta">पूरी Trick Reel में देखो<small>@excelkeys &nbsp;|&nbsp; Free Templates: excelkeys.in</small></div>
+<div class="cta">{cta}<small>@excelkeys &nbsp;|&nbsp; Free Templates: excelkeys.in</small></div>
 </body></html>"""
 
 

@@ -3,6 +3,7 @@
 Usage: python3 studio/qa/check_script.py studio/queue/<date>.json [--json out.json]
 Exit code 0 = PASS (warnings allowed), 1 = FAIL.
 Rules come from studio/WRITER.md (viral playbook, SEO pack, schema v2).
+Since 27 Dec 2026 every Short is in English (Founder's rule): any Devanagari text is a FAIL.
 """
 import json, re, sys, pathlib
 
@@ -70,6 +71,12 @@ def check(job):
     if not r.check(not missing, f"Required fields present (missing: {', '.join(missing) or 'none'})"):
         return r
 
+    # Language: English only (Founder, 27 Dec 2026). No Devanagari anywhere in the script.
+    dev_fields = [k for k in ("hook", "pill", "title", "description", "caption", "save", "coldopen", "end", "scenes", "tags", "sheet")
+                  if k in job and DEV.search(json.dumps(job[k], ensure_ascii=False))]
+    r.check(not dev_fields, f"Script is fully in English, no Hindi/Devanagari (found in: {', '.join(dev_fields) or 'none'})")
+    r.check((job.get("lang") or "en") == "en", f"lang is \"en\" (is {job.get('lang')!r})")
+
     # Hook
     hook = re.sub(r"[*\n]", " ", job["hook"])
     words = [w for w in hook.split() if re.search(r"\w", w) and w.rstrip(":").upper() != "POV"]
@@ -125,8 +132,9 @@ def check(job):
         say = sc.get("say", "")
         nw = len(say.split())
         r.check(nw < 14 or (sc.get("end") or i == len(scenes)), f"Scene {i} voice line under 14 words (has {nw})", warn=True)
-        latin = [w for w in LATIN_WORD.findall(say) if w not in ("SUM",)]
-        r.check(bool(DEV.search(say)) and len(latin) <= 1, f"Scene {i} voice line is Devanagari Hindi (Latin words: {latin or 'none'})")
+        r.check(not DEV.search(say) and bool(LATIN_WORD.search(say)), f"Scene {i} voice line is plain English")
+        r.check(not re.search(r"[=$]|\b[A-Z]{1,2}\d{1,3}\b", say),
+                f"Scene {i} voice line has no raw formula or cell address (write it the way it is spoken)", warn=True)
         for ev in sc.get("events", []):
             d = ev.get("do")
             r.check(d in EVENTS, f"Scene {i} event type '{d}' is valid")
@@ -140,10 +148,11 @@ def check(job):
     if len(scenes) >= 2:
         pen, last = scenes[-2], scenes[-1]
         r.check(bool(pen.get("end")), "Second-last scene is marked end: true")
-        r.check("सेव" in pen.get("say", ""), "Second-last scene says सेव कर लो")
-        r.check("भेजो" in pen.get("say", "") or "कमेंट" in pen.get("say", ""), "Second-last scene has share/comment CTA")
-        r.check("सब्सक्राइब" in last.get("say", ""), "Last scene asks to सब्सक्राइब")
-        r.check("एक्सेल कीज़ डॉट इन" in last.get("say", ""), "Last scene mentions एक्सेल कीज़ डॉट इन (free templates)")
+        ps, ls = pen.get("say", "").lower(), last.get("say", "").lower()
+        r.check("save" in ps, "Second-last scene says Save this")
+        r.check(any(w in ps for w in ("send", "share", "comment")), "Second-last scene has share/comment CTA")
+        r.check("subscribe" in ls, "Last scene asks to Subscribe")
+        r.check("excel keys dot in" in ls, "Last scene mentions Excel Keys dot in (free templates)")
 
     # Numbers: apply fills, then check SUM formulas and Total row/column
     grid = [list(row) for row in rows]

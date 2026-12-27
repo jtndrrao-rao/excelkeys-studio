@@ -1,5 +1,7 @@
 # Publishing rules (vidIQ)
 
+**Language (Founder, 27 Dec 2026): English only.** Every Short, Reel, carousel, caption, pinned comment, poll and Story is in English. Never draft, schedule or publish a Hindi post; a Hindi release or drafts file is skipped. The 27 and 28 Dec 2026 Hindi Shorts were cancelled for this reason.
+
 ## Standing approval: auto-publish (Jitendra, 23 Dec 2026)
 Jitendra said: "Mere se date ka wait mat karna" — Instagram must get something every day, and he chose **Instagram + YouTube both** for auto-publish. So from 23 Dec 2026:
 - **Daily Short:** after the draft is made, the daily task publishes (schedules) it itself for `<date>T18:15:00+05:30` on YouTube + Instagram (+ Facebook Page if `canPublish`), **only if** the release's `qa-report.json` verdict is `GO`. Missing report or NO-GO → no publish, notify Jitendra with what must be fixed.
@@ -10,7 +12,7 @@ Jitendra said: "Mere se date ka wait mat karna" — Instagram must get something
 
 ## Pinned comment (Jitendra, 24 Dec 2026)
 Jitendra wants a comment on every Short, Reel and carousel, pinned at the top. No connected tool can do this: vidIQ can only reply to someone else's YouTube comment and send Instagram DMs, and as far as we know neither YouTube's nor Instagram's API offers pinning at all. So:
-- Every producer writes `pinnedComment` into the drafts file (`studio/drafts/<date>.json` or `carousel-<date>.json`): 2 short lines in the post's language mix: line 1 `📥 Free Excel templates: https://excelkeys.in` (or the exact template page when one exists), line 2 one question tied to the topic that people can answer in a word ("... Comment करो 👇"). No invented facts, no promise of a file that does not exist.
+- Every producer writes `pinnedComment` into the drafts file (`studio/drafts/<date>.json` or `carousel-<date>.json`): 2 short lines in English: line 1 `📥 Free Excel templates: https://excelkeys.in` (or the exact template page when one exists), line 2 one question tied to the topic that people can answer in a word ("Do you use VLOOKUP or XLOOKUP? Comment below 👇"). No invented facts, no promise of a file that does not exist.
 - The producer's schedule message shows it, and the "Instagram Story reminder" task sends it again the moment the post is live, with the steps:
   - YouTube app: Short kholo → 💬 Comments → comment paste karo → Post → apne comment ke ⋮ → Pin.
   - Instagram app: post kholo → 💬 → comment paste karo → Post → apne comment ko left swipe (iPhone) ya long-press (Android) → 📌 Pin.
@@ -43,8 +45,8 @@ If he asks for changes instead, update the draft with `vidiq_social_post_draft_u
 - Keyword research is approved (5 vidIQ credits per video). Proven India phrases (vidIQ, 20 Dec 2026): "ms excel" (high volume, low competition), "excel shortcut keys", "excel shortcut", "excel autosum", "how to sum in excel", "excel tips", "excel for beginners", "learn excel". Put the strongest phrase at the start of the title.
 
 ## Instagram Story (daily, posted by Jitendra from the app)
-- vidIQ cannot post Instagram Stories (its Instagram drafts take only posts and Reels). So every GO release also carries `story.png` (1080x1920, made by `studio/story/make_story.py` in the Action): hook, framed Reel preview, keys, "पूरी Trick Reel में देखो".
-- The daily message gives Jitendra the story.png link and a ready poll line. He posts it when the Reel goes live: Instagram app → + → Story → pick story.png → add the Link sticker (excelkeys.in) or the Poll sticker → Share. Shortcut: on the live Reel tap the paper-plane → "Add to story".
+- vidIQ cannot post Instagram Stories (its Instagram drafts take only posts and Reels). So every GO release also carries `story.png` (1080x1920, made by `studio/story/make_story.py` in the Action): hook, framed Reel preview, keys, "Watch the full trick in the Reel".
+- The daily message gives Jitendra the story.png link and a ready English poll line (saved in `studio/stories/polls.json`). He posts it when the Reel goes live: Instagram app → + → Story → pick story.png → add the Link sticker (excelkeys.in) or the Poll sticker → Share. Shortcut: on the live Reel tap the paper-plane → "Add to story".
 - Instagram gets something every day: the daily Short as a Reel (6:15 PM IST), carousels on Tuesday and Friday (1:00 PM IST), and the Story with each Reel.
 
 ## Monthly growth review (daily task, on the 1st of each month)
