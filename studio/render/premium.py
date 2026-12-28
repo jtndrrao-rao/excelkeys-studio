@@ -270,7 +270,12 @@ def build(job, dry=False, preview=False, times=None):
     cov = min(n - 1, int(min(tl["openEnd"] * .45, 1.4) * R.FPS))
     R.sh("ffmpeg", "-y", "-loglevel", "error", "-i", fd / f"f{cov:05d}.jpg", "-vf", "scale=1920:1080" if long else "scale=1080:1920", outdir / "cover.png")
     (outdir / "captions.srt").write_text(srt(tl["caps"]), encoding="utf-8")
-    ch = "".join(f"{int(a // 60)}:{int(a % 60):02d} {b}\n" for a, b in tl["chapters"])
+    # YouTube shows chapters only when each one is at least 10 s long
+    keep = []
+    for c in tl["chapters"]:
+        if not keep or c[0] - keep[-1][0] >= 10:
+            keep.append(c)
+    ch = "".join(f"{int(a // 60)}:{int(a % 60):02d} {b}\n" for a, b in keep)
     (outdir / "upload.md").write_text(f"# {job['title']}\n\n**Voice:** {tl['engine']}  \n**Length:** {tl['total']:.1f} s\n\n## Title\n{job['title']}\n\n## Description\n{job['description']}\n\n"
                                       + (f"## Chapters\n{ch}\n" if ch else "") + f"## Tags\n{', '.join(job.get('tags', []))}\n\n## Instagram / Facebook caption\n{job.get('caption', '')}\n", encoding="utf-8")
     print(f"Done: {final} ({tl['total']:.1f} s)")
