@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-29",
+  "lang": "en",
+  "topic": "5 Excel date formulas for HR: DATEDIF, EDATE, EOMONTH, NETWORKDAYS, retirement at 60",
+  "hook": "Still counting tenure on a calendar?",
+  "keyword": {
+    "phrase": "date formula in excel",
+    "estimatedMonthlySearch": 11900,
+    "competition": 30,
+    "growth": "+98.1%",
+    "also": [
+      "excel date formula (20,929/mo, competition 30)",
+      "excel formulas (198,614/mo, competition 53)"
+    ],
+    "source": "vidIQ research, IN, 28 Dec 2026"
+  },
+  "verified": "All results recalculated in LibreOffice on 28 Dec 2026: DATEDIF Y=5 YM=9; EDATE 10-Feb-2027 (serial 46428) and 28-Feb-2027; EOMONTH-B2+1=22; NETWORKDAYS=22, NETWORKDAYS.INTL code 11=26; EDATE 720=18-Jul-2030; EOMONTH 720=31-Jul-2030",
+  "slides": [
+    {
+      "file": "slide-01.png",
+      "text": "For HR & Payroll teams | Still counting tenure on a calendar? | 5 Excel date formulas that do it in 1 second | DATEDIF EDATE EOMONTH NETWORKDAYS | Save this for your next payroll run"
+    },
+    {
+      "file": "slide-02.png",
+      "text": "#1 Tenure: =DATEDIF(B2,C2,\"Y\") and \"YM\" | 15-Mar-2021 to 31-Dec-2026 = 5 years 9 months | DATEDIF is not in the formula list, type it in full"
+    },
+    {
+      "file": "slide-03.png",
+      "text": "#2 Probation end: =EDATE(B2,6) | 10-Aug-2026 -> 10-Feb-2027; 31-Aug-2026 -> 28-Feb-2027"
+    },
+    {
+      "file": "slide-04.png",
+      "text": "#3 Days to pay in joining month: =EOMONTH(B2,0)-B2+1 | 10-Aug-2026 -> 31-Aug-2026 -> 22 days | Looks like a date? Ctrl+Shift+~"
+    },
+    {
+      "file": "slide-05.png",
+      "text": "#4 Working days: =NETWORKDAYS(B2,C2,H2) | Dec 2026 with 25-Dec holiday: Mon-Fri 22, Mon-Sat (NETWORKDAYS.INTL code 11) 26"
+    },
+    {
+      "file": "slide-06.png",
+      "text": "#5 Retirement at 60: =EOMONTH(B2,720) | DOB 18-Jul-1970 -> EDATE 18-Jul-2030, EOMONTH 31-Jul-2030 | Check your HR policy"
+    },
+    {
+      "file": "slide-07.png",
+      "text": "Common mistake: Formula shows 46428? Ctrl+Shift+# (Ctrl+Shift+3) -> 10-Feb-27 | Ctrl+1 -> Date for 10-02-2027"
+    },
+    {
+      "file": "slide-08.png",
+      "text": "HR date cheat sheet | Save this. Send it to your HR friend. | + Follow @excelkeys | Free Excel templates: excelkeys.in"
+    }
+  ],
+  "caption": "Still counting tenure on a calendar? These 5 date formulas in Excel do it in 1 second 👇\nTenure (DATEDIF), probation end (EDATE), joining-month pay days and retirement date (EOMONTH), working days (NETWORKDAYS).\nEvery slide has a worked example with dummy data. Your Excel date formula cheat sheet for HR and payroll, for Windows Excel 2010 and later.\n📌 Save this and send it to the HR friend who still counts on a calendar.\nFollow @excelkeys: 1 new Excel trick every day\n📥 Free Excel templates: excelkeys.in\n\n#exceldateformula #dateformulainexcel #excelformulas #hrteam #excelkeys",
+  "pinnedComment": "📥 Free Excel templates: https://excelkeys.in\nWhich one do you use most: DATEDIF, EDATE or NETWORKDAYS? Comment below 👇",
+  "publishAt": "2026-12-29T13:00:00+05:30"
+}
