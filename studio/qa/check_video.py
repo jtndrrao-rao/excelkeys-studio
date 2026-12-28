@@ -46,8 +46,9 @@ def check(outdir):
         (passes if ok else (warns if warn else fails)).append(msg)
         return ok
 
-    mp4, cover, upload = outdir / "short.mp4", outdir / "cover.png", outdir / "upload.md"
-    if not ck(mp4.exists() and mp4.stat().st_size > 100_000, "short.mp4 exists and is not empty"):
+    long = (outdir / "long.mp4").exists()
+    mp4, cover, upload = outdir / ("long.mp4" if long else "short.mp4"), outdir / "cover.png", outdir / "upload.md"
+    if not ck(mp4.exists() and mp4.stat().st_size > 100_000, f"{mp4.name} exists and is not empty"):
         return fails, warns, passes, {}
     size_mb = mp4.stat().st_size / 1048576
     ck(size_mb <= 200, f"File size reasonable ({size_mb:.1f} MiB)", warn=True)
@@ -63,13 +64,19 @@ def check(outdir):
     ck(v.get("pix_fmt") in ("yuv420p", "yuvj420p"), f"Pixel format 4:2:0 (is {v.get('pix_fmt')})")
     ck(v.get("pix_fmt") == "yuv420p", f"Pixel format yuv420p for best colour on every player (is {v.get('pix_fmt')})", warn=True)
     ck(a.get("codec_name") == "aac", f"Audio codec AAC (is {a.get('codec_name')})")
-    ck(h > 0 and abs(w / h - 9 / 16) < 0.01, f"Vertical 9:16 ({w}x{h})")
-    ck(h >= 1920, f"At least 1080x1920 ({w}x{h})")
+    if long:
+        ck(h > 0 and abs(w / h - 16 / 9) < 0.01 and h >= 1080, f"Landscape 16:9, at least 1920x1080 ({w}x{h})")
+    else:
+        ck(h > 0 and abs(w / h - 9 / 16) < 0.01, f"Vertical 9:16 ({w}x{h})")
+        ck(h >= 1920, f"At least 1080x1920 ({w}x{h})")
     num, den = (v.get("avg_frame_rate", "0/1").split("/") + ["1"])[:2]
     fps = float(num) / float(den or 1) if float(den or 1) else 0
     ck(fps >= 24, f"Frame rate 24+ fps ({fps:.0f})")
-    ck(0 < dur <= 60, f"Shorts length 60 s or less ({dur:.1f} s)")
-    ck(15 <= dur <= 35, f"Playbook length about 18-30 s ({dur:.1f} s)", warn=True)
+    if long:
+        ck(90 <= dur <= 600, f"Tutorial length 1.5-10 minutes ({dur:.0f} s)")
+    else:
+        ck(0 < dur <= 59, f"Shorts length under 60 s ({dur:.1f} s)")
+        ck(18 <= dur <= 42, f"Tutorial Short length about 25-40 s ({dur:.1f} s)", warn=True)
 
     ln = loudness(mp4)
     if ck(bool(ln), "Loudness measured"):
@@ -93,7 +100,8 @@ def check(outdir):
     if ck(cover.exists(), "cover.png exists"):
         ci = probe(cover)
         cs = next((s for s in ci.get("streams", []) if s.get("codec_type") == "video"), {})
-        ck((cs.get("width"), cs.get("height")) == (1080, 1920), f"Cover 1080x1920 ({cs.get('width')}x{cs.get('height')})")
+        want = (1920, 1080) if long else (1080, 1920)
+        ck((cs.get("width"), cs.get("height")) == want, f"Cover {want[0]}x{want[1]} ({cs.get('width')}x{cs.get('height')})")
 
     voice = ""
     if ck(upload.exists(), "upload.md exists"):

@@ -4,6 +4,7 @@ name: Excel Keys Short factory
 # A new or changed script in studio/queue/ (pushed by the daily Claude scheduled task) starts it.
 on:
   push:
+    branches: ["main"]
     paths: ["studio/queue/**", "studio/render/**"]
   workflow_dispatch:
     inputs:
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,7 +60,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg fonts-noto-core fonts-noto-color-emoji fonts-noto-mono
-          pip install -q edge-tts playwright numpy
+          pip install -q edge-tts playwright numpy faster-whisper openpyxl
           python -m playwright install --with-deps chromium
 
       - name: Render (4K), QA + Release Gate, then attach GO Shorts to a release
@@ -69,30 +70,32 @@ jobs:
           SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
           SARVAM_MODEL: ${{ vars.SARVAM_MODEL }}
           GH_TOKEN: ${{ github.token }}
-          SCALE: "2"
           WORKERS: "4"
         run: |
           nogo=0
           for f in ${{ steps.pick.outputs.files }}; do
             [ -f "$f" ] || continue
             d=$(basename "$f" .json)
+            case "$d" in *-long) SCALE=1;; *) SCALE=2;; esac; export SCALE
             python studio/render/render.py "$f"
             # EK-23 QA + EK-24 Release Gate: a NO-GO Short gets no release, so it can never be drafted or scheduled
             if ! python studio/qa/gate.py "$f"; then
-              echo "NO-GO: short-$d not released. See the job summary for what to fix."
+              echo "NO-GO: $d not released. See the job summary for what to fix."
               nogo=1
               continue
             fi
             # Daily Instagram Story image (Stories cannot be posted through vidIQ: Jitendra posts it from the app)
-            python studio/story/make_story.py "$f" "studio/out/$d/cover.png" "studio/out/$d/story.png" || echo "Story image failed (Short still released)"
+            # A long tutorial (<date>-long.json) makes long.mp4 and release long-<date>; a Short makes short.mp4 and short-<date>
+            case "$d" in *-long) v=long; rel="long-${d%-long}";; *) v=short; rel="short-$d";; esac
+            [ "$v" = long ] || python studio/story/make_story.py "$f" "studio/out/$d/cover.png" "studio/out/$d/story.png" || echo "Story image failed (Short still released)"
             cat "studio/out/$d/upload.md" "studio/out/$d/qa-report.md" > "studio/out/$d/notes.md"
             title=$(python -c "import json;print(json.load(open('$f',encoding='utf-8'))['title'])")
-            if gh release view "short-$d" >/dev/null 2>&1; then
-              gh release upload "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" $( [ -f "studio/out/$d/story.png" ] && echo "studio/out/$d/story.png" ) --clobber
-              gh release edit "short-$d" --title "Short $d: $title" --notes-file "studio/out/$d/notes.md"
+            if gh release view "$rel" >/dev/null 2>&1; then
+              gh release upload "$rel" "studio/out/$d/$v.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" $( ls studio/out/$d/story.png studio/out/$d/captions.srt 2>/dev/null ) --clobber
+              gh release edit "$rel" --title "$title" --notes-file "studio/out/$d/notes.md"
             else
-              gh release create "short-$d" "studio/out/$d/short.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" $( [ -f "studio/out/$d/story.png" ] && echo "studio/out/$d/story.png" ) \
-                --title "Short $d: $title" --notes-file "studio/out/$d/notes.md"
+              gh release create "$rel" "studio/out/$d/$v.mp4" "studio/out/$d/cover.png" "studio/out/$d/qa-report.json" $( ls studio/out/$d/story.png studio/out/$d/captions.srt 2>/dev/null ) \
+                --title "$title" --notes-file "studio/out/$d/notes.md"
             fi
           done
           echo "nogo=$nogo" >> "$GITHUB_ENV"

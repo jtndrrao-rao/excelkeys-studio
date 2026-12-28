@@ -64,8 +64,182 @@ class Report:
         return ok
 
 
-def check(job):
+def verify_formulas(job, r):
+    """Recalculate every formula the video shows in LibreOffice and compare with the value on screen."""
+    import csv, shutil, subprocess, tempfile
+    rows = job["sheet"]["rows"]
+    grid = {}
+    for ri, row in enumerate(rows, 1):
+        for ci, v in enumerate(row):
+            if v != "":
+                grid[f"{chr(65 + ci)}{ri}"] = v
+    known, cases = {}, []
+
+    def val(v):
+        n = num(v)
+        return v if n is None else (int(n) if n == int(n) else n)
+
+    for si, sc in enumerate(job["scenes"], 1):
+        for ev in sc.get("events", []):
+            d = ev.get("do")
+            if d == "type":
+                t = str(ev.get("text", ""))
+                if t.startswith("="):
+                    known[ev["cell"]] = t
+                else:
+                    known.pop(ev["cell"], None)
+                    grid[ev["cell"]] = t
+            elif d == "clear":
+                grid.pop(ev["cell"], None); known.pop(ev["cell"], None)
+            elif d == "fill":
+                known.update(ev.get("formulas", {}))
+                for ref, v in ev.get("cells", {}).items():
+                    if ref in known:
+                        snap = {k: val(x) for k, x in grid.items() if k not in known}
+                        snap.update(known)
+                        cases.append((si, ref, known[ref], str(v), snap))
+                    else:
+                        grid[ref] = v
+    if not cases:
+        return
+    if not shutil.which("soffice"):
+        r.check(False, f"{len(cases)} formula results not recalculated here (LibreOffice missing): the writer must run this check where soffice exists", warn=True)
+        return
+    try:
+        from openpyxl import Workbook
+    except ImportError:
+        r.check(False, "openpyxl missing, formulas not recalculated", warn=True)
+        return
+    with tempfile.TemporaryDirectory() as td:
+        for i, (si, ref, f, shown, snap) in enumerate(cases):
+            wb = Workbook(); ws = wb.active
+            for k, v in snap.items():
+                ws[k] = v
+            wb.save(f"{td}/c{i}.xlsx")
+        subprocess.run(["soffice", "--headless", "--convert-to", "csv", "--outdir", td] + [f"{td}/c{i}.xlsx" for i in range(len(cases))],
+                       capture_output=True, timeout=240)
+        for i, (si, ref, f, shown, snap) in enumerate(cases):
+            rr, cc = parse_cell(ref)
+            try:
+                got = list(csv.reader(open(f"{td}/c{i}.csv", encoding="utf-8")))[rr][cc]
+            except Exception:
+                got = "?"
+            a, b = num(got), num(shown)
+            same = (abs(a - b) < 0.006) if a is not None and b is not None else got.strip().lower() == shown.strip().lower()
+            r.check(same, f"Scene {si} {ref} {f} shows {shown}, recalculated {got}")
+
+
+PREMIUM_EVENTS = {"type", "move", "key", "tag", "select", "deselect", "fill", "clear", "zoom", "ring", "step", "explain"}
+
+
+def check_premium(job):
+    """Premium English style (Founder, 28 Dec 2026): no cartoons, book-film look, step-by-step teaching."""
     r = Report()
+    long = job.get("format") == "long"
+    req = ["date", "slug", "hook", "sheet", "scenes", "end", "title", "description", "tags"] + ([] if long else ["caption"])
+    missing = [k for k in req if k not in job]
+    if not r.check(not missing, f"Required fields present (missing: {', '.join(missing) or 'none'})"):
+        return r
+    blob = json.dumps(job, ensure_ascii=False)
+    r.check(not DEV.search(blob), "Fully in English, no Hindi/Devanagari")
+    r.check(job.get("lang") == "en", 'lang is "en"')
+    r.check("coldopen" not in job and not any(sc.get("meme") for sc in job["scenes"]), "No cartoon or stickman (no coldopen, no meme)")
+    hook = re.sub(r"[*\n]", " ", job["hook"])
+    r.check(len(re.findall(r"[\w']+", hook)) <= 9, f"Hook max 9 words ({hook.strip()})")
+
+    sh = job["sheet"]; rows = sh.get("rows", []); cols = sh.get("cols", [])
+    n = len(rows[0]) if rows else 0
+    r.check(3 <= n <= (7 if long else 5), f"Sheet has 3-{7 if long else 5} columns (has {n})")
+    r.check(len(cols) == n and all(len(x) == n for x in rows), "Column widths and rows match the header")
+    r.check(len(rows) <= (13 if long else 10), f"At most {13 if long else 10} rows so text stays big (has {len(rows)})")
+
+    def ok_ref(ref):
+        p = parse_cell(ref)
+        return bool(p) and p[0] < len(rows) + 6 and p[1] < n
+
+    def ok_range(x):
+        if ":" not in str(x):
+            return ok_ref(x)
+        p = parse_range(x)
+        return bool(p) and all(a[1] < n for a in p)
+
+    scenes = job["scenes"]
+    lo, hi = (12, 45) if long else (7, 10)
+    r.check(lo <= len(scenes) <= hi, f"{lo}-{hi} scenes (has {len(scenes)})")
+    r.check(bool(scenes[0].get("open")), "First scene is the opening shot (open: true)")
+    r.check(all(sc.get("say") for sc in scenes), "Every scene has a voice line")
+    steps = [sc["step"] for sc in scenes if sc.get("step")]
+    r.check(len(steps) >= (6 if long else 4), f"On-screen step titles explain each part (has {len(steps)})")
+    r.check(all("|" in x for x in steps), 'Step titles look like "STEP 1 | Type the *ID*"')
+    words = 0
+    explained = False
+    for i, sc in enumerate(scenes, 1):
+        say = sc.get("say", ""); nw = len(say.split()); words += nw
+        r.check(nw <= (42 if long else 22), f"Scene {i} voice line max {42 if long else 22} words (has {nw})")
+        r.check(not re.search(r"[=$]|\b[A-Z]{1,2}\d{1,3}\b", say), f"Scene {i} voice line has no raw formula or cell address")
+        spoken = re.findall(r"[a-z0-9']+", say.lower())
+        body = i > 1 and not sc.get("end") and i < len(scenes)
+        evs = sc.get("events", [])
+        if body and not any(x.get("end") for x in scenes[:i]):
+            r.check(bool(evs), f"Scene {i} shows something on screen while the voice explains it")
+        for ev in evs:
+            d = ev.get("do")
+            r.check(d in PREMIUM_EVENTS, f"Scene {i} event '{d}' is valid")
+            if "cell" in ev:
+                r.check(ok_range(ev["cell"]), f"Scene {i} {d} cell {ev['cell']} inside the sheet")
+            if "range" in ev:
+                r.check(ok_range(ev["range"]), f"Scene {i} {d} range {ev['range']} valid")
+            ons = [ev.get("on")] + [q.get("on") for q in ev.get("parts", [])]
+            for on in [o for o in ons if o]:
+                w = re.sub(r"[^a-z0-9']", "", on.split("#")[0].lower())
+                r.check(w in spoken, f"Scene {i} cue word '{on}' is spoken in that line")
+            if d == "explain":
+                explained = True
+                for q in ev.get("parts", []):
+                    if "range" in q:
+                        r.check(ok_range(q["range"]), f"Scene {i} explain range {q['range']} valid")
+    r.check(explained or "=" not in json.dumps([sc.get("events", []) for sc in scenes]), "The formula is explained part by part (explain event)")
+    if long:
+        r.check(sum(1 for sc in scenes if sc.get("chapter")) >= 3, "At least 3 chapters")
+    else:
+        r.check(words <= 105, f"At most 105 spoken words, about 40 s (has {words})")
+        tail = " ".join(sc["say"].lower() for sc in scenes[-2:])
+        r.check(bool(scenes[-2].get("end")), "Second-last scene has end: true")
+        r.check("save" in tail and any(w in tail for w in ("send", "share", "comment")), "Ending asks to save and send/comment")
+    last = " ".join(sc["say"].lower() for sc in scenes[-3:])
+    r.check("subscribe" in last, "Ending asks to subscribe")
+    r.check("excel keys dot in" in last, "Ending mentions free templates at Excel Keys dot in")
+    verify_formulas(job, r)
+
+    title, desc, tags = job["title"], job["description"], job["tags"]
+    r.check(len(title) <= 70, f"Title max 70 characters (has {len(title)})")
+    r.check(bool(re.search("excel", title, re.I)), "Title contains Excel")
+    r.check(long != title.rstrip().endswith("#shorts"), "Title ends with #shorts only for a Short")
+    r.check(len(desc.strip().splitlines()[0]) >= 60, "Description's first line answers the question directly")
+    r.check("🔔" in desc and "Subscribe" in desc and "📥" in desc and TPL_LINK in desc, "Description has Subscribe and free templates lines")
+    r.check(not re.search("[<>]", desc + title), "No < or > in YouTube text")
+    r.check(len(re.findall(r"^\s*\d\.", desc, re.M)) >= 3, "Description has 3 numbered points")
+    r.check(len(re.findall(r"#\w+", desc)) == 5 and "#excelkeys" in desc, "Description has 5 hashtags incl. #excelkeys")
+    r.check(6 <= len(tags) <= 12 and "excel keys" in [t.lower() for t in tags], f"6-12 tags incl. 'excel keys' (has {len(tags)})")
+    if not long:
+        r.check("#excelkeys" in job["caption"] and len(re.findall(r"#\w+", job["caption"])) == 5, "Caption has 5 hashtags incl. #excelkeys")
+    low = blob.lower()
+    hits = [b for b in BANNED if b in low]
+    r.check(not hits and not re.search(r"\bai\b", low), f"No AI mention or unsafe claims (found: {hits or 'none'})")
+    used = pathlib.Path(__file__).resolve().parents[1] / "topics-used.md"
+    if used.exists():
+        hp = re.sub(r"[*\n\s]", "", job["hook"])
+        dup = [l for l in used.read_text(encoding="utf-8").splitlines()
+               if l.startswith("- ") and not l.startswith(f"- {job['date']}") and hp in re.sub(r'[*\s"]', "", l)]
+        r.check(not dup, "Hook not used before (topics-used.md)")
+    return r
+
+
+def check(job):
+    if job.get("style") == "premium":
+        return check_premium(job)
+    r = Report()
+    r.check(False, 'style is "premium" (the cartoon style stopped on 28 Dec 2026)')
     req = ["date", "slug", "hook", "sheet", "scenes", "end", "title", "description", "caption", "tags"]
     missing = [k for k in req if k not in job]
     if not r.check(not missing, f"Required fields present (missing: {', '.join(missing) or 'none'})"):
