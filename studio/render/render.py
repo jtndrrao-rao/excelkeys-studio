@@ -431,6 +431,10 @@ def build(queue_file, dry=False, preview=False):
     global LANG
     LANG = job_lang(job)
     print("Language:", LANG)
+    if job.get("style") == "premium":  # book-film look, no cartoons (28 Dec 2026)
+        sys.modules["render"] = sys.modules[__name__]
+        import premium
+        return premium.build(job, dry=dry, preview=preview)
     date = job["date"]
     outdir = ROOT / "out" / date
     work = outdir / "work"

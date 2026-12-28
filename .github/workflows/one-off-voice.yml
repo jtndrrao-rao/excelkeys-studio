@@ -1,20 +1,34 @@
-name: One-off voice (premium test)
+name: Premium test render
 on:
   push:
     branches: ["premium-english"]
-    paths: ["tmpvoice/lines.json"]
+    paths: ["studio/render/**", "studio/examples/premium-*.json"]
 permissions:
   contents: write
+concurrency:
+  group: premium-test
+  cancel-in-progress: true
 jobs:
-  voice:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        v: [short, long]
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-      - env:
-          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
-        run: python tmpvoice/go.py
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-core fonts-noto-color-emoji
+          pip install -q edge-tts playwright numpy faster-whisper
+          python -m playwright install --with-deps chromium
+      - run: |
+          mkdir v; k=${{ matrix.v }}; k=${k:0:1}; for f in tmpvoice/$k*.wav; do n=$(basename $f .wav); cp $f v/v${n:1}.wav; done
+          time VOICE_DIR=$PWD/v WORKERS=4 python studio/render/render.py studio/examples/premium-${{ matrix.v }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: premium-${{ matrix.v }}
+          path: studio/out/premium-${{ matrix.v }}/*.*
       - run: |
           git config user.name "excelkeys-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tmpvoice/*.wav && git commit -m "Voice lines" && git push
+          mkdir -p result && cp studio/out/premium-${{ matrix.v }}/*.* result/ && git add -f result && git commit -qm "Test render ${{ matrix.v }}"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 6; done
