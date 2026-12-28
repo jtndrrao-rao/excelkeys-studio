@@ -253,7 +253,6 @@
     {
      "do": "ring",
      "range": "A2:B2",
-     "label": "12000",
      "color": "#128a4f",
      "on": "all",
      "dur": 3
