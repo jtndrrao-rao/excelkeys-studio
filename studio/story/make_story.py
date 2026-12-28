@@ -74,7 +74,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans','Noto S
 <div class="glow"></div>
 <div class="logo"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2438b8" stroke-width="2.8" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9m-3 0v4m3-4v3"/></svg></i>EXCEL KEYS</div>
 <div class="kick">{kick}</div>
-<div class="hook">{hook_html(job["hook"])}</div>
+<div class="hook"{' style="font-size:52px;line-height:1.14;top:400px"' if job["hook"].count(chr(10)) >= 2 else ''}>{hook_html(job["hook"])}</div>
 <div class="card"><img src="{cover_uri}"></div>
 <div class="badge"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>NEW REEL</div>
 <div class="keys">{keycaps}</div>
