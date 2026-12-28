@@ -1,0 +1,19 @@
+{"date":"premium-short","lang":"en","style":"premium","slug":"vlookup-in-excel-find-salary",
+"hook":"One salary.\n*500 names.*\n10 seconds.",
+"sheet":{"file":"Salary.xlsx","cols":[{"w":150},{"w":150},{"w":170},{"w":170},{"w":180}],"active":"D2","zoom":1,
+"rows":[["Emp ID","Name","Salary","Find ID","Salary"],[101,"Rahul",32000,"",""],[102,"Priya",45000,"",""],[103,"Amit",28000,"",""],[104,"Sneha",51000,"",""],[105,"Karan",39000,"",""],[106,"Meera",36500,"",""],[107,"Imran",42000,"",""]]},
+"scenes":[
+{"say":"Your boss wants one salary, out of five hundred names.","open":true},
+{"say":"Here is the list. Employee ID, name, and salary.","step":"THE DATA | Our employee list","events":[
+ {"do":"zoom","scale":1.35,"cell":"A1:C7","at":0},
+ {"do":"ring","range":"A1:A8","label":"Employee ID","color":"#38bdf8","on":"employee","dur":1.1},{"do":"ring","range":"B1:B8","label":"Name","color":"#a78bfa","on":"name","dur":0.8},{"do":"ring","range":"C1:C8","label":"Salary","color":"#f59e0b","on":"salary","dur":1.0}]},
+{"say":"First, type the ID you want to find.","step":"STEP 1 | Type the *ID*","events":[{"do":"zoom","scale":1.5,"cell":"D1:E4","at":0},{"do":"type","cell":"D2","text":"104","cps":9,"on":"type"}]},
+{"say":"In the next cell, write the VLOOKUP formula.","step":"STEP 2 | Write *VLOOKUP*","events":[{"do":"move","cell":"E2","on":"next"},{"do":"type","cell":"E2","text":"=VLOOKUP(D2,A:C,3,0)","cps":13,"on":"write","hold":9}],"pause":0.5},
+{"say":"It takes this ID, looks in this table, picks the third column, and zero means an exact match.","step":"STEP 3 | What each part *means*","pause":0.6,"events":[{"do":"zoom","scale":1,"at":0},
+ {"do":"explain","at":0.05,"title":"4 simple parts","parts":[{"x":"=VLOOKUP("},{"x":"D2","note":"the ID to find","range":"D2","label":"find this","lp":"below","on":"ID"},{"x":","},{"x":"A:C","note":"the table to look in","range":"A1:C8","label":"look here","on":"table"},{"x":","},{"x":"3","note":"take the 3rd column","range":"C1:C8","label":"3rd column","color":"#a78bfa","on":"third"},{"x":","},{"x":"0","note":"exact match only","on":"zero"},{"x":")"}]}]},
+{"say":"Press Enter. Fifty one thousand. Check the list, it is correct.","step":"STEP 4 | Press *Enter*","events":[{"do":"key","keys":["Enter"],"at":0.0,"dur":1.2},{"do":"fill","cells":{"E2":"51000"},"formulas":{"E2":"=VLOOKUP(D2,A:C,3,0)"},"on":"Enter","at":0.35},{"do":"ring","range":"A5:C5","label":"ID 104 = 51000","color":"#128a4f","on":"check"}]},
+{"say":"Now change the ID, and the salary changes by itself.","step":"THE MAGIC | Change only the *ID*","events":[{"do":"deselect","at":0},{"do":"zoom","scale":1.5,"cell":"D1:E4","at":0.1},{"do":"type","cell":"D2","text":"102","cps":10,"on":"change"},{"do":"fill","cells":{"E2":"45000"},"on":"changes"},{"do":"tag","kind":"success","text":"500 names, 10 seconds ✓","on":"changes","at":0.3,"dur":2}],"pause":0.7},
+{"say":"Save this for your next report, and send it to a friend at work.","end":true},
+{"say":"Subscribe for a daily Excel trick. Free templates at Excel Keys dot in."}],
+"end":{"title":"*VLOOKUP*\nin 3 steps","steps":["Type the ID you want","=VLOOKUP(ID, table, column, 0)","Press Enter, change the ID"]},
+"title":"Excel VLOOKUP: Find Any Salary in 10 Seconds #shorts","description":"","caption":"","tags":[]}

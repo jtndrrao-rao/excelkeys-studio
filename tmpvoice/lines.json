@@ -1,0 +1,110 @@
+[
+[
+"s0",
+"Your boss wants one salary, out of five hundred names."
+],
+[
+"s1",
+"Here is the list. Employee ID, name, and salary."
+],
+[
+"s2",
+"First, type the ID you want to find."
+],
+[
+"s3",
+"In the next cell, write the VLOOKUP formula."
+],
+[
+"s4",
+"It takes this ID, looks in this table, picks the third column, and zero means an exact match."
+],
+[
+"s5",
+"Press Enter. Fifty one thousand. Check the list, it is correct."
+],
+[
+"s6",
+"Now change the ID, and the salary changes by itself."
+],
+[
+"s7",
+"Save this for your next report, and send it to a friend at work."
+],
+[
+"s8",
+"Subscribe for a daily Excel trick. Free templates at Excel Keys dot in."
+],
+[
+"l0",
+"VLOOKUP finds one value in a big list, in seconds. In the next three minutes, you will learn it step by step, and see the three mistakes that give wrong answers."
+],
+[
+"l1",
+"This is a small employee list. The first column is the employee ID. Then we have the name, the department, and the salary."
+],
+[
+"l2",
+"Our question is simple. What is the salary of employee one zero four?"
+],
+[
+"l3",
+"First, type the ID in an empty cell. One zero four."
+],
+[
+"l4",
+"Now go to the next cell, and type equals, VLOOKUP, open bracket."
+],
+[
+"l5",
+"VLOOKUP needs four things. The ID to find. The table to look in. The column number of the answer. And zero, for an exact match."
+],
+[
+"l6",
+"Why four? Count the columns from the left. ID is one, name is two, department is three, and salary is four."
+],
+[
+"l7",
+"Close the bracket and press Enter. The answer is fifty one thousand. Check it in the list. Employee one zero four, Sneha, fifty one thousand. Correct."
+],
+[
+"l8",
+"Now change only the ID to one zero two. The result changes to forty five thousand, by itself. You never touch the formula again."
+],
+[
+"l9",
+"Have many IDs? Type them below. Select the result cells, and press Control D. The formula is copied to every row."
+],
+[
+"l10",
+"Mistake number one. You see N A. It means this ID is not in the list. Here, one two zero does not exist."
+],
+[
+"l11",
+"To show a clean message, put IFERROR around the formula. If the ID is missing, Excel now says not found."
+],
+[
+"l12",
+"Mistake number two is dangerous. If you forget the zero, VLOOKUP does not look for an exact match. For the missing ID one two zero, it gives forty two thousand. That is Imran's salary. No error, just a wrong answer."
+],
+[
+"l13",
+"Mistake number three. VLOOKUP looks only in the first column of your table, and brings answers from the right side. So keep the ID column first."
+],
+[
+"l14",
+"Quick test. Which column number gives you the department? Pause and think. The answer is three."
+],
+[
+"l15",
+"One more thing. In Excel 2021 and Microsoft 365, you can also use XLOOKUP. But VLOOKUP works in every version, so learn it first."
+],
+[
+"l16",
+"So remember. The ID, the table, the column number, and zero."
+],
+[
+"l17",
+"If this helped you, subscribe for a new Excel lesson every week. And download free Excel templates at Excel Keys dot in."
+]
+]
