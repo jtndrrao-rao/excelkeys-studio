@@ -1,0 +1,360 @@
+{
+ "date": "2026-12-29",
+ "lang": "en",
+ "style": "premium",
+ "slug": "sumif-in-excel-total-sales-by-name",
+ "hook": "Rahul's total sales?\n*500 rows.*\n5 seconds.",
+ "sheet": {
+  "file": "Sales.xlsx",
+  "cols": [
+   {
+    "w": 170
+   },
+   {
+    "w": 170
+   },
+   {
+    "w": 200
+   },
+   {
+    "w": 210
+   }
+  ],
+  "active": "C2",
+  "zoom": 1,
+  "rows": [
+   [
+    "Name",
+    "Sales",
+    "Find Name",
+    "Total Sales"
+   ],
+   [
+    "Rahul",
+    12000,
+    "",
+    ""
+   ],
+   [
+    "Priya",
+    8500,
+    "",
+    ""
+   ],
+   [
+    "Rahul",
+    9000,
+    "",
+    ""
+   ],
+   [
+    "Amit",
+    15000,
+    "",
+    ""
+   ],
+   [
+    "Priya",
+    11000,
+    "",
+    ""
+   ],
+   [
+    "Rahul",
+    7500,
+    "",
+    ""
+   ],
+   [
+    "Amit",
+    6000,
+    "",
+    ""
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "say": "Still adding one person's sales, row by row?",
+   "open": true
+  },
+  {
+   "say": "Name, sales, and Rahul is in three rows.",
+   "step": "THE DATA | One name, *many rows*",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1,
+     "at": 0
+    },
+    {
+     "do": "ring",
+     "range": "A1:A8",
+     "label": "Name",
+     "color": "#38bdf8",
+     "on": "name",
+     "dur": 1.0
+    },
+    {
+     "do": "ring",
+     "range": "B1:B8",
+     "label": "Sales",
+     "color": "#f59e0b",
+     "on": "sales",
+     "dur": 0.9
+    },
+    {
+     "do": "ring",
+     "range": "A2:B2",
+     "label": "Rahul",
+     "color": "#a78bfa",
+     "on": "Rahul",
+     "dur": 2.4
+    },
+    {
+     "do": "ring",
+     "range": "A4:B4",
+     "label": "Rahul",
+     "color": "#a78bfa",
+     "on": "three",
+     "dur": 2.0
+    },
+    {
+     "do": "ring",
+     "range": "A7:B7",
+     "label": "Rahul",
+     "color": "#a78bfa",
+     "on": "rows",
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "say": "First, type the name you want. Rahul.",
+   "step": "STEP 1 | Type the *name*",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1.5,
+     "cell": "C1:D4",
+     "at": 0
+    },
+    {
+     "do": "type",
+     "cell": "C2",
+     "text": "Rahul",
+     "cps": 9,
+     "on": "Rahul"
+    }
+   ]
+  },
+  {
+   "say": "In the next cell, write the SUMIF formula.",
+   "step": "STEP 2 | Write *SUMIF*",
+   "pause": 0.5,
+   "events": [
+    {
+     "do": "move",
+     "cell": "D2",
+     "on": "next"
+    },
+    {
+     "do": "type",
+     "cell": "D2",
+     "text": "=SUMIF(A:A,C2,B:B)",
+     "cps": 13,
+     "on": "write",
+     "hold": 9
+    }
+   ]
+  },
+  {
+   "say": "Look in the names, find this one, and add the sales.",
+   "step": "STEP 3 | What each part *means*",
+   "pause": 0.6,
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1,
+     "at": 0
+    },
+    {
+     "do": "explain",
+     "at": 0.05,
+     "title": "3 simple parts",
+     "parts": [
+      {
+       "x": "=SUMIF("
+      },
+      {
+       "x": "A:A",
+       "note": "where the names are",
+       "range": "A1:A8",
+       "label": "look here",
+       "on": "look"
+      },
+      {
+       "x": ","
+      },
+      {
+       "x": "C2",
+       "note": "the name to find",
+       "range": "C2",
+       "label": "find this",
+       "lp": "below",
+       "on": "find"
+      },
+      {
+       "x": ","
+      },
+      {
+       "x": "B:B",
+       "note": "the numbers to add",
+       "range": "B1:B8",
+       "label": "add these",
+       "color": "#a78bfa",
+       "on": "add"
+      },
+      {
+       "x": ")"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Press Enter. Twenty eight thousand five hundred, all three Rahul rows.",
+   "step": "STEP 4 | Press *Enter*",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1,
+     "at": 0
+    },
+    {
+     "do": "key",
+     "keys": [
+      "Enter"
+     ],
+     "at": 0.0,
+     "dur": 1.2
+    },
+    {
+     "do": "fill",
+     "cells": {
+      "D2": "28500"
+     },
+     "formulas": {
+      "D2": "=SUMIF(A:A,C2,B:B)"
+     },
+     "on": "Enter",
+     "at": 0.35
+    },
+    {
+     "do": "ring",
+     "range": "A2:B2",
+     "label": "12000",
+     "color": "#128a4f",
+     "on": "all",
+     "dur": 3
+    },
+    {
+     "do": "ring",
+     "range": "A4:B4",
+     "label": "9000",
+     "color": "#128a4f",
+     "on": "three",
+     "dur": 2.6
+    },
+    {
+     "do": "ring",
+     "range": "A7:B7",
+     "label": "7500",
+     "color": "#128a4f",
+     "on": "Rahul",
+     "dur": 2.3
+    },
+    {
+     "do": "tag",
+     "kind": "success",
+     "text": "12000 + 9000 + 7500 = 28500 ✓",
+     "on": "rows",
+     "at": 0.1,
+     "dur": 2
+    }
+   ],
+   "pause": 0.4
+  },
+  {
+   "say": "Now type Priya, and her total changes by itself.",
+   "step": "THE MAGIC | Change only the *name*",
+   "pause": 0.7,
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0
+    },
+    {
+     "do": "zoom",
+     "scale": 1.5,
+     "cell": "C1:D4",
+     "at": 0.1
+    },
+    {
+     "do": "type",
+     "cell": "C2",
+     "text": "Priya",
+     "cps": 10,
+     "on": "type"
+    },
+    {
+     "do": "fill",
+     "cells": {
+      "D2": "19500"
+     },
+     "formulas": {
+      "D2": "=SUMIF(A:A,C2,B:B)"
+     },
+     "on": "changes"
+    },
+    {
+     "do": "tag",
+     "kind": "success",
+     "text": "Any name, any number of rows ✓",
+     "on": "changes",
+     "at": 0.3,
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "say": "Save this, and send it to the friend who still adds by hand.",
+   "end": true
+  },
+  {
+   "say": "Subscribe for part two, SUMIFS. Free templates at Excel Keys dot in."
+  }
+ ],
+ "end": {
+  "title": "*SUMIF*\nin 3 steps",
+  "steps": [
+   "Type the name you want",
+   "=SUMIF(names, name, sales)",
+   "Press Enter, change the name"
+  ]
+ },
+ "title": "SUMIF in Excel: Total Sales of One Name in 5 Seconds #shorts",
+ "description": "SUMIF in Excel adds only the rows that match one name: type the name in C2, write =SUMIF(A:A,C2,B:B) in the next cell and press Enter. Change the name and the total updates by itself. Works in every Excel version.\n\nSteps:\n1. Type the name you want in C2.\n2. In D2, write =SUMIF(A:A,C2,B:B). A:A = the column with the names, C2 = the name to find, B:B = the numbers to add.\n3. Press Enter, then change only the name to get the next person's total.\n\nHow to SUMIF in Excel: the first range and the sum range must be the same size, and the name must be spelled the same way as in the list. The excel sumif formula works for products, regions and months too. The data in this video is sample data.\n\n🔔 Subscribe for 1 new Excel trick every day.\n📥 Download free Excel templates: https://excelkeys.in\n\n#sumif #exceltips #excelforbeginners #officelife #excelkeys",
+ "caption": "Still adding one person's sales, row by row?\nSUMIF in Excel: type the name, write =SUMIF(A:A,C2,B:B) and press Enter. Change the name and the total changes by itself.\nSave this for your month-end report and send it to the friend who still adds by hand 📤\nDo you use SUMIF or a Pivot Table for totals? Comment below 👇\nFollow @excelkeys: 1 new Excel trick every day\n#sumif #exceltips #excelforbeginners #officelife #excelkeys",
+ "tags": [
+  "sumif in excel",
+  "how to sumif in excel",
+  "excel sumif formula",
+  "excel sumif",
+  "sumif formula in excel",
+  "how to use sumif in excel",
+  "excel tips",
+  "excel for beginners",
+  "excel keys"
+ ]
+}
