@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "postId": "40de0fd3-d94d-429c-ac95-db67ed9894f3",
+ "revision": "42b0aa66-42d1150a",
+ "publishAt": "2026-12-29T18:15:00+05:30",
+ "destinations": [
+  "YOUTUBE",
+  "INSTAGRAM"
+ ],
+ "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2026-12-29",
+ "status": "scheduled",
+ "pinnedComment": "📥 Free Excel templates: https://excelkeys.in\nDo you use SUMIF or a Pivot Table for totals? Comment below 👇",
+ "note": "SUMIF total sales by name (=SUMIF(A:A,C2,B:B), Enter, change the name). First premium English daily Short. Release Gate GO 97/100 (warning: formulas not recalculated in the Action; recalculated by the writer with LibreOffice: 28500 and 19500 correct). Length 31.3 s. Visual check: v1 failed (green ring label '12000' covered 'Rahul' in C2 at the result), rebuilt once; v2 passed (data rings, formula typed, 3-part card, 28500 with the three Rahul rows ringed and '12000 + 9000 + 7500 = 28500', change to Priya gives 19500, end card + Subscribe visible, no cartoon). Story image re-made locally (3-line hook was covered by the Reel card; make_story.py now uses a smaller font for 3-line hooks). Viral score 9/10. Keyword 'sumif in excel' 49,635 searches/month, competition 29 (vidIQ IN); 'excel sumif formula' 22,874/35; 'how to sumif in excel' 12,305/30. Voice sarvam:bulbul:v3:shubh. Instagram scheduled 29 Dec 6:15 PM IST; YouTube upload completed Gy6XqChq0Zw, private, scheduledPublishAt 2026-12-29T12:45:00Z confirmed with vidiq_user_videos (publish time set again by draft_update after read-back showed it missing). Facebook Page not connected in vidIQ. Part 2 teased in the video: SUMIFS.",
+ "youtubeVideoId": "Gy6XqChq0Zw"
+}
