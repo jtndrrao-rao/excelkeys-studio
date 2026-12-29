@@ -1,0 +1,372 @@
+{
+ "date": "2026-12-30",
+ "lang": "en",
+ "style": "premium",
+ "slug": "excel-countif-count-present-days",
+ "hook": "31 days of attendance.\n*Count every P?*\n5 seconds.",
+ "sheet": {
+  "file": "Attendance.xlsx",
+  "cols": [
+   {
+    "w": 160
+   },
+   {
+    "w": 160
+   },
+   {
+    "w": 170
+   },
+   {
+    "w": 190
+   }
+  ],
+  "active": "C2",
+  "zoom": 1,
+  "rows": [
+   [
+    "Date",
+    "Status",
+    "Count",
+    "Days"
+   ],
+   [
+    "1 Dec",
+    "P",
+    "",
+    ""
+   ],
+   [
+    "2 Dec",
+    "P",
+    "",
+    ""
+   ],
+   [
+    "3 Dec",
+    "A",
+    "",
+    ""
+   ],
+   [
+    "4 Dec",
+    "P",
+    "",
+    ""
+   ],
+   [
+    "5 Dec",
+    "P",
+    "",
+    ""
+   ],
+   [
+    "6 Dec",
+    "A",
+    "",
+    ""
+   ],
+   [
+    "7 Dec",
+    "P",
+    "",
+    ""
+   ]
+  ],
+  "rowH": 54
+ },
+ "scenes": [
+  {
+   "say": "Still counting every P by hand for salary?",
+   "open": true
+  },
+  {
+   "say": "Here is the attendance. Date and status. P is present, A is absent.",
+   "step": "THE DATA | One row per *day*",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1,
+     "at": 0
+    },
+    {
+     "do": "ring",
+     "range": "A1:A8",
+     "label": "Date",
+     "color": "#38bdf8",
+     "on": "date",
+     "dur": 0.9
+    },
+    {
+     "do": "ring",
+     "range": "B1:B8",
+     "label": "Status",
+     "color": "#f59e0b",
+     "on": "status",
+     "dur": 0.9
+    },
+    {
+     "do": "ring",
+     "range": "B2",
+     "label": "P = present",
+     "color": "#128a4f",
+     "on": "present",
+     "dur": 1.3
+    },
+    {
+     "do": "ring",
+     "range": "B4",
+     "label": "A = absent",
+     "color": "#ef4444",
+     "on": "absent",
+     "dur": 1.3
+    }
+   ]
+  },
+  {
+   "say": "First, type the letter to count. P.",
+   "step": "STEP 1 | Type the letter *P*",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1.5,
+     "cell": "C1:D4",
+     "at": 0
+    },
+    {
+     "do": "type",
+     "cell": "C2",
+     "text": "P",
+     "cps": 6,
+     "on": "P"
+    }
+   ]
+  },
+  {
+   "say": "In the next cell, write the COUNTIF formula.",
+   "step": "STEP 2 | Write *COUNTIF*",
+   "pause": 0.5,
+   "events": [
+    {
+     "do": "move",
+     "cell": "D2",
+     "on": "next"
+    },
+    {
+     "do": "type",
+     "cell": "D2",
+     "text": "=COUNTIF(B:B,C2)",
+     "cps": 13,
+     "on": "write",
+     "hold": 9
+    }
+   ]
+  },
+  {
+   "say": "Look in the status column, and count every cell with this letter.",
+   "step": "STEP 3 | What each part *means*",
+   "pause": 0.6,
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1,
+     "at": 0
+    },
+    {
+     "do": "explain",
+     "at": 0.05,
+     "title": "2 simple parts",
+     "parts": [
+      {
+       "x": "=COUNTIF("
+      },
+      {
+       "x": "B:B",
+       "note": "where to look",
+       "range": "B1:B8",
+       "label": "look here",
+       "on": "look"
+      },
+      {
+       "x": ","
+      },
+      {
+       "x": "C2",
+       "note": "what to count",
+       "range": "C2",
+       "label": "count this",
+       "lp": "below",
+       "color": "#a78bfa",
+       "on": "count"
+      },
+      {
+       "x": ")"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Press Enter. Five present days. Check it, five P rows.",
+   "step": "STEP 4 | Press *Enter*",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1,
+     "at": 0
+    },
+    {
+     "do": "key",
+     "keys": [
+      "Enter"
+     ],
+     "at": 0.0,
+     "dur": 1.2
+    },
+    {
+     "do": "fill",
+     "cells": {
+      "D2": "5"
+     },
+     "formulas": {
+      "D2": "=COUNTIF(B:B,C2)"
+     },
+     "on": "Enter",
+     "at": 0.35
+    },
+    {
+     "do": "ring",
+     "range": "A2:B2",
+     "color": "#128a4f",
+     "on": "check",
+     "dur": 2.6
+    },
+    {
+     "do": "ring",
+     "range": "A3:B3",
+     "color": "#128a4f",
+     "on": "check",
+     "at": 0.15,
+     "dur": 2.45
+    },
+    {
+     "do": "ring",
+     "range": "A5:B5",
+     "color": "#128a4f",
+     "on": "check",
+     "at": 0.3,
+     "dur": 2.3
+    },
+    {
+     "do": "ring",
+     "range": "A6:B6",
+     "color": "#128a4f",
+     "on": "check",
+     "at": 0.45,
+     "dur": 2.15
+    },
+    {
+     "do": "ring",
+     "range": "A8:B8",
+     "color": "#128a4f",
+     "on": "check",
+     "at": 0.6,
+     "dur": 2.0
+    },
+    {
+     "do": "tag",
+     "kind": "success",
+     "text": "5 present days ✓",
+     "on": "rows",
+     "at": 0.1,
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "say": "Now type A, and you get the absent days. Two.",
+   "step": "THE MAGIC | Change only the *letter*",
+   "pause": 0.7,
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0
+    },
+    {
+     "do": "zoom",
+     "scale": 1,
+     "at": 0
+    },
+    {
+     "do": "type",
+     "cell": "C2",
+     "text": "A",
+     "cps": 6,
+     "on": "type"
+    },
+    {
+     "do": "fill",
+     "cells": {
+      "D2": "2"
+     },
+     "formulas": {
+      "D2": "=COUNTIF(B:B,C2)"
+     },
+     "on": "absent"
+    },
+    {
+     "do": "ring",
+     "range": "A4:B4",
+     "color": "#ef4444",
+     "on": "two",
+     "dur": 2.2
+    },
+    {
+     "do": "ring",
+     "range": "A7:B7",
+     "color": "#ef4444",
+     "on": "two",
+     "at": 0.15,
+     "dur": 2.05
+    },
+    {
+     "do": "tag",
+     "kind": "success",
+     "text": "Any letter, any number of days ✓",
+     "on": "two",
+     "at": 0.3,
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "say": "Save this for month end, and send it to the friend who counts by hand.",
+   "end": true
+  },
+  {
+   "say": "Subscribe for part two, COUNTIFS. Free templates at Excel Keys dot in."
+  }
+ ],
+ "end": {
+  "title": "*COUNTIF*\nin 3 steps",
+  "steps": [
+   "Type the letter to count",
+   "=COUNTIF(B:B, letter)",
+   "Press Enter, change the letter"
+  ]
+ },
+ "title": "Excel COUNTIF: Count Present Days in 5 Seconds #shorts",
+ "description": "Excel COUNTIF counts the cells that match one value: type P in C2, write =COUNTIF(B:B,C2) in D2 and press Enter to get the present days. Type A instead and you get the absent days. Works in every Excel version.\n\nSteps:\n1. Type the letter you want to count (P for present) in C2.\n2. In D2, write =COUNTIF(B:B,C2). B:B = the status column to look in, C2 = what to count.\n3. Press Enter, then change only the letter (A for absent, L for leave).\n\nThis excel countif formula works the same for a full month of attendance or any list. Countif excel tip: keep one status per cell with no extra spaces, so every P is counted. The data in this video is sample data.\n\n🔔 Subscribe for 1 new Excel trick every day.\n📥 Download free Excel templates: https://excelkeys.in\n\n#excelcountif #excelforbeginners #hrlife #attendancesheet #excelkeys",
+ "caption": "Still counting every P by hand for salary?\nExcel COUNTIF: type P, write =COUNTIF(B:B,C2) and press Enter. Five present days in 5 seconds. Type A and you get the absent days.\nSave this for month end and send it to the friend who counts by hand 📤\nDo you count attendance with COUNTIF or by hand? Comment below 👇\nFollow @excelkeys: 1 new Excel trick every day\n#excelcountif #excelforbeginners #hrlife #attendancesheet #excelkeys",
+ "tags": [
+  "excel countif",
+  "countif excel",
+  "excel countif formula",
+  "countif in excel",
+  "countif formula in excel",
+  "how to use countif in excel",
+  "countif formula in excel for attendance",
+  "excel attendance sheet",
+  "excel tips",
+  "excel keys"
+ ]
+}

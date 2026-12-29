@@ -62,3 +62,4 @@ Do not repeat one by accident. A remake of a 1,000+ winner is allowed only after
 - 2026-12-27 | % of Total with $ lock: =C2/$C$6 (F4), Ctrl+D, Ctrl+Shift+% | POV: Formula खींचा, सब #DIV/0! 😱
 - 2026-12-28 | VLOOKUP: salary by Employee ID =VLOOKUP(D2,A:C,3,0), Enter, Ctrl+D | POV: 500 नामों की Salary ढूंढनी है 😩 (Hindi version cancelled; premium English version made in the project chat)
 - 2026-12-29 | SUMIF: total sales of one name =SUMIF(A:A,C2,B:B), Enter, change the name | Rahul's total sales? 500 rows. 5 seconds. (premium English; teases part 2 = SUMIFS)
+- 2026-12-30 | COUNTIF: present days =COUNTIF(B:B,C2), Enter, type A for absent days | 31 days of attendance. Count every P? 5 seconds. (premium English; teases part 2 = COUNTIFS)
