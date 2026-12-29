@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-30",
+ "postId": "168eee27-b918-4e1f-a643-f40c5ad89af2",
+ "revision": "130f0110-5aed0572",
+ "publishAt": "2026-12-30T18:15:00+05:30",
+ "destinations": [
+  "YOUTUBE",
+  "INSTAGRAM"
+ ],
+ "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2026-12-30",
+ "status": "scheduled",
+ "pinnedComment": "📥 Free Excel templates: https://excelkeys.in\nDo you count attendance with COUNTIF or by hand? Comment below 👇",
+ "note": "COUNTIF present days from attendance (=COUNTIF(B:B,C2), Enter, type A for absent days). Release Gate GO 97/100 (warning: formulas not recalculated in the Action; recalculated by the writer with LibreOffice: 5 and 2 correct). Length 34.3 s. Visual check passed first time (local dry preview fixed earlier: 9-row sheet cut off rows 7-8, so 7 days + rowH 54; final video shows data rings, P typed, formula typed, 2-part card, 5 with the five P rows ringed + '5 present days', A gives 2 with both A rows ringed, end card + Subscribe visible, no cartoon). Viral score 9/10. Keyword 'excel countif' 71,840 searches/month, competition 29 (vidIQ IN); 'countif excel' 71,179/27; 'excel countif formula' 10,227/25 ('sumifs in excel' 31,868/38 checked first, too much competition). Voice sarvam:bulbul:v3:shubh. Instagram scheduled 30 Dec 6:15 PM IST; YouTube upload completed Oxz9QHxAnN8, private, scheduledPublishAt 2026-12-30T12:45:00Z confirmed with vidiq_user_videos (YouTube publish time set again by draft_update after read-back showed it missing). Facebook: the only connected Page is 'Sochu aur Karu' (not the Excel Keys page), so not posted there. Part 2 teased: COUNTIFS.",
+ "youtubeVideoId": "Oxz9QHxAnN8"
+}
