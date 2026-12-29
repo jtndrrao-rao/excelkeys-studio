@@ -114,7 +114,7 @@ def timeline(job, work, dry):
                                    {"at": round(lim * (.72 if not long else .66), 2), "kind": "templates", "text": "Free templates: excelkeys.in"}]
     if job.get("reminders") == []:
         rem = []
-    return {"voices": voices, "caps": caps, "events": ev, "total": t, "openEnd": open_end or 0.01, "endAt": end_at, "engine": eng, "chapters": chapters,
+    return {"voices": voices, "caps": caps, "events": ev, "total": t, "openEnd": open_end or 0.01, "look": job.get("look", "clean"), "endAt": end_at, "engine": eng, "chapters": chapters,
             "reminders": [{"t": float(r["at"]), "kind": r.get("kind"), "text": r["text"]} for r in rem]}
 
 
@@ -142,7 +142,7 @@ def _work(a):
 def frames(job, tl, work, scale, workers, times=None):
     long = job.get("format") == "long"
     data = {k: tl[k] for k in ("events", "caps", "endAt", "openEnd", "total", "reminders", "chapters")}
-    data.update({k: job.get(k) for k in ("hook", "sheet", "end", "format")})
+    data.update({k: job.get(k) for k in ("hook", "sheet", "end", "format", "look")})
     js = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     src = (HERE / "premium" / "engine.html").read_text(encoding="utf-8").replace("__BASE__", (HERE / "premium").as_uri() + "/")
     page = HERE / "premium" / f"_page_{job['date']}.html"
@@ -179,8 +179,10 @@ def sounds(tl):
             j = min(len(out), i + len(s))
             out[i:j] += g * s[: j - i]
     oe = tl["openEnd"]
-    if oe > 1.5:
+    if oe > 1.5 and tl.get("look") == "3d":
         put(low, .02, .7), put(air, max(0, oe - 1.4)), put(turn, oe - .8), put(turn, oe - .55, .7), put(low, oe - .72), put(chime, oe - .6, 1.2), put(air, oe - .1)
+    elif oe > 1.5:  # clean look (Founder, 29 Dec 2026): no key-turn sounds, one soft hit on the hook and a whoosh into the lesson
+        put(low, .02, .55), put(air, max(0, oe - .45), .6)
     for e in tl["events"]:
         t, k = e["t"], e["do"]
         if k == "type":

@@ -143,6 +143,7 @@ def check_premium(job):
     blob = json.dumps(job, ensure_ascii=False)
     r.check(not DEV.search(blob), "Fully in English, no Hindi/Devanagari")
     r.check(job.get("lang") == "en", 'lang is "en"')
+    r.check(job.get("look", "clean") != "3d", "Clean look: no key, lock or 3D floor (Founder, 29 Dec 2026)")
     r.check("coldopen" not in job and not any(sc.get("meme") for sc in job["scenes"]), "No cartoon or stickman (no coldopen, no meme)")
     hook = re.sub(r"[*\n]", " ", job["hook"])
     r.check(len(re.findall(r"[\w']+", hook)) <= 9, f"Hook max 9 words ({hook.strip()})")

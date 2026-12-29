@@ -17,14 +17,26 @@ Every Short is now fully in **English**: hook, voice lines (`say`), on-screen te
 5. Commit both files with the message `Short <date>: <topic>` and push to `main`.
 6. If tomorrow's file already exists, do nothing.
 
+## CLEAN LOOK: NO KEY, NO 3D, HOOK ON THE SHEET (Founder's decision, 29 Dec 2026)
+Jitendra did not like the Shorts with the gold key: "tutorial ke time par key kyu dikha rahe ho... High Quality Professional premium Expert tutorial dena hai, kuch bhi aise add mat karo, dusre ke videos dekho kaise hooks add karte hai". So from 29 Dec 2026:
+- The engine's default look is **clean**: flat navy background, the Excel window, step titles, captions. No gold key, no lock, no 3D floor of cells, no dust, no key-turn sounds, no mascot or decoration of any kind. Never set `"look": "3d"` (QA fails it).
+- **Frame 1 = the real sheet with the problem on it, and the hook as big text above it** (what the top Excel reels do; research 29 Dec 2026 with vidIQ outliers: @athernaqvi.in "Stop Entering Data Manually in Excel!" 1.3M views, @cheatsheets "I noticed my co-worker filling in blanks manually" 787K, @mashiujamaoffice password reveal shown in the first 3 s 506K, @excel.with.grant "Stop formatting Excel tables manually" 242K, @neha_skill_academy interview "in 5 seconds" 151K).
+- Hook formulas that work (pick one, at most 9 words on screen, the first voice line says the same):
+  1. "Stop <doing the task> by hand." / "Stop <task> manually in Excel."
+  2. "I saw my colleague <doing the task by hand>."
+  3. Result first: the finished result in the first 2 s, then "Here's how."
+  4. Interview: "Interview question: <task> in 5 seconds."
+  5. "<Function> in 30 seconds" only for a function people search by name.
+- The trick starts by about 5 s; every scene shows exactly what the voice says.
+
 ## STYLE: PREMIUM TUTORIAL, NO CARTOONS (Founder's decision, 28 Dec 2026)
 Jitendra: no stickman or cartoon in any video any more; videos must look premium like the film of our book, in perfect English, and must teach so clearly that the viewer always knows what is being shown. He is testing this for one month (28 Dec 2026 to 28 Jan 2027).
 - Every script has `"style": "premium"`. Never use `coldopen`, `meme`, `card`, `freeze`: the QA check fails them.
-- The engine draws the look by itself: gold key and lock on a floor of navy and gold spreadsheet cells, a real-looking Excel window, step titles, captions on the spoken word, sounds and our own music.
+- The engine draws the look by itself: a flat navy background, a real-looking Excel window, step titles, captions on the spoken word, sounds and our own music (clean look, see above).
 - **Teach, do not tease.** Each scene shows exactly what the voice is saying at that moment. Say what the data is, what to click or type, what every part of the formula means, then the result, then check the result against the data.
 
 ### Shape of a Short (8 to 9 scenes, 28 to 38 s, at most 105 spoken words)
-1. Opening (`"open": true`): the office pain in one line, under 12 words. The hook on screen is at most 9 words, with a number if possible ("One salary. *500 names.* 10 seconds.").
+1. Opening (`"open": true`): the sheet is already on screen; the voice says the hook in under 12 words. The hook on screen is at most 9 words, from the hook formulas above ("Stop counting *present days* by hand.").
 2. THE DATA: what is in the sheet, one `ring` per column, on the word.
 3. STEP 1, STEP 2 ...: one action per scene.
 4. What each part means: one `explain` scene for the formula (or a `ring` on each thing for a shortcut trick).

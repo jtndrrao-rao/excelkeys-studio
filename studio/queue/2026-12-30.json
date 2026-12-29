@@ -3,7 +3,7 @@
  "lang": "en",
  "style": "premium",
  "slug": "excel-countif-count-present-days",
- "hook": "31 days of attendance.\n*Count every P?*\n5 seconds.",
+ "hook": "Stop counting\n*present days*\nby hand.",
  "sheet": {
   "file": "Attendance.xlsx",
   "cols": [
@@ -76,7 +76,7 @@
  },
  "scenes": [
   {
-   "say": "Still counting every P by hand for salary?",
+   "say": "Stop counting present days by hand. Use this.",
    "open": true
   },
   {
@@ -356,7 +356,7 @@
  },
  "title": "Excel COUNTIF: Count Present Days in 5 Seconds #shorts",
  "description": "Excel COUNTIF counts the cells that match one value: type P in C2, write =COUNTIF(B:B,C2) in D2 and press Enter to get the present days. Type A instead and you get the absent days. Works in every Excel version.\n\nSteps:\n1. Type the letter you want to count (P for present) in C2.\n2. In D2, write =COUNTIF(B:B,C2). B:B = the status column to look in, C2 = what to count.\n3. Press Enter, then change only the letter (A for absent, L for leave).\n\nThis excel countif formula works the same for a full month of attendance or any list. Countif excel tip: keep one status per cell with no extra spaces, so every P is counted. The data in this video is sample data.\n\n🔔 Subscribe for 1 new Excel trick every day.\n📥 Download free Excel templates: https://excelkeys.in\n\n#excelcountif #excelforbeginners #hrlife #attendancesheet #excelkeys",
- "caption": "Still counting every P by hand for salary?\nExcel COUNTIF: type P, write =COUNTIF(B:B,C2) and press Enter. Five present days in 5 seconds. Type A and you get the absent days.\nSave this for month end and send it to the friend who counts by hand 📤\nDo you count attendance with COUNTIF or by hand? Comment below 👇\nFollow @excelkeys: 1 new Excel trick every day\n#excelcountif #excelforbeginners #hrlife #attendancesheet #excelkeys",
+ "caption": "Stop counting present days by hand.\nExcel COUNTIF: type P, write =COUNTIF(B:B,C2) and press Enter. Five present days in 5 seconds. Type A and you get the absent days.\nSave this for month end and send it to the friend who counts by hand 📤\nDo you count attendance with COUNTIF or by hand? Comment below 👇\nFollow @excelkeys: 1 new Excel trick every day\n#excelcountif #excelforbeginners #hrlife #attendancesheet #excelkeys",
  "tags": [
   "excel countif",
   "countif excel",
