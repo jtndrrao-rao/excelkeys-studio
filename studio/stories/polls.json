@@ -47,5 +47,12 @@
    "Add row by row 😩",
    "SUMIF ✓"
   ]
+ },
+ "2026-12-30": {
+  "question": "How do you count present days?",
+  "options": [
+   "Count by hand 😩",
+   "COUNTIF ✓"
+  ]
  }
 }
