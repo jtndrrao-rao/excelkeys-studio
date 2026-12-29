@@ -7,3 +7,4 @@
 - 2026-12-26 | reminded 2026-12-26 18:23 IST
 - 2026-12-27 | skipped (Hindi) 2026-12-27 19:45 IST
 - 2026-12-28 | skipped (Hindi, cancelled) 2026-12-27 19:45 IST
+- carousel-2026-12-29 | reminded 2026-12-29 13:23 IST
