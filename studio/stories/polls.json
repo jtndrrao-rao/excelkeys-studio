@@ -54,5 +54,12 @@
    "Count by hand 😩",
    "COUNTIF ✓"
   ]
+ },
+ "2027-01-02": {
+  "question": "आपकी Report में #N/A आता है?",
+  "options": [
+   "हाँ, रोज़ 😩",
+   "IFERROR ✓"
+  ]
  }
 }
