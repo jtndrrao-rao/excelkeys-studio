@@ -1,0 +1,300 @@
+{
+ "date": "2027-01-02",
+ "lang": "hi",
+ "slug": "excel-iferror-vlookup-remove-na-error-hindi",
+ "hook": "*POV:* Report में\n*हर जगह #N/A* 😱",
+ "pill": "और Tricks चैनल पर",
+ "sheet": {
+  "cols": [
+   {
+    "w": 150
+   },
+   {
+    "w": 160
+   },
+   {
+    "w": 160
+   },
+   {
+    "w": 160
+   },
+   {
+    "w": 280
+   }
+  ],
+  "rows": [
+   [
+    "Emp ID",
+    "Name",
+    "Salary",
+    "Find ID",
+    "Salary?"
+   ],
+   [
+    101,
+    "Rohit",
+    30000,
+    108,
+    ""
+   ],
+   [
+    102,
+    "Anjali",
+    42000,
+    103,
+    ""
+   ],
+   [
+    103,
+    "Vikas",
+    27500,
+    110,
+    ""
+   ],
+   [
+    104,
+    "Pooja",
+    48000,
+    101,
+    ""
+   ],
+   [
+    105,
+    "Arjun",
+    36000,
+    "",
+    ""
+   ]
+  ],
+  "active": "E2",
+  "zoom": 1.6
+ },
+ "scenes": [
+  {
+   "say": "रिपोर्ट में हर जगह एन ए एरर? बॉस देखेगा तो?",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1.1,
+     "cell": "C3",
+     "at": 0.05
+    },
+    {
+     "do": "fill",
+     "at": 0.1,
+     "cells": {
+      "E2": "#N/A",
+      "E3": "27500",
+      "E4": "#N/A",
+      "E5": "30000"
+     },
+     "formulas": {
+      "E2": "=VLOOKUP(D2,A:C,3,0)",
+      "E3": "=VLOOKUP(D3,A:C,3,0)",
+      "E4": "=VLOOKUP(D4,A:C,3,0)",
+      "E5": "=VLOOKUP(D5,A:C,3,0)"
+     }
+    },
+    {
+     "do": "tag",
+     "text": "2 जगह #N/A ✗",
+     "kind": "error",
+     "cell": "E4",
+     "at": 1.4,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "say": "आईडी टेबल में नहीं, तो ये एरर आता है।",
+   "events": [
+    {
+     "do": "move",
+     "cell": "D2",
+     "at": 0.1
+    },
+    {
+     "do": "select",
+     "range": "A2:A6",
+     "at": 0.6
+    },
+    {
+     "do": "tag",
+     "text": "ID 108 इस list में नहीं",
+     "kind": "info",
+     "cell": "D2",
+     "at": 1.0,
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "say": "अब इसी वीलुकअप को, इफ़एरर के अंदर लिख दो।",
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0.05
+    },
+    {
+     "do": "clear",
+     "cell": "E2",
+     "at": 0.1
+    },
+    {
+     "do": "move",
+     "cell": "E2",
+     "at": 0.1
+    },
+    {
+     "do": "type",
+     "cell": "E2",
+     "text": "=IFERROR(VLOOKUP(D2,A:C,3,0),\"Not Found\")",
+     "hold": 0.6,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "मतलब, सैलरी मिली तो सैलरी, और एरर आया तो नॉट फाउंड।",
+   "events": [
+    {
+     "do": "card",
+     "kicker": "=IFERROR(VLOOKUP(...), \"Not Found\")",
+     "title": "2 हिस्से",
+     "items": [
+      "VLOOKUP(...) → Salary ढूंढो",
+      "\"Not Found\" → Error पर यह",
+      "Error नहीं → असली Salary"
+     ],
+     "at": 0.1,
+     "dur": 4.2
+    }
+   ]
+  },
+  {
+   "say": "एंटर दबाओ, और एन ए की जगह, नॉट फाउंड।",
+   "events": [
+    {
+     "do": "key",
+     "keys": [
+      "Enter"
+     ],
+     "at": 0.1,
+     "dur": 0.9
+    },
+    {
+     "do": "fill",
+     "at": 0.7,
+     "cells": {
+      "E2": "Not Found"
+     },
+     "formulas": {
+      "E2": "=IFERROR(VLOOKUP(D2,A:C,3,0),\"Not Found\")"
+     }
+    },
+    {
+     "do": "tag",
+     "text": "#N/A → Not Found ✓",
+     "kind": "success",
+     "cell": "E2",
+     "at": 1.1,
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "say": "अब नीचे तक सिलेक्ट करो, और दबाओ कंट्रोल डी।",
+   "events": [
+    {
+     "do": "select",
+     "range": "E2:E5",
+     "at": 0.2
+    },
+    {
+     "do": "key",
+     "keys": [
+      "Ctrl",
+      "D"
+     ],
+     "at": 1.5,
+     "dur": 1.2
+    },
+    {
+     "do": "fill",
+     "at": 2.1,
+     "cells": {
+      "E3": "27500",
+      "E4": "Not Found",
+      "E5": "30000"
+     },
+     "formulas": {
+      "E2": "=IFERROR(VLOOKUP(D2,A:C,3,0),\"Not Found\")",
+      "E3": "=IFERROR(VLOOKUP(D3,A:C,3,0),\"Not Found\")",
+      "E4": "=IFERROR(VLOOKUP(D4,A:C,3,0),\"Not Found\")",
+      "E5": "=IFERROR(VLOOKUP(D5,A:C,3,0),\"Not Found\")"
+     }
+    }
+   ]
+  },
+  {
+   "say": "दो एरर थे, अब ज़ीरो। बॉस को रिपोर्ट एकदम साफ़ दिखेगी।",
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0.1
+    },
+    {
+     "do": "zoom",
+     "scale": 1.1,
+     "cell": "C4",
+     "at": 0.15
+    },
+    {
+     "do": "move",
+     "cell": "E5",
+     "at": 0.2
+    },
+    {
+     "do": "tag",
+     "text": "#N/A: 2 → 0 ✓",
+     "kind": "success",
+     "cell": "E5",
+     "at": 0.7,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "say": "सेव कर लो, और उस दोस्त को भेजो जिसकी रिपोर्ट में एन ए भरा रहता है।",
+   "end": true
+  },
+  {
+   "say": "रोज़ नई ट्रिक के लिए सब्सक्राइब करो, फ्री टेम्पलेट्स एक्सेल कीज़ डॉट इन पर।"
+  }
+ ],
+ "end": {
+  "title": "#N/A गायब,\n*Report साफ़* ✓",
+  "keys": [
+   "Ctrl",
+   "D"
+  ],
+  "example": "=IFERROR(VLOOKUP(...),\n\"Not Found\")\nEnter, फिर Ctrl + D",
+  "badge": "हर नए Excel में",
+  "sub": "Subscribe करो | Free Templates: excelkeys.in"
+ },
+ "save": "Save करो, दोस्त को भेजो 📤",
+ "title": "IFERROR in Excel: N/A Error 1 Formula से गायब | Hindi #shorts",
+ "description": "IFERROR in Excel से VLOOKUP का N/A error एक formula में हटाओ: E2 में =IFERROR(VLOOKUP(D2,A:C,3,0),\"Not Found\") लिखो, Enter दबाओ, फिर E2:E5 select करके Ctrl + D दबाओ। IFERROR Excel 2007 से Microsoft 365 तक हर version में चलता है।\n\nSteps:\n1. पुराने VLOOKUP को IFERROR के अंदर लिखो: =IFERROR(VLOOKUP(D2,A:C,3,0),\"Not Found\")।\n2. Enter दबाओ: ID 108 table में नहीं है, इसलिए N/A की जगह \"Not Found\" आएगा।\n3. नीचे के cells select करो और Ctrl + D दबाओ: ID मिली तो Salary, नहीं मिली तो Not Found।\n\nExcel IFERROR formula का नियम: पहला हिस्सा असली formula, दूसरा हिस्सा वो text जो error आने पर दिखे। यह iferror formula in excel हर तरह के error पर काम करता है: N/A, DIV/0, VALUE। ध्यान रहे: IFERROR हर error छुपा देता है, इसलिए पहले check करो कि असली formula सही है।\n\n🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।\n📥 Free Excel templates download करो: https://excelkeys.in\n\n#iferror #exceltips #excelforbeginners #officelife #excelkeys",
+ "caption": "Report में हर जगह N/A error? Boss देखेगा तो? 😱\nIFERROR in Excel: =IFERROR(VLOOKUP(D2,A:C,3,0),\"Not Found\"), Enter, फिर Ctrl + D। ID नहीं मिली तो N/A की जगह Not Found.\nSave करो और उस दोस्त को भेजो जिसकी report में N/A भरा रहता है 😅\nआपकी report में सबसे ज़्यादा कौन सा error आता है? Comment करो 👇\nFollow @excelkeys: रोज़ 1 नई Excel trick\n#iferror #exceltips #excelforbeginners #officelife #excelkeys",
+ "tags": [
+  "iferror in excel",
+  "excel iferror formula",
+  "iferror formula in excel",
+  "iferror vlookup excel",
+  "iferror function in excel in hindi",
+  "vlookup in excel in hindi",
+  "ms excel",
+  "excel tips in hindi",
+  "excel keys"
+ ]
+}
