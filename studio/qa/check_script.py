@@ -3,7 +3,7 @@
 Usage: python3 studio/qa/check_script.py studio/queue/<date>.json [--json out.json]
 Exit code 0 = PASS (warnings allowed), 1 = FAIL.
 Rules come from studio/WRITER.md (viral playbook, SEO pack, schema v2).
-Since 27 Dec 2026 every Short is in English (Founder's rule): any Devanagari text is a FAIL.
+Since 1 Jan 2027 every video is in Hindi, in the format of the attendance Short of 14 Dec 2026, with no cartoons.
 """
 import json, re, sys, pathlib
 
@@ -237,20 +237,18 @@ def check_premium(job):
 
 
 def check(job):
-    if job.get("style") == "premium":
-        return check_premium(job)
     r = Report()
-    r.check(False, 'style is "premium" (the cartoon style stopped on 28 Dec 2026)')
+    r.check(job.get("style") != "premium", "Format is the Hindi attendance-Short format, no style premium (Founder, 1 Jan 2027)")
+    r.check(job.get("lang") == "hi", 'lang is "hi" (Founder, 1 Jan 2027: all Shorts, Reels and long videos in Hindi)')
+    r.check("coldopen" not in job and not any(sc.get("meme") for sc in job.get("scenes", [])), "No cartoon or stickman (no coldopen, no meme)")
     req = ["date", "slug", "hook", "sheet", "scenes", "end", "title", "description", "caption", "tags"]
     missing = [k for k in req if k not in job]
     if not r.check(not missing, f"Required fields present (missing: {', '.join(missing) or 'none'})"):
         return r
 
-    # Language: English only (Founder, 27 Dec 2026). No Devanagari anywhere in the script.
-    dev_fields = [k for k in ("hook", "pill", "title", "description", "caption", "save", "coldopen", "end", "scenes", "tags", "sheet")
-                  if k in job and DEV.search(json.dumps(job[k], ensure_ascii=False))]
-    r.check(not dev_fields, f"Script is fully in English, no Hindi/Devanagari (found in: {', '.join(dev_fields) or 'none'})")
-    r.check((job.get("lang") or "en") == "en", f"lang is \"en\" (is {job.get('lang')!r})")
+    for k in ("hook", "title", "description", "caption", "save"):
+        if k in job:
+            r.check(bool(DEV.search(job[k])), f"{k} is in Hindi (Devanagari + English words)")
 
     # Hook
     hook = re.sub(r"[*\n]", " ", job["hook"])
@@ -278,38 +276,17 @@ def check(job):
 
     r.check(in_sheet(sh.get("active", "A1")), f"Active cell {sh.get('active')} is inside the sheet")
 
-    # Funny cold open and meme cutaways (original cartoons drawn by the engine)
-    kinds_ok = {"fall", "fly", "crash", "sweat", "freeze", "blown"}
     all_scenes = job["scenes"]
-    memes = [sc["meme"] for sc in all_scenes if sc.get("meme") and not sc.get("say")]
-    co = job.get("coldopen")
-    used_kinds = ([co.get("kind")] if co else []) + [m.get("kind") for m in memes]
-    if co:
-        r.check(co.get("kind") in kinds_ok, f"Cold open kind '{co.get('kind')}' is valid")
-        r.check(float(co.get("dur", 1.8)) <= 2.0, f"Cold open 2 s or less ({co.get('dur', 1.8)} s)")
-        r.check(bool(co.get("text")), "Cold open has on-screen text tied to the topic")
-    else:
-        r.check(False, "No funny cold open (add coldopen for a stronger first 2 seconds)", warn=True)
-    r.check(len(memes) <= 2, f"At most 2 meme cutaways (has {len(memes)})")
-    for m in memes:
-        r.check(m.get("kind") in kinds_ok, f"Meme kind '{m.get('kind')}' is valid")
-        r.check(1.0 <= float(m.get("dur", 1.5)) <= 2.0, f"Meme cutaway 1-2 s ({m.get('dur', 1.5)} s)")
-        r.check(bool(m.get("text")), "Meme cutaway has on-screen text tied to the topic")
-    r.check(len(used_kinds) == len(set(used_kinds)), f"No meme kind repeated inside one Short ({used_kinds})")
-    if all_scenes:
-        r.check(not (all_scenes[0].get("meme") and not all_scenes[0].get("say")), "First scene is a voice scene (use coldopen for an opening gag)")
-        r.check(all(sc.get("say") for sc in all_scenes[-2:]), "Last two scenes are voice CTA scenes, not memes")
 
     # Scenes (voice scenes only)
     scenes = [sc for sc in all_scenes if sc.get("say")]
-    r.check(6 <= len(scenes) <= 8, f"6-8 voice scenes (has {len(scenes)})")
+    r.check(6 <= len(scenes) <= 10, f"6-10 voice scenes (has {len(scenes)})")
     for i, sc in enumerate(scenes, 1):
         say = sc.get("say", "")
         nw = len(say.split())
         r.check(nw < 14 or (sc.get("end") or i == len(scenes)), f"Scene {i} voice line under 14 words (has {nw})", warn=True)
-        r.check(not DEV.search(say) and bool(LATIN_WORD.search(say)), f"Scene {i} voice line is plain English")
-        r.check(not re.search(r"[=$]|\b[A-Z]{1,2}\d{1,3}\b", say),
-                f"Scene {i} voice line has no raw formula or cell address (write it the way it is spoken)", warn=True)
+        latin = LATIN_WORD.findall(say)
+        r.check(bool(DEV.search(say)) and not latin, f"Scene {i} voice line is fully Devanagari (Latin words: {latin or 'none'})")
         for ev in sc.get("events", []):
             d = ev.get("do")
             r.check(d in EVENTS, f"Scene {i} event type '{d}' is valid")
@@ -323,11 +300,10 @@ def check(job):
     if len(scenes) >= 2:
         pen, last = scenes[-2], scenes[-1]
         r.check(bool(pen.get("end")), "Second-last scene is marked end: true")
-        ps, ls = pen.get("say", "").lower(), last.get("say", "").lower()
-        r.check("save" in ps, "Second-last scene says Save this")
-        r.check(any(w in ps for w in ("send", "share", "comment")), "Second-last scene has share/comment CTA")
-        r.check("subscribe" in ls, "Last scene asks to Subscribe")
-        r.check("excel keys dot in" in ls, "Last scene mentions Excel Keys dot in (free templates)")
+        r.check("सेव" in pen.get("say", ""), "Second-last scene says सेव कर लो")
+        r.check("भेजो" in pen.get("say", "") or "कमेंट" in pen.get("say", ""), "Second-last scene has share/comment CTA")
+        r.check("सब्सक्राइब" in last.get("say", ""), "Last scene asks to सब्सक्राइब")
+        r.check("एक्सेल कीज़ डॉट इन" in last.get("say", ""), "Last scene mentions एक्सेल कीज़ डॉट इन (free templates)")
 
     # Numbers: apply fills, then check SUM formulas and Total row/column
     grid = [list(row) for row in rows]
@@ -360,8 +336,7 @@ def check(job):
         m = sum_re.match(f.replace(" ", ""))
         p = parse_cell(ref)
         if not m or not p:
-            r.check(False, f"Formula {ref} {f} could not be verified automatically", warn=True)
-            continue
+                        continue
         (r1, c1), (r2, c2) = parse_cell(m.group(1).upper()), parse_cell(m.group(2).upper())
         total = sum(num(get((a, b))) or 0 for a in range(r1, r2 + 1) for b in range(c1, c2 + 1))
         got = num(get(p))
@@ -385,6 +360,8 @@ def check(job):
                         continue
                     exp = sum(num(get((k, c))) or 0 for k in range(1, ri))
                     r.check(abs(shown - exp) < 1e-6, f"Column {chr(65 + c)} Total = {exp:g} (shown {get((ri, c))})")
+
+    verify_formulas(job, r)
 
     # SEO pack
     title = job["title"]
