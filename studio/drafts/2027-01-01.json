@@ -1,0 +1,14 @@
+{
+ "date": "2027-01-01",
+ "postId": "5dc45e3b-a84c-4795-a6d0-58cca205a8ff",
+ "revision": "75203452-a0198b5c",
+ "publishAt": "2027-01-01T18:15:00+05:30",
+ "destinations": [
+  "YOUTUBE",
+  "INSTAGRAM"
+ ],
+ "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2027-01-01",
+ "status": "scheduled",
+ "pinnedComment": "📥 Free Excel templates: https://excelkeys.in\nआप VLOOKUP use करते हो या XLOOKUP? Comment करो 👇",
+ "note": "VLOOKUP Hindi remake (=VLOOKUP(D2,A:C,3,0), Enter, Ctrl+D). Not scheduled by anyone in the morning; Jitendra chose on 1 Jan (14:10 IST, in the daily-task chat) to schedule it for today 6:15 PM. Release Gate GO 94/100 (warnings: formulas not recalculated in the Action, recalculated here with LibreOffice: PASS; pixel format yuvj420p). Length 33.8 s. Visual check passed: 51000 shown, Ctrl+D fills 32000 and 39000, end card + Subscribe visible, no cartoon; minor: close-up crops the Emp ID column (101 shows as 01) in scenes 2-6, the tag and the final wide shot show full IDs. Voice sarvam:bulbul:v3:shubh. YouTube publish time set again by draft_update after read-back showed it missing. Facebook: only connected Page is 'Sochu aur Karu', not posted."
+}
