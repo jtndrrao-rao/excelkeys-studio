@@ -1,0 +1,14 @@
+{
+ "date": "2027-01-03",
+ "postId": "cdf51f6a-1307-43d9-a5aa-7a20d9e8fb3a",
+ "revision": "04c3e6d8-243b6e86",
+ "publishAt": "2027-01-03T18:15:00+05:30",
+ "destinations": [
+  "YOUTUBE",
+  "INSTAGRAM"
+ ],
+ "release": "https://github.com/jtndrrao-rao/excelkeys-studio/releases/tag/short-2027-01-03",
+ "status": "scheduled",
+ "pinnedComment": "📥 Free Excel templates: https://excelkeys.in\nआप Target कैसे check करते हो: IF formula या हाथ से? Comment करो 👇",
+ "note": "IF formula: sales target Achieved/Missed =IF(C2>=B2,\"Achieved\",\"Missed\"), Enter, Ctrl+D; teaches that >= counts equal (45000 = 45000 → Achieved). Hindi, attendance-Short format, no cartoon. Release Gate GO 94/100 (warnings: formulas not recalculated in the Action, recalculated by the writer with LibreOffice: all 5 correct; pixel format yuvj420p). Length 38.6 s (0.6 s over the 38 s target). Visual check passed on the first release (contact sheet + frames at 8.5/13.3/19.5/22.5/27.5/32 s: formula typed, 3-part card, Enter → Achieved, Ctrl+D fills all 5, >= tag on row 4, end card + CTA; Hindi correct, nothing cut off). Viral score 8/10 (length item missed). Keyword 'excel if formula' 69,684 searches/month (IN 27,268), competition 44; 'if formula in excel' 50,431 (IN 22,064)/41; 'excel if function' 53,166/43 (vidIQ IN). No phrase met comp<=35; SUMIF checked second (16,843/42), weaker. YouTube description uses ≥ instead of >= (YouTube refuses < and >), with a note to type >= in Excel. Voice sarvam:bulbul:v3:shubh. Instagram scheduled 3 Jan 6:15 PM IST. YouTube publish time set again by draft_update after read-back showed it missing; YouTube submitted, first attempt hit YouTube's temporary rate limit (retrying). Facebook: only connected Page is 'Sochu aur Karu' (not Excel Keys), so not posted there."
+}
