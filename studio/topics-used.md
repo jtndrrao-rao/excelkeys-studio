@@ -65,3 +65,4 @@ Do not repeat one by accident. A remake of a 1,000+ winner is allowed only after
 - 2026-12-30 | COUNTIF: present days =COUNTIF(B:B,C2), Enter, type A for absent days | 31 days of attendance. Count every P? 5 seconds. (premium English; teases part 2 = COUNTIFS)
 - 2027-01-01 | VLOOKUP (Hindi remake): salary by Employee ID =VLOOKUP(D2,A:C,3,0), Enter, Ctrl+D | POV: Boss ने माँगी एक ID की Salary 😩
 - 2027-01-02 | IFERROR + VLOOKUP: #N/A → "Not Found" =IFERROR(VLOOKUP(D2,A:C,3,0),"Not Found"), Enter, Ctrl+D | POV: Report में हर जगह #N/A 😱 (part 2 of the 1 Jan VLOOKUP Short)
+- 2027-01-03 | IF formula: sales target Achieved/Missed =IF(C2>=B2,"Achieved","Missed"), Enter, Ctrl+D, >= includes equal | POV: 50 नाम का Target हाथ से Check 😩

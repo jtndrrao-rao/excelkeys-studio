@@ -1,0 +1,289 @@
+{
+ "date": "2027-01-03",
+ "lang": "hi",
+ "slug": "excel-if-formula-target-achieved-missed-hindi",
+ "hook": "*POV:* 50 नाम का\n*Target हाथ से Check* 😩",
+ "pill": "और Tricks चैनल पर",
+ "sheet": {
+  "cols": [
+   {
+    "w": 170
+   },
+   {
+    "w": 165
+   },
+   {
+    "w": 165
+   },
+   {
+    "w": 250
+   }
+  ],
+  "rows": [
+   [
+    "Name",
+    "Target",
+    "Sales",
+    "Status?"
+   ],
+   [
+    "Neha",
+    50000,
+    62000,
+    ""
+   ],
+   [
+    "Vikram",
+    40000,
+    35500,
+    ""
+   ],
+   [
+    "Aman",
+    45000,
+    45000,
+    ""
+   ],
+   [
+    "Kavya",
+    60000,
+    71000,
+    ""
+   ],
+   [
+    "Suresh",
+    55000,
+    48000,
+    ""
+   ]
+  ],
+  "active": "D2",
+  "zoom": 1.6
+ },
+ "scenes": [
+  {
+   "say": "अभी भी टारगेट एक-एक करके चेक करते हो?",
+   "events": [
+    {
+     "do": "zoom",
+     "scale": 1.1,
+     "cell": "B4",
+     "at": 0.05
+    },
+    {
+     "do": "select",
+     "range": "B2:C6",
+     "at": 0.3
+    },
+    {
+     "do": "tag",
+     "text": "50 नाम, एक-एक देखोगे? ✗",
+     "kind": "error",
+     "cell": "C6",
+     "at": 1.2,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "say": "स्टेटस वाले सेल में लिखो, इफ़ फॉर्मूला।",
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0.05
+    },
+    {
+     "do": "zoom",
+     "scale": 1.35,
+     "cell": "D2",
+     "at": 0.05
+    },
+    {
+     "do": "move",
+     "cell": "D2",
+     "at": 0.1
+    },
+    {
+     "do": "type",
+     "cell": "D2",
+     "text": "=IF(C2>=B2,\"Achieved\",\"Missed\")",
+     "cps": 14,
+     "hold": 0.6,
+     "at": 0.35
+    }
+   ]
+  },
+  {
+   "say": "पहले शर्त, सेल्स टारगेट से बड़ा या बराबर। सही तो अचीव्ड, वरना मिस्ड।",
+   "events": [
+    {
+     "do": "card",
+     "kicker": "=IF(C2>=B2,\"Achieved\",\"Missed\")",
+     "title": "3 हिस्से",
+     "items": [
+      "C2>=B2 → शर्त (Sales ≥ Target)",
+      "\"Achieved\" → शर्त सही हो तो",
+      "\"Missed\" → शर्त गलत हो तो"
+     ],
+     "at": 0.1,
+     "dur": 4.8
+    }
+   ]
+  },
+  {
+   "say": "एंटर दबाओ। बासठ हज़ार, पचास हज़ार से ज़्यादा, तो अचीव्ड।",
+   "events": [
+    {
+     "do": "key",
+     "keys": [
+      "Enter"
+     ],
+     "at": 0.1,
+     "dur": 0.9
+    },
+    {
+     "do": "fill",
+     "at": 0.7,
+     "cells": {
+      "D2": "Achieved"
+     },
+     "formulas": {
+      "D2": "=IF(C2>=B2,\"Achieved\",\"Missed\")"
+     }
+    },
+    {
+     "do": "tag",
+     "text": "62000 ≥ 50000 → Achieved ✓",
+     "kind": "success",
+     "cell": "D2",
+     "at": 1.1,
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "say": "अब नीचे तक सिलेक्ट करो, और दबाओ कंट्रोल डी।",
+   "events": [
+    {
+     "do": "select",
+     "range": "D2:D6",
+     "at": 0.2
+    },
+    {
+     "do": "key",
+     "keys": [
+      "Ctrl",
+      "D"
+     ],
+     "at": 1.5,
+     "dur": 1.2
+    },
+    {
+     "do": "fill",
+     "at": 2.1,
+     "cells": {
+      "D3": "Missed",
+      "D4": "Achieved",
+      "D5": "Achieved",
+      "D6": "Missed"
+     },
+     "formulas": {
+      "D2": "=IF(C2>=B2,\"Achieved\",\"Missed\")",
+      "D3": "=IF(C3>=B3,\"Achieved\",\"Missed\")",
+      "D4": "=IF(C4>=B4,\"Achieved\",\"Missed\")",
+      "D5": "=IF(C5>=B5,\"Achieved\",\"Missed\")",
+      "D6": "=IF(C6>=B6,\"Achieved\",\"Missed\")"
+     }
+    }
+   ]
+  },
+  {
+   "say": "पैंतालीस हज़ार बराबर पैंतालीस हज़ार, वो भी अचीव्ड, क्योंकि बराबर का निशान लगाया।",
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0.05
+    },
+    {
+     "do": "move",
+     "cell": "D4",
+     "at": 0.1
+    },
+    {
+     "do": "select",
+     "range": "B4:C4",
+     "at": 0.4
+    },
+    {
+     "do": "tag",
+     "text": ">= में बराबर भी Achieved ✓",
+     "kind": "info",
+     "cell": "D4",
+     "at": 1.0,
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "say": "पचास नाम हों, तब भी दो सेकंड। अब हाथ से चेक करना बंद।",
+   "events": [
+    {
+     "do": "deselect",
+     "at": 0.05
+    },
+    {
+     "do": "zoom",
+     "scale": 1.1,
+     "cell": "C4",
+     "at": 0.15
+    },
+    {
+     "do": "move",
+     "cell": "D6",
+     "at": 0.2
+    },
+    {
+     "do": "tag",
+     "text": "3 Achieved, 2 Missed ✓",
+     "kind": "success",
+     "cell": "D6",
+     "at": 0.7,
+     "dur": 2.2
+    }
+   ]
+  },
+  {
+   "say": "सेव कर लो, और उस दोस्त को भेजो जो टारगेट हाथ से गिनता है।",
+   "end": true
+  },
+  {
+   "say": "रोज़ नई ट्रिक के लिए सब्सक्राइब करो, फ्री टेम्पलेट्स एक्सेल कीज़ डॉट इन पर।"
+  }
+ ],
+ "end": {
+  "title": "Target पूरा या नहीं?\n*IF बता देगा* ✓",
+  "keys": [
+   "Ctrl",
+   "D"
+  ],
+  "example": "=IF(C2>=B2,\"Achieved\",\"Missed\")\nEnter, फिर Ctrl + D",
+  "badge": "हर Excel में",
+  "sub": "Subscribe करो | Free Templates: excelkeys.in"
+ },
+ "save": "Save करो, दोस्त को भेजो 📤",
+ "title": "Excel IF Formula: Target पूरा या नहीं? 2 सेकंड में | Hindi #shorts",
+ "description": "Excel IF formula से हर Row का Sales Target अपने-आप check करो: D2 में =IF(C2>=B2,\"Achieved\",\"Missed\") लिखो, Enter दबाओ, फिर D2:D6 select करके Ctrl + D दबाओ। IF function हर Excel version में चलता है (Excel 2010 से Microsoft 365 तक)।\n\nSteps:\n1. Status वाले cell में =IF(C2>=B2,\"Achieved\",\"Missed\") लिखो: C2>=B2 = शर्त (Sales, Target से बड़ा या बराबर), \"Achieved\" = शर्त सही हो तो, \"Missed\" = शर्त गलत हो तो।\n2. Enter दबाओ: Sales 62000, Target 50000 → Achieved।\n3. नीचे के cells select करो और Ctrl + D दबाओ: हर नाम का Status एक साथ।\n\nIF formula in Excel का ज़रूरी point: >= लगाओगे तो Target के बराबर Sales भी Achieved गिनी जाएगी; सिर्फ > लगाओगे तो नहीं। Excel IF function के text को \" \" में लिखना मत भूलो।\n\n🔔 रोज़ 1 नई Excel trick के लिए Subscribe करो।\n📥 Free Excel templates download करो: https://excelkeys.in\n\n#excelifformula #exceltips #excelforbeginners #salestarget #excelkeys",
+ "caption": "अभी भी हर Row का Target हाथ से check करते हो? 😩\nExcel IF formula: =IF(C2>=B2,\"Achieved\",\"Missed\"), Enter, फिर Ctrl + D. 50 नाम हों तब भी Status 2 सेकंड में, हर Excel version में।\nSave करो और उस दोस्त को भेजो जो Target हाथ से गिनता है 😅\nआपकी team का Target कौन check करता है, Excel या हाथ? Comment करो 👇\nFollow @excelkeys: रोज़ 1 नई Excel trick\n#excelifformula #exceltips #excelforbeginners #salestarget #excelkeys",
+ "tags": [
+  "excel if formula",
+  "if formula in excel",
+  "excel if function",
+  "if function in excel",
+  "excel if formula in hindi",
+  "if formula in excel in hindi",
+  "excel formulas",
+  "ms excel",
+  "excel tips in hindi",
+  "excel keys"
+ ]
+}
